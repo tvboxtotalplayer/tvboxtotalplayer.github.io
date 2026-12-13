@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<nav class="nav"><div style="display:flex;align-items:center;gap:10px"><img src="logo_player.png" style="width:36px;height:36px;border-radius:9px"><b>TvBox Total Player</b></div><div class="nav-links"><a href="index.html">🏠 Home</a><a href="tecnologia.html">⚡ Tecnologia Unica</a><a href="skinstudio.html">🎭 Skin &amp; Plugin</a><a href="tools.html">🧰 Tool Web App</a><a href="download.html">⬇️ Scarica</a><a href="guida.html">📘 Guida</a><a href="faq.html">❓ FAQ</a><a href="app.html" class="bp" style="padding:7px 14px;color:#042F2E">🎛️ Web App</a><a href="store.html">🛒 Store</a></div></nav><div id="abNotice"><span>🛡️ <b>AdBlock rilevato:</b> usiamo solo 2 banner discreti e zero pop-up per mantenere gratuita la versione Base. Se vuoi supportarci, disattiva AdBlock su questo sito oppure passa a <b>PRO (9,99 €)</b>.</span><button class="btn bs" style="padding:5px 10px;font-size:12px" onclick="sessionStorage.setItem('ab_closed','1');this.parentElement.style.display='none'">✕ Chiudi</button></div>
+<header class="topbar"><div class="wrap nav-inner"><a href="index.html" class="brand"><img src="logo_player.png" alt="TvBox Total Player"><span>TvBox <em>Total Player</em></span></a><nav class="main-nav"><a href="index.html">Panoramica</a><a href="guida.html">Guida 8 Step</a><a href="tools.html">Strumenti Web</a><a href="skinstudio.html">Skin Studio</a><a href="store.html">Store Addon (.ttp)</a><a href="tecnologia.html">Tecnologia</a><a href="faq.html">FAQ</a></nav><div class="nav-actions"><a href="app.html" class="btn-ghost">Web App</a><a href="download.html" class="btn-gold">Scarica App</a></div></div></header>
 <div class="sec">
   <div class="ad-slot">📢 Spazio Banner AdSense 1 (728x90 / 320x50)</div>
 
@@ -62,19 +62,30 @@
   </div>
 
   <div class="card">
-    <h2 style="color:#38bdf8;margin-top:0">📊 Confronto Completo: Base (Gratis) vs PRO (9,99 &euro;) vs Altri Player</h2>
-    <table>
-      <tr><th>Funzionalit&agrave;</th><th>Altri Player TV</th><th>TvBox Base (Gratis)</th><th>TvBox PRO (9,99 &euro; Una Tantum)</th></tr>
-      <tr><td><b>Player Multi-Motore 4K / 50fps + Low-RAM</b></td><td>⚠️ Base</td><td>✅ Completo</td><td>✅ Completo</td></tr>
-      <tr><td><b>Guida EPG &amp; Zapping Rapido</b></td><td>✅ S&igrave;</td><td>✅ Completo</td><td>✅ Completo</td></tr>
-      <tr><td><b>Gestione Liste da Browser (Smartphone / PC)</b></td><td>❌ No</td><td>✅ Fino a 3 liste</td><td>✅ Liste e Portali Illimitati</td></tr>
-      <tr><td><b>Telecomando Virtuale &amp; Tastiera Web</b></td><td>❌ No</td><td>✅ Incluso</td><td>✅ Incluso</td></tr>
-      <tr><td><b>Backup &amp; Ripristino</b></td><td>⚠️ Limitato</td><td>✅ Backup Singolo Completo</td><td>✅ Backup Selettivo &amp; Clone Multi-Box</td></tr>
-      <tr><td><b>Terminale Massivo &amp; Server Cleaner (.CTP)</b></td><td>❌ Nessuno lo ha</td><td>🔒 Solo PRO</td><td>✅ Sbloccato</td></tr>
-      <tr><td><b>Skin Studio 16:9, Editor Canali &amp; Pacchetti .TTP</b></td><td>❌ Nessuno lo ha</td><td>🔒 Solo PRO</td><td>✅ Sbloccato</td></tr>
-      <tr><td><b>Total Downloader &amp; TvBox Control Remoto</b></td><td>❌ Nessuno lo ha</td><td>🔒 Solo PRO</td><td>✅ Sbloccato</td></tr>
-      <tr><td><b>Pubblicit&agrave; sullo Schermo TV</b></td><td>—</td><td>✅ 0% Mai sulla TV</td><td>✅ ✅ 0% TV &amp; Web App</td></tr>
-    </table>
+    <h2 style="color:#38bdf8;margin-top:0">📊 Confronto Completo: Versione Base vs Versione PRO</h2>
+  <p class="sub" style="margin-bottom:16px">Scopri tutte le differenze tra la versione gratuita e l&apos;upgrade PRO a vita (acquisto unico, nessun abbonamento).</p>
+  <table style="width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;font-size:14px">
+    <thead>
+      <tr style="background:var(--surface-2);border-bottom:1px solid var(--border);text-align:left">
+        <th style="padding:14px 16px;color:var(--text)">Funzionalit&agrave;</th>
+        <th style="padding:14px 16px;color:var(--muted)">Versione Base</th>
+        <th style="padding:14px 16px;color:var(--gold)">💎 Versione PRO</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:12px 16px"><strong>Controllo da Tablet, PC e Smartphone</strong></td><td style="padding:12px 16px">Solo in Rete Locale (LAN / stesso Wi-Fi)</td><td style="padding:12px 16px;color:var(--ok);font-weight:700">✅ LAN + Gestione Remota (anche fuori casa)</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:12px 16px"><strong>Console Web Locale sul TV Box</strong></td><td style="padding:12px 16px">Tramite Web App in LAN</td><td style="padding:12px 16px;color:var(--ok);font-weight:700">✅ Console Standalone diretta sul Box (anche offline)</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:12px 16px"><strong>Liste M3U, Xtream e Portali MAC</strong></td><td style="padding:12px 16px">Fino a 2 liste attive</td><td style="padding:12px 16px;color:var(--ok);font-weight:700">✅ Liste e Portali illimitati</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:12px 16px"><strong>Plugin (.ttp) e Skin Attive</strong></td><td style="padding:12px 16px">Fino a 2 plugin o skin contemporanei</td><td style="padding:12px 16px;color:var(--ok);font-weight:700">✅ Plugin (.ttp) e Skin illimitati</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:12px 16px"><strong>Player Multi-Motore 4K / 50fps &amp; EPG</strong></td><td style="padding:12px 16px">✅ Completo</td><td style="padding:12px 16px;color:var(--ok);font-weight:700">✅ Completo</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:12px 16px"><strong>Telecomando Virtuale &amp; Tastiera Web</strong></td><td style="padding:12px 16px">✅ Incluso in LAN</td><td style="padding:12px 16px;color:var(--ok);font-weight:700">✅ Incluso in LAN e da Remoto</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:12px 16px"><strong>Terminale Massivo &amp; Server Cleaner (.CTP)</strong></td><td style="padding:12px 16px">🔒 Solo Versione PRO</td><td style="padding:12px 16px;color:var(--ok);font-weight:700">✅ Sbloccato (scansione parallela ed export .CTP)</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:12px 16px"><strong>Lettore AceStream, Wiseplay Diretto (.w3u) &amp; Multi-Liste .ttp Community</strong></td><td style="padding:12px 16px">🔒 Solo Versione PRO</td><td style="padding:12px 16px;color:var(--ok);font-weight:700">✅ Sbloccato (AceStream, DNS Auto e pacchetti .ttp dal canale Telegram)</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:12px 16px"><strong>Backup &amp; Clonazione Multi-Dispositivo</strong></td><td style="padding:12px 16px">Backup base singolo</td><td style="padding:12px 16px;color:var(--ok);font-weight:700">✅ Backup selettivo e clonazione tra pi&ugrave; TV Box</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:12px 16px"><strong>Dispositivi Associabili (Slot Licenza)</strong></td><td style="padding:12px 16px">1 dispositivo singolo</td><td style="padding:12px 16px;color:var(--ok);font-weight:700">✅ Fino a 3 dispositivi contemporanei (slot gestibili e sostituibili liberamente)</td></tr>
+      <tr><td style="padding:12px 16px"><strong>Pubblicit&agrave;</strong></td><td style="padding:12px 16px">Mai sulla TV • Banner discreti su Web App</td><td style="padding:12px 16px;color:var(--ok);font-weight:700">✅ 0% sia sulla TV sia sulla Web App</td></tr>
+    </tbody>
+  </table>
   </div>
 
   <div class="ad-slot">📢 Spazio Banner AdSense 2 (728x90 / 320x50)</div>

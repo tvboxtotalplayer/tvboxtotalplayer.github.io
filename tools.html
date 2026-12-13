@@ -1,18 +1,58 @@
-<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Suite Strumenti Web App Console | TvBox Total Player</title><link rel="stylesheet" href="site.css"></head><body>
-<nav class="nav"><div style="display:flex;align-items:center;gap:10px"><img src="logo_player.png" style="width:36px;height:36px;border-radius:9px"><b>TvBox Total Player</b></div><div class="nav-links"><a href="index.html">🏠 Home</a><a href="tecnologia.html">⚡ Tecnologia</a><a href="skinstudio.html">🎭 Skin &amp; Plugin</a><a href="tools.html" class="act">🧰 Tool Web App</a><a href="download.html">⬇️ Scarica</a><a href="guida.html">📘 Guida</a><a href="faq.html">❓ FAQ</a><a href="store.html">🛒 Store</a></div></nav>
-<div id="abNotice"><span>🛡️ <b>AdBlock rilevato:</b> usiamo solo 2 banner discreti e zero pop-up per mantenere gratuita la versione Base. Disattiva AdBlock per supportarci oppure passa a <b>PRO (9,99 €)</b>.</span><button class="btn bs" style="padding:5px 10px;font-size:12px" onclick="sessionStorage.setItem('ab_closed','1');this.parentElement.style.display='none'">✕ Chiudi</button></div>
-<div class="sec"><div class="ad-slot">📢 Spazio Banner AdSense 1 (728x90 / 320x50)</div>
-<div class="hero" style="padding:32px 24px"><span class="badge">🧰 SUITE STRUMENTI WEB • COLLEGA IL TUO TV BOX</span><h1>Scegli lo Strumento da Aprire</h1><p class="sub">Se usi la <b>Versione Base</b> puoi gestire comodamente liste, verifica dati, skin e backup direttamente da queste pagine web. Con <b>PRO (9,99 €)</b> sblocchi anche la Console Locale Standalone senza annunci.</p>
-<div style="max-width:460px;margin:16px auto 0;display:flex;gap:8px"><input id="boxIpIn" placeholder="IP TV Box (es. 192.168.1.50:8898)" style="flex:1;padding:11px 14px;border-radius:10px;border:1px solid #334155;background:#091124;color:#fff;font-weight:700"><button class="btn bp" onclick="saveBoxIp()">💾 Salva IP Box</button></div></div>
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strumenti Web App &amp; Suite PRO | TvBox Total Player</title>
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap nav-inner"><a href="index.html" class="brand"><img src="logo_player.png" alt="TvBox Total Player"><span>TvBox <em>Total Player</em></span></a><nav class="main-nav"><a href="index.html">Panoramica</a><a href="guida.html">Guida 8 Step</a><a href="tools.html" class="active">Strumenti Web</a><a href="skinstudio.html">Skin Studio</a><a href="store.html">Store Addon (.ttp)</a><a href="tecnologia.html">Tecnologia</a><a href="faq.html">FAQ</a></nav><div class="nav-actions"><a href="app.html" class="btn-ghost">Web App</a><a href="download.html" class="btn-gold">Scarica App</a></div></div></header>
 
-<div class="grid">
-  <div class="card"><span class="badge">✅ BASE &amp; PRO</span><h3 style="margin-top:10px">📋 1. Inserimento Rapido Liste</h3><p>Incolla link M3U, Xtream o MAC dal telefono/PC e inviali al TV Box (Base: fino a 3 liste; PRO: illimitate).</p><p style="margin-top:14px"><a href="tool-liste.html" class="btn bp" style="width:100%;justify-content:center">🚀 Apri Tool Liste →</a></p></div>
-  <div class="card"><span class="badge">✅ BASE &amp; PRO</span><h3 style="margin-top:10px">🔎 2. Verifica Info &amp; Filtro Categorie</h3><p>Controlla scadenza e connessioni, completa in automatico SN/ID/User-Agent e scegli quali categorie inviare.</p><p style="margin-top:14px"><a href="tool-verifica.html" class="btn bp" style="width:100%;justify-content:center">🚀 Apri Tool Verifica →</a></p></div>
-  <div class="card"><span class="badge">✅ BASE (1 SKIN) &amp; PRO</span><h3 style="margin-top:10px">🎭 3. Skin Studio &amp; Creator 16:9</h3><p>Personalizza 40+ skin, modifica ogni blocco grafico con anteprima TV 16:9 e invia al box.</p><p style="margin-top:14px"><a href="tool-skinstudio.html" class="btn bp" style="width:100%;justify-content:center">🚀 Apri Skin Studio →</a></p></div>
-  <div class="card"><span class="badge">✅ BASE &amp; PRO</span><h3 style="margin-top:10px">💾 4. Backup &amp; Ripristino</h3><p>Esporta o ripristina il Backup Singolo Completo (Base) oppure esegui il Clone Multi-Device (PRO).</p><p style="margin-top:14px"><a href="tool-backup.html" class="btn bp" style="width:100%;justify-content:center">🚀 Apri Tool Backup →</a></p></div>
-  <div class="card" style="border-color:#A78BFA"><span class="badge-pro">💎 ESCLUSIVO PRO (9,99 €)</span><h3 style="margin-top:10px">🧹 5. Terminale Massivo &amp; Cleaner (.CTP)</h3><p>Scansiona migliaia di server in parallelo 10x, separa Attivi da Scartati ed esporta pacchetti .TTP cifrati.</p><p style="margin-top:14px"><a href="download.html" class="btn bpro" style="width:100%;justify-content:center">💎 Scopri Versione PRO →</a></p></div>
-  <div class="card" style="border-color:#A78BFA"><span class="badge-pro">💎 ESCLUSIVO PRO (9,99 €)</span><h3 style="margin-top:10px">⚡ 6. Wiseplay Diretto, AceStream &amp; Editor</h3><p>Navigazione Wiseplay senza cartelle con DNS automatico, AceStream, Editor Canali e Console Locale Standalone.</p><p style="margin-top:14px"><a href="download.html" class="btn bpro" style="width:100%;justify-content:center">💎 Scopri Versione PRO →</a></p></div>
-</div>
-<div class="ad-slot">📢 Spazio Banner AdSense 2 (728x90 / 320x50)</div></div>
-<footer><div><a href="index.html">Home</a><a href="tecnologia.html">Tecnologia</a><a href="skinstudio.html">Skin &amp; Plugin</a><a href="tools.html">Tool Web App</a><a href="download.html">Scarica</a><a href="guida.html">Guida</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="terms.html">Termini</a></div></footer>
-<script src="site.js"></script><script>const qp=new URLSearchParams(location.search).get('box');if(qp)localStorage.setItem('ttp_box_ip',qp);const curIp=localStorage.getItem('ttp_box_ip')||'';if(curIp)document.getElementById('boxIpIn').value=curIp;function saveBoxIp(){const v=document.getElementById('boxIpIn').value.trim();if(v){localStorage.setItem('ttp_box_ip',v);alert('✅ IP TV Box salvato: '+v);}}</script></body></html>
+<main class="wrap">
+  <div class="ad-slot">Spazio Banner Sponsorizzato • TvBox Total Player (728×90 / Responsive)</div>
+
+  <div class="page-head">
+    <div class="badge">🧰 SUITE STRUMENTI WEB • CONTROLLO DA PC E SMARTPHONE</div>
+    <h1>Scegli lo Strumento da Aprire</h1>
+    <p class="sub">Configura il tuo TV Box comodamente dal browser. Gli strumenti Base sono subito utilizzabili gratuitamente, mentre la <strong>Versione PRO</strong> sblocca l&apos;intera suite avanzata e la Console Locale Standalone.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center">
+      <input id="boxIpIn" placeholder="IP TV Box (es. 192.168.1.50:8898)" style="background:var(--surface);border:1px solid var(--border);color:var(--text);padding:11px 14px;border-radius:10px;min-width:270px;font-size:13.5px;outline:none">
+      <button type="button" class="btn-gold" onclick="localStorage.setItem('tvbox_saved_ip',document.getElementById('boxIpIn').value.trim());alert('IP TV Box salvato!')">💾 Salva IP Box</button>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <a href="tool-liste.html" class="card"><div><div class="card-tag">✅ VERSIONE BASE</div><h3>📋 1. Gestione Liste M3U, Xtream &amp; MAC</h3><p>Incolla qualsiasi lista o credenziali portale da smartphone/PC, riconosci il formato in automatico e invialo alla TV.</p></div><span class="card-link">Apri scheda strumento →</span></a>
+    <a href="tool-verifica.html" class="card"><div><div class="card-tag">✅ VERSIONE BASE</div><h3>🔎 2. Verifica Info, Scadenza &amp; Probe</h3><p>Controlla data di scadenza, connessioni attive, Paesi inclusi e suggerimenti VPN prima di caricare la lista sul TV Box.</p></div><span class="card-link">Apri scheda strumento →</span></a>
+    <a href="tool-skinstudio.html" class="card"><div><div class="card-tag">✅ VERSIONE BASE</div><h3>🎭 3. Skin Studio &amp; Anteprima 16:9</h3><p>Personalizza l&apos;interfaccia del televisore scegliendo tra oltre 40 temi grafici, layout PIP e griglie EPG ad alta leggibilit&agrave;.</p></div><span class="card-link">Apri scheda strumento →</span></a>
+    <a href="tool-backup.html" class="card"><div><div class="card-tag">✅ VERSIONE BASE</div><h3>💾 4. Backup &amp; Ripristino Configurazione</h3><p>Salva in sicurezza liste, canali preferiti e impostazioni del tuo TV Box per ripristinarli in pochi secondi.</p></div><span class="card-link">Apri scheda strumento →</span></a>
+    <a href="tool-liste.html" class="card"><div><div class="card-tag">💎 VERSIONE PRO</div><h3>🧹 5. Terminale Massivo &amp; Cleaner (.CTP)</h3><p>Scansiona decine o centinaia di server in parallelo, separa gli Attivi dagli Scartati ed esporta pacchetti .CTP puliti.</p></div><span class="card-link">Sblocca con PRO →</span></a>
+    <a href="download.html" class="card"><div><div class="card-tag">💎 VERSIONE PRO</div><h3>⚡ 6. Wiseplay Diretto, AceStream &amp; Editor</h3><p>Navigazione Wiseplay (.w3u) senza cartelle annidate con DNS automatico, AceStream, Editor Canali e Console Standalone.</p></div><span class="card-link">Sblocca con PRO →</span></a>
+    <a href="download.html" class="card"><div><div class="card-tag">💎 VERSIONE PRO</div><h3>🔀 7. Fusione Multi-Lista &amp; Anti-Doppioni</h3><p>Unisce automaticamente i canali di pi&ugrave; portali eliminando i duplicati e mantenendo sempre il flusso pi&ugrave; stabile.</p></div><span class="card-link">Sblocca con PRO →</span></a>
+    <a href="download.html" class="card"><div><div class="card-tag">💎 VERSIONE PRO</div><h3>🛠️ 8. Auto-Riparatore Canali &amp; Switch Automatico</h3><p>Se uno stream va in errore o buffering durante una partita, passa istantaneamente al link di backup sulle altre liste.</p></div><span class="card-link">Sblocca con PRO →</span></a>
+    <a href="download.html" class="card"><div><div class="card-tag">💎 VERSIONE PRO</div><h3>👨‍👩‍👧 9. Profili Famiglia &amp; Controllo Parentale PIN</h3><p>Crea profili separati per salotto, camera e bambini con blocco categorie e liste protette da codice PIN.</p></div><span class="card-link">Sblocca con PRO →</span></a>
+    <a href="download.html" class="card"><div><div class="card-tag">💎 VERSIONE PRO</div><h3>📊 10. Analizzatore Qualit&agrave; Reale (FPS &amp; Bitrate)</h3><p>Smonta i falsi tag 4K/FHD verificando risoluzione effettiva, frame rate e codec audio/video prima della visione.</p></div><span class="card-link">Sblocca con PRO →</span></a>
+  </div>
+
+  <div class="ad-slot">Spazio Banner Sponsorizzato • TvBox Total Player (728×90 / Responsive)</div>
+</main>
+
+<footer class="foot">
+  <a href="index.html">Panoramica</a>
+  <a href="guida.html">Guida 8 Step</a>
+  <a href="tools.html">Strumenti Web</a>
+  <a href="skinstudio.html">Skin Studio</a>
+  <a href="store.html">Store Addon (.ttp)</a>
+  <a href="tecnologia.html">Tecnologia</a>
+  <a href="faq.html">FAQ</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="terms.html">Termini</a>
+</footer>
+<script>document.getElementById('boxIpIn').value = localStorage.getItem('tvbox_saved_ip') || '';</script>
+<script src="site.js"></script>
+</body>
+</html>
