@@ -1,13 +1,13 @@
 <!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tool 4: Skin Creator Studio TV 16:9 | TvBox Total Player</title><link rel="stylesheet" href="site.css"><style>
-.sk-shell{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;margin:18px 0}
-.sk-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:14px}
+.sk-shell{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px;margin:10px 0}
+.sk-top{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-bottom:9px;border-bottom:1px solid var(--border);margin-bottom:10px}
 .sk-top input[type=text]{background:#0B0B0E;border:1px solid var(--border);color:var(--text);border-radius:10px;padding:9px 12px;font-family:inherit;font-size:13.5px;outline:none}
-.sk-grid{display:grid;grid-template-columns:410px 1fr;gap:16px;align-items:start}
+.sk-grid{display:grid;grid-template-columns:390px 1fr;gap:12px;align-items:start}
 @media(max-width:980px){.sk-grid{grid-template-columns:1fr}}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .ctab{background:#0B0B0E;border:1px solid var(--border);color:var(--muted);padding:7px 10px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer}
 .ctab.on{background:rgba(226,177,91,.16);border-color:var(--gold);color:var(--gold)}
-.scrl{max-height:520px;overflow-y:auto;padding-right:4px;display:flex;flex-direction:column;gap:10px}
+.scrl{max-height:420px;overflow-y:auto;padding-right:4px;display:flex;flex-direction:column;gap:8px}
 .vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .vcard{background:#0B0B0E;border:1.5px solid var(--border);border-radius:11px;padding:9px;cursor:pointer;display:flex;flex-direction:column;gap:5px;font-size:12px}
 .vcard.on{border-color:var(--gold);background:rgba(226,177,91,.10)}
@@ -27,8 +27,7 @@
 <div class="ad-slot">Spazio Banner Sponsorizzato 1 - TvBox Total Player</div>
 <div class="page-head">
 <div class="badge">TOOL WEB N. 4 &bull; CREATORE VISUALE SKIN &amp; TEMI TV 16:9</div>
-<h1>TvBox Skin Creator Studio</h1>
-<p class="sub">Apri il cassetto con 39 Modelli Base o personalizza ogni dettaglio: 2 Colonne, Guida EPG, Barra OSD, DockBar (bottoni, icone e posizioni), Canali Recenti stile TiviMate, Colori e Suoni Telecomando.</p>
+<h1 style="font-size:24px;margin:2px 0">TvBox Skin Creator Studio 16:9</h1>
 </div>
 <div class="sk-shell">
 <div class="sk-top">
@@ -69,7 +68,7 @@
 <div class="tv" id="tvScreen"></div>
 <div id="specsBar" style="background:#0B0B0E;border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:12px;color:var(--muted)"></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap">
-<button type="button" class="btn-gold" onclick="openFullPrev()">&#128250; Preview Finale Schermo Intero</button>
+<button type="button" class="btn-gold" style="flex:1.4;justify-content:center;font-size:13.5px;padding:10px 16px;box-shadow:0 4px 18px rgba(226,177,91,.35)" onclick="openFullPrev()">&#128250; PREVIEW FINALE SCHERMO INTERO</button>
 <button type="button" class="btn btn-ok" onclick="sendToBox()">&#128640; Invia Subito al TV Box</button>
 <button type="button" class="btn-ghost" onclick="downloadTtp()">&#11015;&#65039; Scarica File .ttp</button>
 </div>
