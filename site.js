@@ -151,7 +151,7 @@
       var sep = ' ||| ';
       var q = encodeURIComponent(batch.join(sep));
       try{
-        var res = await fetch('https://googleapis.com' + lang + '&dt=t&q=' + q);
+        var res = await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=it&tl=' + lang + '&dt=t&q=' + q);
         var data = await res.json();
         var joined = (data && data[0]) ? data[0].map(function(x){ return x[0] || ''; }).join('') : '';
         var parts = joined.split(/\s*\|\|\|\s*/);
