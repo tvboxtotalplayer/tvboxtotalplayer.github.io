@@ -92,35 +92,49 @@ function setSimView(v, btn){
   updSim();
 }
 function renderTvHtml(viewMode){
-  var nm=document.getElementById('skName').value||'Custom Skin', bg=document.getElementById('skBg').value, ac=document.getElementById('skAc').value;
-  var cols=document.getElementById('skCols').value, rec=document.getElementById('skRec').value, pip=document.getElementById('skPip').value;
-  var osd=(document.getElementById('skOsd')||{value:'modern'}).value, al=(document.getElementById('skAlpha')||{value:'0.88'}).value;
-  var videoStage='linear-gradient(125deg,#0f172a 0%,#1e3a8a 45%,#065f46 100%)';
-  var topBar='<div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;z-index:3"><span style="color:'+ac+'">● '+nm.toUpperCase()+'</span><span style="background:rgba(0,0,0,0.55);padding:2px 8px;border-radius:999px">21:15 • 4K HDR 50fps</span></div>';
-  if(viewMode==='fs'){
-    var osdW=(osd==='compact')?'width:74%;align-self:center;':'width:100%;';
-    var osdBox='<div style="'+osdW+'background:rgba(8,10,15,'+al+');border:1.5px solid '+ac+';border-radius:12px;padding:12px 14px;z-index:3"><div style="display:flex;justify-content:space-between;align-items:center"><div><span style="background:'+ac+';color:#111;font-weight:900;padding:2px 7px;border-radius:5px;font-size:10px;margin-right:6px">101</span><b style="font-size:13px">Total Cinema 1 HD</b><div style="font-size:11px;color:#cbd5e1;margin-top:2px">In onda: Prima Serata — Cinema d&apos;Autore (21:00 - 23:00)</div></div><div style="text-align:right;font-size:10px;color:'+ac+'"><b>H.265 • 50fps</b><br>Audio ITA 5.1</div></div><div style="height:4px;background:rgba(255,255,255,0.18);border-radius:4px;margin-top:8px"><div style="width:42%;height:100%;background:'+ac+';border-radius:4px"></div></div></div>';
-    return { bg: videoStage, html: topBar+'<div style="text-align:center;color:rgba(255,255,255,0.45);font-size:12px;font-weight:700">SCHERMO INTERO LIVE TV • PREMERE OK PER GUIDA EPG</div>'+osdBox };
-  }
-  if(viewMode==='rec'){
-    var rLayer='';
-    if(rec==='horizontal'){ rLayer='<div style="background:rgba(8,10,15,'+al+');border:1.5px solid '+ac+';border-radius:12px;padding:10px;z-index:4"><div style="font-size:11px;font-weight:800;color:'+ac+';margin-bottom:6px">🕒 CANALI RECENTI (BARRA ORIZZONTALE TIVIMATE) • [REC] [PiP]</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px"><div class="rec-card" style="border:1px solid '+ac+'"><b>101</b> Cinema 1</div><div class="rec-card"><b>102</b> Arena Sport</div><div class="rec-card"><b>103</b> Terra 4K</div><div class="rec-card"><b>104</b> News 24</div></div></div>'; }
-    else if(rec==='vertical'){ rLayer='<div style="position:absolute;left:14px;top:40px;bottom:14px;width:165px;background:rgba(8,10,15,'+al+');border:1.5px solid '+ac+';border-radius:12px;padding:10px;z-index:4"><b style="color:'+ac+';font-size:11px">🕒 RECENTI</b><div class="rec-card" style="margin-top:7px;border:1px solid '+ac+'">101 Cinema 1</div><div class="rec-card" style="margin-top:5px">102 Arena Sport</div><div class="rec-card" style="margin-top:5px">103 Terra 4K</div></div>'; }
-    else if(rec==='grid'){ rLayer='<div style="position:absolute;inset:42px 16% 18px 16%;background:rgba(8,10,15,'+al+');border:1.5px solid '+ac+';border-radius:12px;padding:10px;z-index:4"><b style="color:'+ac+';font-size:11px">🕒 RECENTI (GRIGLIA 2 COLONNE)</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px"><div class="rec-card" style="border:1px solid '+ac+'">101 Cinema 1</div><div class="rec-card">102 Arena Sport</div><div class="rec-card">103 Terra 4K</div><div class="rec-card">104 News 24</div></div></div>'; }
-    else { rLayer='<div style="align-self:center;background:rgba(8,10,15,'+al+');border:1.5px solid '+ac+';border-radius:999px;padding:6px 16px;font-size:11px;z-index:4"><b style="color:'+ac+'">🕒 Recenti:</b> [101 Cinema] • [102 Sport] • [103 Terra]</div>'; }
-    return { bg: videoStage, html: topBar+'<div></div>'+rLayer };
-  }
-  if(viewMode==='menu'){
-    var mHtml='<div style="display:grid;grid-template-columns:190px 1fr;gap:10px;height:82%;z-index:3"><div style="background:rgba(8,10,15,'+al+');border:1.5px solid '+ac+';border-radius:10px;padding:10px;font-size:11px"><b style="color:'+ac+'">MENU PRINCIPALE</b><div class="epg-row" style="background:'+ac+';color:#111;font-weight:800;margin-top:8px">📺 Live TV</div><div class="epg-row">🎬 Cineteca TMDB</div><div class="epg-row">⚽ Eventi Sportivi</div><div class="epg-row">🧩 Store Addon</div><div class="epg-row">⚙️ Impostazioni</div></div><div style="background:rgba(8,10,15,0.65);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:10px;font-size:11px"><b style="color:'+ac+'">ANTEPRIMA CARD &amp; TESTI</b><p style="margin-top:6px;color:#e2e8f0">Bordi, sfondi e colori di evidenziazione applicati a Cineteca, Eventi e Impostazioni.</p></div></div>';
-    return { bg: 'linear-gradient(135deg,'+bg+',#050507)', html: topBar+mHtml };
-  }
-  var pipBox='<div class="pip-tv" style="border-color:'+ac+'"><span style="background:#dc2626;color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:4px;align-self:flex-start">● LIVE PiP</span><div style="font-size:10.5px;font-weight:700">101 Total Cinema HD<div style="height:3px;background:rgba(255,255,255,0.2);border-radius:2px;margin-top:3px"><div style="width:65%;height:100%;background:'+ac+'"></div></div></div></div>';
-  var catBox='<div class="sim-box" style="background:rgba(10,10,14,'+al+')"><b style="color:'+ac+'">Categorie</b><div class="epg-row" style="background:'+ac+';color:#111;font-weight:800"><span>Cinema &amp; Serie</span><span>12</span></div><div class="epg-row"><span>Sport &amp; Motori</span><span>8</span></div><div class="epg-row"><span>Documentari</span><span>6</span></div></div>';
-  var chBox='<div class="sim-box" style="background:rgba(10,10,14,'+al+')"><b style="color:'+ac+'">Canali &amp; EPG</b><div class="epg-row" style="border:1px solid '+ac+';background:rgba(255,255,255,0.08)"><span><b>101</b> Total Cinema HD</span><span style="color:'+ac+'">21:00</span></div><div class="epg-row"><span><b>102</b> Arena Sport 1</span><span>20:45</span></div><div class="epg-row"><span><b>103</b> Terra &amp; Spazio</span><span>21:15</span></div></div>';
-  var rightCol=(pip==='fullscreen')?'<div class="sim-box" style="background:rgba(10,10,14,'+al+')"><b style="color:'+ac+'">Info EPG</b><div style="margin-top:6px;line-height:1.4">Video attivo a tutto schermo dietro la guida trasparente.</div></div>':(pip==='bottom-right'?'<div style="display:flex;flex-direction:column;justify-content:space-between;gap:6px"><div class="sim-box" style="padding:6px"><b>Trama EPG</b><br>Full HD 50fps</div>'+pipBox+'</div>':pipBox);
-  var gridHtml=(pip==='top-left')?((cols==='2')?(pipBox+chBox):(pipBox+catBox+chBox)):((cols==='2')?(chBox+rightCol):(catBox+chBox+rightCol));
-  var gTpl=(cols==='2')?'1.2fr 1fr':'0.85fr 1.25fr 1fr';
-  return { bg: (pip==='fullscreen')?videoStage:'linear-gradient(135deg,'+bg+',#060608)', html: topBar+'<div class="sim-cols" style="grid-template-columns:'+gTpl+';height:80%;z-index:2">'+gridHtml+'</div>' };
+var nm=document.getElementById('skName').value||'Custom Skin', bg=document.getElementById('skBg').value, ac=document.getElementById('skAc').value;
+var cols=document.getElementById('skCols').value, rec=document.getElementById('skRec').value, pip=document.getElementById('skPip').value;
+var osd=(document.getElementById('skOsd')||{value:'modern'}).value, al=(document.getElementById('skAlpha')||{value:'0.88'}).value;
+var videoStage='linear-gradient(125deg,#0f172a 0%,#1e3a8a 45%,#065f46 100%)';
+var topBar='<div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;z-index:3"><span style="color:'+ac+'">\u25CF '+nm.toUpperCase()+'</span><span style="background:rgba(0,0,0,0.55);padding:2px 8px;border-radius:999px">21:15 \u2022 4K HDR 50fps</span></div>';
+if(viewMode==='fs'){
+var osdStyle=(osd==='compact')?'width:72%;align-self:center;border-radius:999px;padding:8px 16px;':(osd==='classic'?'width:100%;border-radius:2px;border-left:none;border-right:none;border-bottom:none;padding:12px 14px;':'width:100%;border-radius:12px;padding:12px 14px;');
+var osdBox='<div style="'+osdStyle+'background:rgba(8,10,15,'+al+');border:1.5px solid '+ac+';z-index:3"><div style="display:flex;justify-content:space-between;align-items:center"><div><span style="background:'+ac+';color:#111;font-weight:900;padding:2px 7px;border-radius:5px;font-size:10px;margin-right:6px">101</span><b style="font-size:13px">Total Cinema 1 HD</b><div style="font-size:11px;color:#cbd5e1;margin-top:2px">In onda: Prima Serata \u2014 Cinema d&apos;Autore (21:00 - 23:00)</div></div><div style="text-align:right;font-size:10px;color:'+ac+'"><b>H.265 \u2022 50fps</b><br>Audio ITA 5.1</div></div><div style="height:4px;background:rgba(255,255,255,0.18);border-radius:4px;margin-top:8px"><div style="width:42%;height:100%;background:'+ac+';border-radius:4px"></div></div></div>';
+return { bg: videoStage, html: topBar+'<div style="text-align:center;color:rgba(255,255,255,0.45);font-size:12px;font-weight:700">SCHERMO INTERO LIVE TV \u2022 OSD: '+osd.toUpperCase()+'</div>'+osdBox };
+}
+if(viewMode==='rec'){
+var rLayer='';
+if(rec==='horizontal'){ rLayer='<div style="background:rgba(8,10,15,'+al+');border:1.5px solid '+ac+';border-radius:12px;padding:10px;z-index:4"><div style="font-size:11px;font-weight:800;color:'+ac+';margin-bottom:6px">\uD83D\uDD52 CANALI RECENTI (BARRA ORIZZONTALE TIVIMATE) \u2022 [REC] [PiP]</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px"><div class="rec-card" style="border:1px solid '+ac+'"><b>101</b> Cinema 1</div><div class="rec-card"><b>102</b> Arena Sport</div><div class="rec-card"><b>103</b> Terra 4K</div><div class="rec-card"><b>104</b> News 24</div></div></div>'; }
+else if(rec==='vertical'){ rLayer='<div style="position:absolute;left:14px;top:40px;bottom:14px;width:165px;background:rgba(8,10,15,'+al+');border:1.5px solid '+ac+';border-radius:12px;padding:10px;z-index:4"><b style="color:'+ac+';font-size:11px">\uD83D\uDD52 RECENTI</b><div class="rec-card" style="margin-top:7px;border:1px solid '+ac+'">101 Cinema 1</div><div class="rec-card" style="margin-top:5px">102 Arena Sport</div><div class="rec-card" style="margin-top:5px">103 Terra 4K</div></div>'; }
+else if(rec==='grid'){ rLayer='<div style="position:absolute;inset:42px 16% 18px 16%;background:rgba(8,10,15,'+al+');border:1.5px solid '+ac+';border-radius:12px;padding:10px;z-index:4"><b style="color:'+ac+';font-size:11px">\uD83D\uDD52 RECENTI (GRIGLIA 2 COLONNE)</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px"><div class="rec-card" style="border:1px solid '+ac+'">101 Cinema 1</div><div class="rec-card">102 Arena Sport</div><div class="rec-card">103 Terra 4K</div><div class="rec-card">104 News 24</div></div></div>'; }
+else { rLayer='<div style="align-self:center;background:rgba(8,10,15,'+al+');border:1.5px solid '+ac+';border-radius:999px;padding:6px 16px;font-size:11px;z-index:4"><b style="color:'+ac+'">\uD83D\uDD52 Recenti:</b> [101 Cinema] \u2022 [102 Sport] \u2022 [103 Terra]</div>'; }
+return { bg: videoStage, html: topBar+'<div></div>'+rLayer };
+}
+if(viewMode==='menu'){
+var mHtml='<div style="display:grid;grid-template-columns:190px 1fr;gap:10px;height:82%;z-index:3"><div style="background:rgba(8,10,15,'+al+');border:1.5px solid '+ac+';border-radius:10px;padding:10px;font-size:11px"><b style="color:'+ac+'">MENU PRINCIPALE</b><div class="epg-row" style="background:'+ac+';color:#111;font-weight:800;margin-top:8px">\uD83D\uDCFA Live TV</div><div class="epg-row">\uD83C\uDFAC Cineteca TMDB</div><div class="epg-row">\u26BD Eventi Sportivi</div><div class="epg-row">\uD83E\uDDE9 Store Addon</div><div class="epg-row">\u2699\uFE0F Impostazioni</div></div><div style="background:rgba(8,10,15,'+al+');border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:10px;font-size:11px"><b style="color:'+ac+'">ANTEPRIMA CARD &amp; TESTI</b><p style="margin-top:6px;color:#e2e8f0">Bordi, sfondi e colori di evidenziazione applicati a Cineteca, Eventi e Impostazioni.</p></div></div>';
+return { bg: 'linear-gradient(135deg,'+bg+',#050507)', html: topBar+mHtml };
+}
+var pipBox='<div class="pip-tv" style="border-color:'+ac+';min-height:92px"><span style="background:#dc2626;color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:4px;align-self:flex-start">\u25CF LIVE PiP</span><div style="font-size:10.5px;font-weight:700">101 Total Cinema HD<div style="height:3px;background:rgba(255,255,255,0.2);border-radius:2px;margin-top:3px"><div style="width:65%;height:100%;background:'+ac+'"></div></div></div></div>';
+var infoBox='<div class="sim-box" style="background:rgba(10,10,14,'+al+');padding:8px;flex:1"><b style="color:'+ac+'">Trama &amp; Info EPG</b><div style="margin-top:4px;font-size:10.5px;color:#cbd5e1;line-height:1.35">21:00 Prima Serata \u2022 Full HD 50fps Audio ITA</div></div>';
+var catBox='<div class="sim-box" style="background:rgba(10,10,14,'+al+')"><b style="color:'+ac+'">Categorie</b><div class="epg-row" style="background:'+ac+';color:#111;font-weight:800"><span>Cinema &amp; Serie</span><span>12</span></div><div class="epg-row"><span>Sport &amp; Motori</span><span>8</span></div><div class="epg-row"><span>Documentari</span><span>6</span></div></div>';
+var chBox='<div class="sim-box" style="background:rgba(10,10,14,'+al+')"><b style="color:'+ac+'">Canali &amp; EPG</b><div class="epg-row" style="border:1px solid '+ac+';background:rgba(255,255,255,0.08)"><span><b>101</b> Total Cinema HD</span><span style="color:'+ac+'">21:00</span></div><div class="epg-row"><span><b>102</b> Arena Sport 1</span><span>20:45</span></div><div class="epg-row"><span><b>103</b> Terra &amp; Spazio</span><span>21:15</span></div></div>';
+var pipTopCol='<div style="display:flex;flex-direction:column;gap:6px;height:100%">'+pipBox+infoBox+'</div>';
+var pipBotCol='<div style="display:flex;flex-direction:column;gap:6px;height:100%">'+infoBox+pipBox+'</div>';
+var gridHtml='', gTpl='';
+if(pip==='fullscreen'){
+  gridHtml=(cols==='2')?(chBox+infoBox):(catBox+chBox+infoBox);
+  gTpl=(cols==='2')?'1.25fr 1fr':'0.85fr 1.25fr 1fr';
+} else if(pip==='top-left'){
+  gridHtml=(cols==='2')?(pipTopCol+chBox):(pipTopCol+catBox+chBox);
+  gTpl=(cols==='2')?'1fr 1.25fr':'1fr 0.85fr 1.25fr';
+} else if(pip==='bottom-right'){
+  gridHtml=(cols==='2')?(chBox+pipBotCol):(catBox+chBox+pipBotCol);
+  gTpl=(cols==='2')?'1.2fr 1fr':'0.85fr 1.25fr 1fr';
+} else {
+  gridHtml=(cols==='2')?(chBox+pipTopCol):(catBox+chBox+pipTopCol);
+  gTpl=(cols==='2')?'1.2fr 1fr':'0.85fr 1.25fr 1fr';
+}
+return { bg: (pip==='fullscreen')?videoStage:'linear-gradient(135deg,'+bg+',#060608)', html: topBar+'<div class="sim-cols" style="grid-template-columns:'+gTpl+';height:80%;z-index:2">'+gridHtml+'</div>' };
 }
 function updSim(){
   var r=renderTvHtml(SIM_VIEW), sim=document.getElementById('tvSim');
