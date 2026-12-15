@@ -80,3 +80,166 @@
     window.addEventListener('DOMContentLoaded', function(){ setTimeout(runCheck, 350); });
   }
 })();
+(function(){
+  if(window.__tvbI18nLoaded) return;
+  window.__tvbI18nLoaded = true;
+  var LANGS = [
+    ['it','🇮🇹 IT'],['en','🇬🇧 EN'],['es','🇪🇸 ES'],['fr','🇫🇷 FR'],
+    ['de','🇩🇪 DE'],['pt','🇵🇹 PT'],['ru','🇷🇺 RU'],['ar','🇸🇦 AR'],
+    ['hi','🇮🇳 HI'],['zh','🇨🇳 ZH'],['pl','🇵🇱 PL'],['tr','🇹🇷 TR'],['nl','🇳🇱 NL']
+  ];
+  var DICT = {
+    en: {
+      "Guida":"Guide","Strumenti":"Tools","Galleria":"Gallery","Store":"Store",
+      "Scarica App":"Download App","Scarica per TV Box & Shield":"Download for TV Box & Shield",
+      "Apri Web App Console":"Open Web App Console","Domande Frequenti":"Frequently Asked Questions",
+      "Licenza PRO Completa":"Complete PRO License","Confronta Base vs PRO":"Compare Free vs PRO",
+      "Panoramica Strumenti":"Tools Overview","Privacy Policy":"Privacy Policy","Termini di Servizio":"Terms of Service",
+      "Visite totali:":"Total visits:","Pubblicità":"Advertisement",
+      "Il Media Center definitivo per Android TV & Google TV":"The ultimate Media Center for Android TV & Google TV",
+      "L'applicazione non fornisce né ospita alcun flusso multimediale.":"The application does not provide or host any media streams."
+    },
+    es: {
+      "Guida":"Guía","Strumenti":"Herramientas","Galleria":"Galería","Store":"Tienda",
+      "Scarica App":"Descargar App","Scarica per TV Box & Shield":"Descargar para TV Box y Shield",
+      "Apri Web App Console":"Abrir Consola Web App","Domande Frequenti":"Preguntas Frecuentes",
+      "Licenza PRO Completa":"Licencia PRO Completa","Confronta Base vs PRO":"Comparar Base vs PRO",
+      "Panoramica Strumenti":"Resumen de Herramientas","Privacy Policy":"Política de Privacidad","Termini di Servizio":"Términos de Servicio",
+      "Visite totali:":"Visitas totales:","Pubblicità":"Publicidad",
+      "Il Media Center definitivo per Android TV & Google TV":"El Media Center definitivo para Android TV y Google TV",
+      "L'applicazione non fornisce né ospita alcun flusso multimediale.":"La aplicación no proporciona ni aloja ningún flujo multimedia."
+    },
+    fr: {
+      "Guida":"Guide","Strumenti":"Outils","Galleria":"Galerie","Store":"Boutique",
+      "Scarica App":"Télécharger","Scarica per TV Box & Shield":"Télécharger pour TV Box & Shield",
+      "Apri Web App Console":"Ouvrir Console Web App","Domande Frequenti":"Questions Fréquentes",
+      "Licenza PRO Completa":"Licence PRO Complète","Confronta Base vs PRO":"Comparer Base vs PRO",
+      "Panoramica Strumenti":"Aperçu des Outils","Privacy Policy":"Confidentialité","Termini di Servizio":"Conditions d'Utilisation",
+      "Visite totali:":"Visites totales :","Pubblicità":"Publicité",
+      "Il Media Center definitivo per Android TV & Google TV":"Le Media Center ultime pour Android TV & Google TV",
+      "L'applicazione non fornisce né ospita alcun flusso multimediale.":"L'application ne fournit ni n'héberge aucun flux multimédia."
+    },
+    de: {
+      "Guida":"Anleitung","Strumenti":"Werkzeuge","Galleria":"Galerie","Store":"Store",
+      "Scarica App":"App herunterladen","Scarica per TV Box & Shield":"Für TV Box & Shield laden",
+      "Apri Web App Console":"Web App Konsole öffnen","Domande Frequenti":"Häufige Fragen",
+      "Licenza PRO Completa":"Komplette PRO-Lizenz","Confronta Base vs PRO":"Basis vs. PRO vergleichen",
+      "Panoramica Strumenti":"Werkzeugübersicht","Privacy Policy":"Datenschutz","Termini di Servizio":"Nutzungsbedingungen",
+      "Visite totali:":"Gesamtbesuche:","Pubblicità":"Werbung",
+      "Il Media Center definitivo per Android TV & Google TV":"Das ultimative Media Center für Android TV & Google TV",
+      "L'applicazione non fornisce né ospita alcun flusso multimediale.":"Die Anwendung stellt keine Medienstreams bereit und hostet keine."
+    },
+    pt: {
+      "Guida":"Guia","Strumenti":"Ferramentas","Galleria":"Galeria","Store":"Loja",
+      "Scarica App":"Baixar App","Scarica per TV Box & Shield":"Baixar para TV Box e Shield",
+      "Apri Web App Console":"Abrir Console Web App","Domande Frequenti":"Perguntas Frequentes",
+      "Licenza PRO Completa":"Licença PRO Completa","Confronta Base vs PRO":"Comparar Base vs PRO",
+      "Panoramica Strumenti":"Visão Geral das Ferramentas","Privacy Policy":"Privacidade","Termini di Servizio":"Termos de Serviço",
+      "Visite totali:":"Visitas totais:","Pubblicità":"Publicidade",
+      "Il Media Center definitivo per Android TV & Google TV":"O Media Center definitivo para Android TV e Google TV",
+      "L'applicazione non fornisce né ospita alcun flusso multimediale.":"O aplicativo não fornece nem hospeda nenhum fluxo de mídia."
+    },
+    ru: {
+      "Guida":"Руководство","Strumenti":"Инструменты","Galleria":"Галерея","Store":"Магазин",
+      "Scarica App":"Скачать","Scarica per TV Box & Shield":"Скачать для TV Box и Shield",
+      "Apri Web App Console":"Открыть Веб-Консоль","Domande Frequenti":"Частые вопросы",
+      "Licenza PRO Completa":"Полная лицензия PRO","Confronta Base vs PRO":"Сравнить Base и PRO",
+      "Visite totali:":"Всего просмотров:","Pubblicità":"Реклама"
+    },
+    ar: {
+      "Guida":"الدليل","Strumenti":"الأدوات","Galleria":"المعرض","Store":"المتجر",
+      "Scarica App":"تحميل التطبيق","Scarica per TV Box & Shield":"تحميل لأجهزة TV Box",
+      "Apri Web App Console":"فتح لوحة التحكم","Domande Frequenti":"الأسئلة الشائعة",
+      "Licenza PRO Completa":"رخصة PRO الكاملة","Confronta Base vs PRO":"مقارنة النسخ",
+      "Visite totali:":"إجمالي الزيارات:","Pubblicità":"إعلان"
+    },
+    hi: {
+      "Guida":"गाइड","Strumenti":"टूल्स","Galleria":"गैलरी","Store":"स्टोर",
+      "Scarica App":"ऐप डाउनलोड करें","Apri Web App Console":"वेब कंसोल खोलें",
+      "Domande Frequenti":"अक्सर पूछे जाने वाले प्रश्न","Licenza PRO Completa":"पूर्ण PRO लाइसेंस",
+      "Visite totali:":"कुल विज़िट:","Pubblicità":"विज्ञापन"
+    },
+    zh: {
+      "Guida":"使用指南","Strumenti":"在线工具","Galleria":"界面预览","Store":"插件商店",
+      "Scarica App":"下载应用","Scarica per TV Box & Shield":"下载 TV Box 版",
+      "Apri Web App Console":"打开网页控制台","Domande Frequenti":"常见问题",
+      "Licenza PRO Completa":"完整 PRO 许可证","Confronta Base vs PRO":"对比基础版与 PRO 版",
+      "Visite totali:":"总访问量：","Pubblicità":"广告"
+    },
+    pl: {
+      "Guida":"Przewodnik","Strumenti":"Narzędzia","Galleria":"Galeria","Store":"Sklep",
+      "Scarica App":"Pobierz aplikację","Apri Web App Console":"Otwórz konsolę Web",
+      "Domande Frequenti":"Częste pytania","Licenza PRO Completa":"Pełna licencja PRO",
+      "Visite totali:":"Łączna liczba wizyt:","Pubblicità":"Reklama"
+    },
+    tr: {
+      "Guida":"Rehber","Strumenti":"Araçlar","Galleria":"Galeri","Store":"Mağaza",
+      "Scarica App":"Uygulamayı İndir","Apri Web App Console":"Web Konsolunu Aç",
+      "Domande Frequenti":"Sıkça Sorulan Sorular","Licenza PRO Completa":"Tam PRO Lisansı",
+      "Visite totali:":"Toplam ziyaret:","Pubblicità":"Reklam"
+    },
+    nl: {
+      "Guida":"Gids","Strumenti":"Hulpmiddelen","Galleria":"Galerij","Store":"Winkel",
+      "Scarica App":"App downloaden","Apri Web App Console":"Web Console openen",
+      "Domande Frequenti":"Veelgestelde vragen","Licenza PRO Completa":"Volledige PRO-licentie",
+      "Visite totali:":"Totaal aantal bezoeken:","Pubblicità":"Advertentie"
+    }
+  };
+
+  function walkAndTranslate(lang){
+    var map = DICT[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while((node = walker.nextNode())){
+      if(!node.parentElement || /^(SCRIPT|STYLE|SELECT|OPTION|CODE|PRE)$/.test(node.parentElement.tagName)) continue;
+      if(!node.__origText) node.__origText = node.nodeValue;
+      var orig = node.__origText;
+      var trimmed = orig.trim();
+      if(!trimmed) continue;
+      if(lang === 'it' || !map){
+        node.nodeValue = orig;
+      } else if(map[trimmed]){
+        node.nodeValue = orig.replace(trimmed, map[trimmed]);
+      } else {
+        var replaced = orig;
+        Object.keys(map).forEach(function(k){
+          if(replaced.indexOf(k) !== -1) replaced = replaced.split(k).join(map[k]);
+        });
+        node.nodeValue = replaced;
+      }
+    }
+  }
+
+  function initLangSelector(){
+    var sel = document.getElementById('langSelect');
+    if(!sel){
+      var nav = document.querySelector('.nav-inner, header nav, .topbar .wrap');
+      if(nav){
+        sel = document.createElement('select');
+        sel.id = 'langSelect';
+        sel.className = 'lang-sel';
+        sel.setAttribute('aria-label', 'Language');
+        sel.style.cssText = 'background:#16161D;color:#F4F4F6;border:1px solid rgba(255,255,255,0.16);border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:700;cursor:pointer;margin-left:8px';
+        nav.appendChild(sel);
+      }
+    }
+    if(!sel) return;
+    sel.innerHTML = LANGS.map(function(l){ return '<option value="'+l[0]+'">'+l[1]+'</option>'; }).join('');
+    var saved = localStorage.getItem('tvb_site_lang');
+    if(!saved){
+      var navLang = (navigator.language || 'it').slice(0,2).toLowerCase();
+      saved = DICT[navLang] ? navLang : 'it';
+    }
+    sel.value = saved;
+    if(saved !== 'it') walkAndTranslate(saved);
+    sel.addEventListener('change', function(){
+      localStorage.setItem('tvb_site_lang', sel.value);
+      walkAndTranslate(sel.value);
+    });
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initLangSelector);
+  else initLangSelector();
+})();
