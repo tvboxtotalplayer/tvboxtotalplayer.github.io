@@ -81,4 +81,4 @@ async function sendFilteredToBox(){
   localStorage.setItem('tvbox_saved_ip',ip); if(!ip.startsWith('http'))ip='http://'+ip;
   try{ var r=await fetch(ip+'/api/upload_m3u_raw',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'Lista_Filtrata_Web',content:buildFilteredText()})}); alert(r.ok?'Lista filtrata inviata al TV Box!':'Errore invio al TV Box.'); }catch(e){ alert('TV Box non raggiungibile in LAN.'); }
 }
-</script><script src="site.js"></script></body></html>
+</script><script src="site.js?v=20261215"></script></body></html>
