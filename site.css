@@ -67,7 +67,7 @@ footer.site-foot{border-top:1px solid var(--border);padding:38px 0 48px;margin-t
 .chap h2{color:var(--gold)!important;font-size:20px!important;font-weight:800!important;margin-bottom:12px!important}
 .chap p{color:#D4D4DC;margin-bottom:10px;font-size:14.5px}
 .num{background:var(--gold)!important;color:#111!important}
-.ex{background:var(--surface-2)!important;border-left:3px solid var(--gold)!important;color:#D4D4DC!important}
+.ex{background:var(--surface-2)!important;border:1px solid var(--border)!important;border-radius:10px!important;color:#D4D4DC!important}
 .shot-box{background:#08080A!important;border:1px solid var(--border)!important;border-radius:12px!important}
 .grid,.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:20px 0}
 @media(max-width:860px){.grid,.grid-2{grid-template-columns:1fr}}

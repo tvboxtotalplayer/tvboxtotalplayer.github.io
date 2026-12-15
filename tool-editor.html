@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tool 3: Editor &amp; Fusione Liste M3U | TvBox Total Player</title><link rel="stylesheet" href="site.css"><style>.tool-box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;margin:18px 0}.tool-box textarea,.tool-box input[type=text]{width:100%;background:#0B0B0E;border:1px solid var(--border);color:var(--text);border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14px;outline:none}.dual-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.dual-grid{grid-template-columns:1fr}}</style></head><body>
+<header class="topbar"><div class="wrap nav-inner"><a href="index.html" class="brand"><img src="logo_player.png" alt="TvBox Total Player"><span>TvBox <em>Total Player</em></span></a><nav class="main-nav"><a href="index.html">Panoramica</a><a href="guida.html">Guida 8 Step</a><a href="tools.html" class="active">Strumenti Web</a><a href="skinstudio.html">Skin Studio</a><a href="store.html">Store Addon (.ttp)</a><a href="gallery.html">Gallery &amp; Video</a><a href="faq.html">FAQ</a></nav><div class="nav-actions"><a href="app.html" class="btn-ghost">Web App</a><a href="download.html" class="btn-gold">Scarica App</a></div></div></header>
+<main class="wrap">
+  <div class="ad-slot">Spazio Banner Sponsorizzato 1 - TvBox Total Player</div>
+  <div class="page-head">
+    <div class="badge">TOOL WEB N. 3 • UNIONE LISTE, ANTI-DUPLICATI &amp; INVIO AL PLAYER</div>
+    <h1>Editor &amp; Fusione Liste M3U</h1>
+    <p class="sub">Unisci due playlist M3U diverse in un&apos;unica lista ordinata, rimuovi automaticamente i canali doppi, filtra per parola chiave e invia subito la lista unificata al tuo TV Box.</p>
+  </div>
+  <div class="tool-box">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center">
+      <label class="btn-gold" style="cursor:pointer">📂 Seleziona Pi&ugrave; File (.m3u / .txt)<input type="file" accept=".m3u,.m3u8,.txt" multiple style="display:none" onchange="loadMultiFiles(this.files)"></label>
+      <button type="button" class="btn-ghost" onclick="addListSlot()">➕ Aggiungi Riquadro Lista</button>
+      <button type="button" class="btn-ghost" onclick="resetSlots()">🗑️ Svuota Tutto</button>
+    </div>
+    <div id="multiSlots" class="dual-grid">
+      <div><label style="display:block;font-weight:700;font-size:13px;margin-bottom:6px;color:var(--gold)">Lista #1</label><textarea class="m3u-slot" rows="4" placeholder="Incolla lista M3U #1..."></textarea></div>
+      <div><label style="display:block;font-weight:700;font-size:13px;margin-bottom:6px;color:var(--gold)">Lista #2</label><textarea class="m3u-slot" rows="4" placeholder="Incolla lista M3U #2..."></textarea></div>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;align-items:center">
+      <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer"><input type="checkbox" id="chkDedup" checked> Rimuovi canali duplicati (URL / Nome)</label>
+      <input type="text" id="filterKw" placeholder="Filtro opzionale (es. HD, Sport, Cinema...)" style="max-width:250px">
+      <button type="button" class="btn-gold" onclick="mergeLists()">Unisci &amp; Pulisci Liste</button>
+    </div>
+    <div id="mergeRes" style="display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
+      <div id="mergeStats" style="font-size:14px;font-weight:700;color:var(--ok);margin-bottom:10px"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <input type="text" id="boxIp3" placeholder="IP TV Box LAN (es. 192.168.1.86:8898)" style="max-width:250px">
+        <button type="button" class="btn-gold" onclick="sendMergedToBox()">Invia Subito al TV Box (Player)</button>
+        <button type="button" class="btn-ghost" onclick="downloadMergedM3u()">Scarica .m3u Unificata</button>
+      </div>
+    </div>
+  </div>
+  <div class="ad-slot">Spazio Banner Sponsorizzato 2 - TvBox Total Player</div>
+  <div class="chap">
+    <h2>Guida Completa: Come Unire Pi&ugrave; Liste ed Eliminare i Canali Duplicati</h2>
+    <p><strong>Perch&eacute; usare la fusione liste:</strong> sulla Versione Base puoi caricare fino a 2 liste attive. Unendo due playlist in un&apos;unica lista pulita e priva di doppioni ottieni un catalogo unico, ordinato e velocissimo sullo zapping.</p>
+    <p><strong>1. Carica o incolla Lista A e Lista B:</strong> puoi mescolare due file <code>.m3u</code> diversi oppure incollare flussi selezionati.</p>
+    <p><strong>2. Deduplica intelligente:</strong> lasciando attiva l&apos;opzione <b>Rimuovi canali duplicati</b>, il motore scarta automaticamente gli stream con lo stesso indirizzo URL evitando doppioni nella guida EPG.</p>
+    <p><strong>3. Invio immediato al TV Box:</strong> premi <b>Invia Subito al TV Box (Player)</b> per caricare la lista unificata sul televisore in rete locale (LAN).</p>
+  </div>
+  <div class="ad-slot">Spazio Banner Sponsorizzato 3 - TvBox Total Player</div>
+  <div class="chap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+    <div><strong style="color:var(--gold)">Prossimo Strumento (Tool N. 4):</strong><div style="color:var(--muted);font-size:13px">Personalizza colori, layout e stile Canali Recenti con Skin Studio 16:9.</div></div>
+    <a href="tool-skinstudio.html" class="btn-gold">Vai al Tool N. 4: Skin Studio 16:9 →</a>
+  </div>
+</main>
+<footer class="foot"><a href="index.html">Panoramica</a><a href="guida.html">Guida 8 Step</a><a href="tools.html">Strumenti Web</a><a href="skinstudio.html">Skin Studio</a><a href="store.html">Store Addon (.ttp)</a><a href="gallery.html">Gallery &amp; Video</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="terms.html">Termini</a></footer>
+<script>
+document.getElementById('boxIp3').value = localStorage.getItem('tvbox_saved_ip') || '';
+var mergedPayload = '';
+function addListSlot(val, title){
+  var box=document.getElementById('multiSlots'), n=box.children.length+1, d=document.createElement('div');
+  d.innerHTML='<label style="display:block;font-weight:700;font-size:13px;margin-bottom:6px;color:var(--gold)">'+(title||('Lista #'+n))+'</label><textarea class="m3u-slot" rows="4" placeholder="Incolla lista M3U #'+n+'...">'+(val||'')+'</textarea>';
+  box.appendChild(d);
+}
+function resetSlots(){ document.getElementById('multiSlots').innerHTML=''; addListSlot(); addListSlot(); document.getElementById('mergeRes').style.display='none'; }
+function loadMultiFiles(fs){
+  if(!fs||!fs.length) return;
+  Array.from(fs).forEach(function(f){
+    var r=new FileReader(); r.onload=function(e){ addListSlot(e.target.result, 'File: '+f.name); }; r.readAsText(f);
+  });
+}
+function parseEntries(txt){
+  var lines=txt.split(/\r?\n/), out=[], ext='';
+  for(var i=0;i<lines.length;i++){ var l=lines[i].trim(); if(!l)continue; if(l.startsWith('#EXTINF')) ext=l; else if(!l.startsWith('#')&&ext){ out.push({ext:ext,url:l}); ext=''; } }
+  return out;
+}
+function mergeLists(){
+  var all=[], slots=document.querySelectorAll('.m3u-slot');
+  slots.forEach(s=>{ all=all.concat(parseEntries(s.value)); });
+  if(!all.length){ alert('Inserisci o carica almeno una lista M3U valida.'); return; }
+  var dedup=document.getElementById('chkDedup').checked, kw=document.getElementById('filterKw').value.trim().toLowerCase();
+  var seen=new Set(), kept=[], removed=0;
+  all.forEach(function(item){
+    if(kw && (item.ext+' '+item.url).toLowerCase().indexOf(kw)===-1) return;
+    if(dedup && seen.has(item.url)){ removed++; return; }
+    seen.add(item.url); kept.push(item);
+  });
+  var out=['#EXTM3U']; kept.forEach(x=>{ out.push(x.ext); out.push(x.url); }); mergedPayload=out.join('\n');
+  document.getElementById('mergeStats').textContent='Uniti '+kept.length+' canali da '+slots.length+' liste (rimossi '+removed+' duplicati).';
+  document.getElementById('mergeRes').style.display='block';
+}
+function downloadMergedM3u(){ var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([mergedPayload],{type:'audio/x-mpegurl'})); a.download='lista_unificata_tvbox.m3u'; a.click(); }
+async function sendMergedToBox(){
+  var ip=document.getElementById('boxIp3').value.trim(); if(!ip){alert('Inserisci IP TV Box (es. 192.168.1.86:8898)');return;}
+  localStorage.setItem('tvbox_saved_ip',ip); if(!ip.startsWith('http'))ip='http://'+ip;
+  try{ var r=await fetch(ip+'/api/upload_m3u_raw',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'Lista_Unificata_Web',content:mergedPayload})}); alert(r.ok?'Lista unificata inviata al TV Box!':'Errore invio al TV Box.'); }catch(e){ alert('TV Box non raggiungibile in LAN.'); }
+}
+</script><script src="site.js"></script></body></html>

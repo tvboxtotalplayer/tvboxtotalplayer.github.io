@@ -1,23 +1,83 @@
-<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tool Verifica Info M3U / MAC &amp; Filtro Categorie | TvBox Total Player</title><link rel="stylesheet" href="site.css"></head><body>
-<header class="topbar"><div class="wrap nav-inner"><a href="index.html" class="brand"><img src="logo_player.png" alt="TvBox Total Player"><span>TvBox <em>Total Player</em></span></a><nav class="main-nav"><a href="index.html">Panoramica</a><a href="guida.html">Guida 8 Step</a><a href="tools.html">Strumenti Web</a><a href="skinstudio.html">Skin Studio</a><a href="store.html">Store Addon (.ttp)</a><a href="tecnologia.html">Tecnologia</a><a href="faq.html">FAQ</a></nav><div class="nav-actions"><a href="app.html" class="btn-ghost">Web App</a><a href="download.html" class="btn-gold">Scarica App</a></div></div></header>
-<div class="sec"><div class="ad-slot">📢 Spazio Banner AdSense 1 (728x90 / 320x50)</div>
-<div class="card" style="max-width:860px;margin:0 auto">
-  <span class="badge">🔎 TOOL 2 • DIAGNOSTICA &amp; COMPLETAMENTO AUTOMATICO</span>
-  <h1 style="font-size:28px;margin:10px 0">Verifica Info M3U / MAC &amp; Seleziona Categorie</h1>
-  <p style="color:#94A3B8;font-size:14px">Controlla scadenza, stato del server e connessioni attive. Anche inserendo pochi dati, il motore ricava e associa in automatico <b>SN, Device ID e User-Agent</b> e ti permette di scegliere solo le categorie d&apos;interesse prima di inviarle al TV Box.</p>
-  <label style="display:block;margin-top:12px;font-weight:700;font-size:13px">IP del tuo TV Box (es. 192.168.1.50:8898)</label>
-  <input id="ipBox" style="width:100%;padding:11px;margin:6px 0 12px;border-radius:10px;border:1px solid #334155;background:#040814;color:#fff">
-  <label style="display:block;font-weight:700;font-size:13px">Incolla Link M3U, Xtream o URL + MAC (anche dati parziali)</label>
-  <textarea id="chkRaw" rows="4" placeholder="Es. http://server.com  00:1A:79:XX:XX:XX" style="width:100%;padding:12px;margin:6px 0 12px;border-radius:10px;border:1px solid #334155;background:#040814;color:#fff;font-family:monospace"></textarea>
-  <button class="btn bp" style="width:100%;justify-content:center;font-size:15px" onclick="runCheck()">🔍 Analizza &amp; Ricostruisci Dati Mancanti</button>
-  <div id="chkOut" style="display:none;margin-top:16px;padding:16px;border-radius:12px;background:#040814;border:1px solid #22D3EE">
-    <div id="chkSummary" style="font-size:14px;margin-bottom:12px"></div>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="color:#67E8F9;font-size:13.5px">📂 Seleziona solo le categorie che vuoi vedere sulla TV:</b><div><button class="btn bs" style="padding:4px 9px;font-size:11px" onclick="toggleAllCats(true)">Tutte</button> <button class="btn bs" style="padding:4px 9px;font-size:11px" onclick="toggleAllCats(false)">Nessuna</button></div></div>
-    <div id="catList" style="max-height:240px;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px;padding:8px;border:1px solid #1E293B;border-radius:10px"></div>
-    <button class="btn bp" style="width:100%;justify-content:center;margin-top:14px;font-size:15px" onclick="sendFiltered()">🚀 Invia al Player TV con Dati Associati</button>
+<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tool 2: Ispettore Canali, Categorie &amp; Filtro Paesi | TvBox Total Player</title><link rel="stylesheet" href="site.css"><style>.tool-box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;margin:18px 0}.tool-box textarea,.tool-box input[type=text]{width:100%;background:#0B0B0E;border:1px solid var(--border);color:var(--text);border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14px;outline:none}.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.stat-c{background:#0B0B0E;border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}.stat-c strong{display:block;font-size:20px;color:var(--gold)}.stat-c span{font-size:11.5px;color:var(--muted)}.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;max-height:280px;overflow-y:auto;padding:4px}.cat-item{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0B0B0E;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12.5px;cursor:pointer}@media(max-width:760px){.stat-row{grid-template-columns:repeat(2,1fr)}}</style></head><body>
+<header class="topbar"><div class="wrap nav-inner"><a href="index.html" class="brand"><img src="logo_player.png" alt="TvBox Total Player"><span>TvBox <em>Total Player</em></span></a><nav class="main-nav"><a href="index.html">Panoramica</a><a href="guida.html">Guida 8 Step</a><a href="tools.html" class="active">Strumenti Web</a><a href="skinstudio.html">Skin Studio</a><a href="store.html">Store Addon (.ttp)</a><a href="gallery.html">Gallery &amp; Video</a><a href="faq.html">FAQ</a></nav><div class="nav-actions"><a href="app.html" class="btn-ghost">Web App</a><a href="download.html" class="btn-gold">Scarica App</a></div></div></header>
+<main class="wrap">
+  <div class="ad-slot">Spazio Banner Sponsorizzato 1 - TvBox Total Player</div>
+  <div class="page-head">
+    <div class="badge">TOOL WEB N. 2 • ISPEZIONE INTERNA &amp; ALLEGGERIMENTO LISTE</div>
+    <h1>Ispettore Canali, Categorie &amp; Filtro Paesi</h1>
+    <p class="sub">Apri l&apos;interno di una lista M3U prima di caricarla sulla TV: conta automaticamente canali Live, Film e Serie TV, seleziona solo i Paesi e i gruppi che ti interessano ed elimina decine di migliaia di canali inutili per rendere il TV Box velocissimo.</p>
   </div>
-  <div id="sendMsg" style="margin-top:12px;font-weight:700;font-size:13.5px"></div>
-</div>
-<div class="ad-slot">📢 Spazio Banner AdSense 2 (728x90 / 320x50)</div></div>
-<footer><div><a href="tools.html">Tutti i Tool</a><a href="tool-liste.html">Liste</a><a href="tool-skinstudio.html">Skin Studio</a><a href="tool-backup.html">Backup</a><a href="guida.html">Guida</a><a href="privacy.html">Privacy</a></div></footer>
-<script src="site.js"></script><script>const ipEl=document.getElementById('ipBox');ipEl.value=new URLSearchParams(location.search).get('box')||localStorage.getItem('ttp_box_ip')||'';let lastProbe=null;function baseUrl(){const ip=ipEl.value.trim();localStorage.setItem('ttp_box_ip',ip);return ip.startsWith('http')?ip:('http://'+ip);}async function runCheck(){const raw=document.getElementById('chkRaw').value.trim();const msg=document.getElementById('sendMsg');if(!ipEl.value.trim()||!raw){msg.style.color='#F59E0B';msg.textContent='⚠️ Inserisci IP TV Box e dati della lista.';return;}msg.style.color='#38BDF8';msg.textContent='⏳ Analisi server e ricostruzione SN / Device ID / User-Agent...';try{const r=await fetch(baseUrl()+'/api/mac/inspect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({raw:raw})});const j=await r.json();lastProbe=j;document.getElementById('chkOut').style.display='block';document.getElementById('chkSummary').innerHTML=j.ok?('✅ <b>Server Attivo</b> • Scadenza: <b>'+(j.expiry||'N/D')+'</b> • Connessioni: <b>'+(j.cons||'0/1')+'</b><br><span style="color:#34D399;font-size:12.5px">🧠 Associati automaticamente: User-Agent, Device ID e Serial Number</span>'):('⚠️ '+(j.error||'Impossibile leggere i dettagli'));const cl=document.getElementById('catList');cl.innerHTML='';(j.categories||[]).forEach(c=>{const l=document.createElement('label');l.style.cssText='font-size:12.5px;display:flex;align-items:center;gap:6px;background:#091124;padding:6px 8px;border-radius:7px';l.innerHTML='<input type="checkbox" checked value="'+c.replace(/"/g,'&quot;')+'"> '+c;cl.appendChild(l);});msg.textContent='';}catch(e){msg.style.color='#F87171';msg.textContent='❌ TV Box non raggiungibile.';}}function toggleAllCats(v){document.querySelectorAll('#catList input').forEach(i=>i.checked=v);}async function sendFiltered(){const raw=document.getElementById('chkRaw').value.trim();const hidden=[...document.querySelectorAll('#catList input')].filter(i=>!i.checked).map(i=>i.value);const msg=document.getElementById('sendMsg');msg.style.color='#38BDF8';msg.textContent='⏳ Invio lista filtrata al TV Box...';try{const r=await fetch(baseUrl()+'/api/playlist/smart',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({raw:raw,hiddenCategories:hidden,autoFillMeta:true})});const j=await r.json();msg.style.color=j.ok?'#34D399':'#F87171';msg.textContent=j.ok?'✅ Lista inviata con dati tecnici completati e categorie filtrate!':('⚠️ '+(j.error||'Errore invio'));}catch(e){msg.style.color='#F87171';msg.textContent='❌ Errore connessione col TV Box.';}}</script></body></html>
+  <div class="tool-box">
+    <label style="display:block;font-weight:700;font-size:13.5px;margin-bottom:8px;color:var(--gold)">1. Carica un file .m3u dal tuo dispositivo oppure incolla il contenuto della lista:</label>
+    <textarea id="m3uRaw" rows="4" placeholder="#EXTM3U&#10;#EXTINF:-1 group-title=&quot;Italia&quot;,Canale Demo 1&#10;https://..."></textarea>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center">
+      <label class="btn-ghost" style="cursor:pointer">Carica File .m3u / .m3u8<input type="file" accept=".m3u,.m3u8,.txt" style="display:none" onchange="readM3uFile(this.files)"></label>
+      <button type="button" class="btn-gold" onclick="inspectM3uContent()">Ispeziona Canali &amp; Categorie</button>
+      <button type="button" class="btn-ghost" id="btnCatAll" style="display:none" onclick="toggleCats(true)">Seleziona Tutte</button>
+      <button type="button" class="btn-ghost" id="btnCatNone" style="display:none" onclick="toggleCats(false)">Deseleziona Tutte</button>
+      <button type="button" class="btn-ghost" id="btnCatIt" style="display:none;color:var(--gold)" onclick="onlyItalianCats()">Solo Italia (IT)</button>
+    </div>
+    <div id="inspOut" style="display:none">
+      <div class="stat-row">
+        <div class="stat-c"><strong id="stTot">0</strong><span>Totale Voci</span></div>
+        <div class="stat-c"><strong id="stLive">0</strong><span>Canali Live TV</span></div>
+        <div class="stat-c"><strong id="stVod">0</strong><span>Film &amp; Serie VOD</span></div>
+        <div class="stat-c"><strong id="stGrp">0</strong><span>Categorie / Gruppi</span></div>
+      </div>
+      <div id="catList" class="cat-grid"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center">
+        <button type="button" class="btn-gold" onclick="downloadFilteredM3u()">Scarica Lista .m3u Alleggerita</button>
+        <input type="text" id="boxIp2" placeholder="IP TV Box LAN (es. 192.168.1.86:8898)" style="max-width:250px">
+        <button type="button" class="btn-ghost" onclick="sendFilteredToBox()">Invia Filtrata al TV Box</button>
+      </div>
+    </div>
+  </div>
+  <div class="ad-slot">Spazio Banner Sponsorizzato 2 - TvBox Total Player</div>
+  <div class="chap">
+    <h2>Guida Completa: Perch&eacute; Alleggerire le Liste Rende il TV Box 3 Volte Pi&ugrave; Veloce</h2>
+    <p><strong>Il problema delle liste troppo grandi:</strong> molte playlist contengono oltre 30.000 canali di decine di Paesi diversi che non guarderai mai. Sui TV Box Android o sulle Smart TV, caricare migliaia di gruppi inutili rallenta l&apos;apertura della guida EPG e consuma memoria RAM.</p>
+    <p><strong>1. Ispezione istantanea:</strong> carica il file <code>.m3u</code> (o incollane il testo) e premi <b>Ispeziona Canali &amp; Categorie</b> per vedere subito la suddivisione esatta tra <b>Canali Live</b> e <b>Film/Serie VOD</b>.</p>
+    <p><strong>2. Filtro rapido per Paese o Gruppo:</strong> usa il tasto <b>Solo Italia (IT)</b> oppure spunta manualmente solo le categorie che ti interessano (Sport, Cinema, Documentari, Intrattenimento).</p>
+    <p><strong>3. Esportazione o invio diretto:</strong> scarica il nuovo file <code>.m3u</code> pulito sul tuo Tablet/PC/Smartphone oppure invialo direttamente al TV Box sullo stesso Wi-Fi.</p>
+  </div>
+  <div class="ad-slot">Spazio Banner Sponsorizzato 3 - TvBox Total Player</div>
+  <div class="chap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+    <div><strong style="color:var(--gold)">Prossimo Strumento (Tool N. 3):</strong><div style="color:var(--muted);font-size:13px">Unisci due liste diverse ed elimina i canali duplicati con l&apos;Editor &amp; Fusione Liste.</div></div>
+    <a href="tool-editor.html" class="btn-gold">Vai al Tool N. 3: Editor &amp; Fusione Liste →</a>
+  </div>
+</main>
+<footer class="foot"><a href="index.html">Panoramica</a><a href="guida.html">Guida 8 Step</a><a href="tools.html">Strumenti Web</a><a href="skinstudio.html">Skin Studio</a><a href="store.html">Store Addon (.ttp)</a><a href="gallery.html">Gallery &amp; Video</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="terms.html">Termini</a></footer>
+<script>
+document.getElementById('boxIp2').value = localStorage.getItem('tvbox_saved_ip') || '';
+var parsedItems = [], groupCounts = {};
+function readM3uFile(fs){ if(!fs||!fs[0])return; var r=new FileReader(); r.onload=function(e){ document.getElementById('m3uRaw').value=e.target.result; inspectM3uContent(); }; r.readAsText(fs[0]); }
+function inspectM3uContent(){
+  var lines=document.getElementById('m3uRaw').value.split(/\r?\n/); parsedItems=[]; groupCounts={}; var curExt='', curGrp='Generale', vod=0;
+  for(var i=0;i<lines.length;i++){
+    var l=lines[i].trim(); if(!l) continue;
+    if(l.startsWith('#EXTINF')){ curExt=l; var gm=l.match(/group-title="([^"]*)"/i); curGrp=(gm&&gm[1].trim())?gm[1].trim():'Generale'; }
+    else if(!l.startsWith('#') && curExt){ var isVod=/\.(mp4|mkv|avi)$/i.test(l)||/\/(movie|series)\//i.test(l); if(isVod) vod++; parsedItems.push({ext:curExt,url:l,grp:curGrp}); groupCounts[curGrp]=(groupCounts[curGrp]||0)+1; curExt=''; }
+  }
+  if(!parsedItems.length){ alert('Nessun canale valido trovato nel testo M3U.'); return; }
+  var grps=Object.keys(groupCounts);
+  document.getElementById('stTot').textContent=parsedItems.length; document.getElementById('stVod').textContent=vod;
+  document.getElementById('stLive').textContent=parsedItems.length-vod; document.getElementById('stGrp').textContent=grps.length;
+  var box=document.getElementById('catList'); box.innerHTML='';
+  grps.forEach(function(g){ var lb=document.createElement('label'); lb.className='cat-item'; lb.innerHTML='<span style="display:flex;align-items:center;gap:7px;overflow:hidden"><input type="checkbox" class="cat-chk" value="'+g.replace(/"/g,'&quot;')+'" checked><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+g+'</span></span><b style="color:var(--gold)">'+groupCounts[g]+'</b>'; box.appendChild(lb); });
+  ['inspOut','btnCatAll','btnCatNone','btnCatIt'].forEach(id=>document.getElementById(id).style.display=id==='inspOut'?'block':'inline-flex');
+}
+function toggleCats(v){ document.querySelectorAll('.cat-chk').forEach(c=>c.checked=v); }
+function onlyItalianCats(){ document.querySelectorAll('.cat-chk').forEach(c=>c.checked=/\b(it|ita|italia|italian)\b/i.test(c.value)); }
+function buildFilteredText(){
+  var sel=new Set(Array.from(document.querySelectorAll('.cat-chk:checked')).map(c=>c.value));
+  var out=['#EXTM3U']; parsedItems.forEach(x=>{ if(sel.has(x.grp)){ out.push(x.ext); out.push(x.url); } }); return out.join('\n');
+}
+function downloadFilteredM3u(){
+  var txt=buildFilteredText(), a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([txt],{type:'audio/x-mpegurl'})); a.download='lista_filtrata_tvbox.m3u'; a.click();
+}
+async function sendFilteredToBox(){
+  var ip=document.getElementById('boxIp2').value.trim(); if(!ip){alert('Inserisci IP TV Box (es. 192.168.1.86:8898)');return;}
+  localStorage.setItem('tvbox_saved_ip',ip); if(!ip.startsWith('http'))ip='http://'+ip;
+  try{ var r=await fetch(ip+'/api/upload_m3u_raw',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'Lista_Filtrata_Web',content:buildFilteredText()})}); alert(r.ok?'Lista filtrata inviata al TV Box!':'Errore invio al TV Box.'); }catch(e){ alert('TV Box non raggiungibile in LAN.'); }
+}
+</script><script src="site.js"></script></body></html>

@@ -1,19 +1,144 @@
-<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tool Skin Studio &amp; Creator 16:9 | TvBox Total Player</title><link rel="stylesheet" href="site.css"><style>@media(min-width:1360px){.studio-wrap{display:grid;grid-template-columns:168px minmax(0,1fr) 168px;gap:14px;max-width:1460px;margin:18px auto;padding:0 14px}.side-ad{display:flex!important}}.side-ad{display:none;align-items:center;justify-content:center;min-height:600px;background:#091124;border:1px dashed rgba(34,211,238,.35);border-radius:12px;color:#64748B;font-size:11.5px;text-align:center;padding:8px}</style></head><body>
-<header class="topbar"><div class="wrap nav-inner"><a href="index.html" class="brand"><img src="logo_player.png" alt="TvBox Total Player"><span>TvBox <em>Total Player</em></span></a><nav class="main-nav"><a href="index.html">Panoramica</a><a href="guida.html">Guida 8 Step</a><a href="tools.html">Strumenti Web</a><a href="skinstudio.html">Skin Studio</a><a href="store.html">Store Addon (.ttp)</a><a href="tecnologia.html">Tecnologia</a><a href="faq.html">FAQ</a></nav><div class="nav-actions"><a href="app.html" class="btn-ghost">Web App</a><a href="download.html" class="btn-gold">Scarica App</a></div></div></header>
-<div class="studio-wrap"><div class="side-ad">📢 Banner Studio SX<br>(160x600)</div><div>
-<div class="card"><span class="badge">🎭 TOOL 3 • 40+ SKIN PRONTE &amp; ANTEPRIMA TV 16:9</span><h1 style="font-size:26px;margin:8px 0">Skin Studio &amp; Creator (Versione Base: 1 Skin Attiva)</h1><p style="color:#94A3B8;font-size:13.5px">Scegli una delle 40+ skin preconfigurate o personalizza colori, caratteri e colonne con anteprima televisiva 16:9 in tempo reale prima di inviarla al TV Box.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0">
-  <div><label style="font-size:12px;font-weight:700">IP TV Box</label><input id="ipBox" style="width:100%;padding:9px;border-radius:8px;border:1px solid #334155;background:#040814;color:#fff"></div>
-  <div><label style="font-size:12px;font-weight:700">Preset (40+ Skin)</label><select id="skPre" onchange="updPrev()" style="width:100%;padding:9px;border-radius:8px;border:1px solid #334155;background:#040814;color:#fff"><option value="cyber">01. Cyber Neon Cyan (Default)</option><option value="tivimate">02. Emulazione Classic 2 Colonne</option><option value="sky">03. Blu Satellitare 6 Colonne</option><option value="amoled">04. Nero Assoluto OLED</option><option value="emerald">05. Smeraldo Sport 4 Colonne</option><option value="senior">06. Caratteri Grandi Alta Leggibilit&agrave;</option></select></div>
-  <div><label style="font-size:12px;font-weight:700">Colore Accento</label><input type="color" id="skAcc" value="#22D3EE" onchange="updPrev()" style="width:100%;height:38px;border-radius:8px;border:1px solid #334155;background:#040814"></div>
-  <div><label style="font-size:12px;font-weight:700">Colore Sfondo Pannelli</label><input type="color" id="skBg" value="#091124" onchange="updPrev()" style="width:100%;height:38px;border-radius:8px;border:1px solid #334155;background:#040814"></div>
-</div>
-<div id="prev169" style="width:100%;aspect-ratio:16/9;max-height:360px;margin:14px auto;border-radius:14px;border:2px solid #22D3EE;background:#091124;padding:16px;display:grid;grid-template-columns:180px 1fr;gap:12px">
-  <div style="border-right:1px solid rgba(255,255,255,.12);padding-right:10px"><b id="pvTitle" style="color:#22D3EE;font-size:14px">📺 GUIDA TV</b><div style="margin-top:10px;padding:8px;border-radius:8px;background:rgba(34,211,238,.18);font-size:12.5px;font-weight:700">1 • Rai 1 HD</div><div style="padding:8px;font-size:12.5px;color:#94A3B8">2 • Rai 2 HD</div><div style="padding:8px;font-size:12.5px;color:#94A3B8">3 • Canale 5 HD</div><div style="padding:8px;font-size:12.5px;color:#94A3B8">4 • Italia 1 HD</div></div>
-  <div style="display:flex;flex-direction:column;justify-content:space-between"><div style="background:#000;border-radius:10px;flex:1;display:flex;align-items:center;justify-content:center;color:#64748B;font-size:13px">▶️ Anteprima Live TV 16:9</div><div id="pvBar" style="margin-top:10px;padding:10px;border-radius:10px;background:rgba(34,211,238,.14);border:1px solid #22D3EE;font-size:12.5px"><b>20:30 — Programma in Onda</b> • Audio ITA • Full HD 50fps</div></div>
-</div>
-<div id="skMsg" style="margin-bottom:10px;font-weight:700;font-size:13px"></div>
-<button class="btn bp" style="width:100%;justify-content:center;font-size:15px" onclick="pushSkin()">🚀 Applica Skin sul TV Box</button>
-</div></div><div class="side-ad">📢 Banner Studio DX<br>(160x600)</div></div>
-<footer><div><a href="tools.html">Tutti i Tool</a><a href="tool-liste.html">Liste</a><a href="tool-verifica.html">Verifica Info</a><a href="tool-skinstudio.html">Skin Studio</a><a href="tool-backup.html">Backup</a><a href="guida.html">Guida</a></div></footer>
-<script src="site.js"></script><script>const ipEl=document.getElementById('ipBox');ipEl.value=new URLSearchParams(location.search).get('box')||localStorage.getItem('ttp_box_ip')||'';function updPrev(){const acc=document.getElementById('skAcc').value;const bg=document.getElementById('skBg').value;const p=document.getElementById('prev169');p.style.background=bg;p.style.borderColor=acc;document.getElementById('pvTitle').style.color=acc;document.getElementById('pvBar').style.borderColor=acc;}async function pushSkin(){const ip=ipEl.value.trim();const msg=document.getElementById('skMsg');if(!ip){msg.style.color='#F59E0B';msg.textContent='⚠️ Inserisci l\'IP del TV Box.';return;}localStorage.setItem('ttp_box_ip',ip);const base=ip.startsWith('http')?ip:('http://'+ip);try{const r=await fetch(base+'/api/theme',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accent:document.getElementById('skAcc').value,bg:document.getElementById('skBg').value,preset:document.getElementById('skPre').value})});const j=await r.json();msg.style.color=j.ok?'#34D399':'#F87171';msg.textContent=j.ok?'✅ Skin applicata sul TV Box!':'⚠️ Errore applicazione skin';}catch(e){msg.style.color='#F87171';msg.textContent='❌ TV Box non raggiungibile.';}}</script></body></html>
+<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tool 4: Skin Studio 16:9 &amp; Preview Live | TvBox Total Player</title><link rel="stylesheet" href="site.css"><style>.tool-box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;margin:18px 0}.preset-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}.pr-btn{background:#0B0B0E;border:1px solid var(--border);color:var(--text);border-radius:10px;padding:10px;text-align:left;cursor:pointer;font-size:12.5px;font-weight:700;transition:.15s}.pr-btn:hover,.pr-btn.act{border-color:var(--gold);background:rgba(226,177,91,0.12)}.sk-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:18px;align-items:start}.tv-sim{aspect-ratio:16/9;border-radius:14px;border:2px solid var(--border);padding:14px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}.sim-cols{display:grid;gap:8px;height:66%}.sim-box{background:rgba(255,255,255,0.08);border-radius:8px;padding:8px;font-size:11px}.sim-rec{background:rgba(0,0,0,0.7);border-radius:8px;padding:6px 10px;font-size:11px;display:flex;gap:8px;align-items:center}.tool-box select,.tool-box input[type=text]{width:100%;background:#0B0B0E;border:1px solid var(--border);color:var(--text);border-radius:9px;padding:9px 11px;font-size:13.5px;margin-top:4px}#fullPrevModal{display:none;position:fixed;inset:0;z-index:9999;background:rgba(5,5,8,0.96);flex-direction:column;align-items:center;justify-content:center;padding:12px;gap:10px}
+#fullPrevScreen{width:min(92vw,960px);max-height:72vh;aspect-ratio:16/9;border-radius:14px;border:3px solid var(--gold);padding:14px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.9)}
+.pip-tv{background:linear-gradient(135deg,#1d4ed8,#0f172a 60%,#059669);border:2px solid rgba(255,255,255,0.35);border-radius:10px;padding:8px;display:flex;flex-direction:column;justify-content:space-between;position:relative;min-height:86px}
+.epg-row{padding:5px 8px;border-radius:6px;margin-top:4px;font-size:11px;display:flex;justify-content:space-between}
+.rec-card{background:rgba(255,255,255,0.1);border-radius:7px;padding:5px 8px;font-size:10.5px}@media(max-width:860px){.sk-grid{grid-template-columns:1fr}.preset-bar{grid-template-columns:repeat(2,1fr)}}</style></head><body>
+<header class="topbar"><div class="wrap nav-inner"><a href="index.html" class="brand"><img src="logo_player.png" alt="TvBox Total Player"><span>TvBox <em>Total Player</em></span></a><nav class="main-nav"><a href="index.html">Panoramica</a><a href="guida.html">Guida 8 Step</a><a href="tools.html" class="active">Strumenti Web</a><a href="skinstudio.html">Skin Studio</a><a href="store.html">Store Addon (.ttp)</a><a href="gallery.html">Gallery &amp; Video</a><a href="faq.html">FAQ</a></nav><div class="nav-actions"><a href="app.html" class="btn-ghost">Web App</a><a href="download.html" class="btn-gold">Scarica App</a></div></div></header>
+<main class="wrap">
+  <div class="ad-slot">Spazio Banner Sponsorizzato 1 - TvBox Total Player</div>
+  <div class="page-head">
+    <div class="badge">TOOL WEB N. 4 • SKIN STUDIO VISUALE 16:9 (STILE WEB APP)</div>
+    <h1>Skin Studio 16:9 — Crea o Scegli la Tua Interfaccia TV</h1>
+    <p class="sub">Parti da uno degli 8 modelli pronti oppure personalizza colori, colonne, posizione del monitor PiP e stile Canali Recenti. Premi <b>Preview Finale</b> per vederla a schermo intero e inviala al TV Box (max 2 plugin/skin contemporanei su Base, illimitati su PRO).</p>
+  </div>
+  <div class="tool-box">
+    <div style="font-size:13px;font-weight:800;color:var(--gold);margin-bottom:8px">1. Scegli un Modello Pronto (1 Clic):</div>
+    <div class="preset-bar">
+      <button type="button" class="pr-btn act" onclick="applyPreset(this,'Champagne Gold','#12131A','#E2B15B','3','horizontal','top-right')">Obsidian Gold</button>
+      <button type="button" class="pr-btn" onclick="applyPreset(this,'Sky Q Card Wall','#0B192C','#38BDF8','3','horizontal','top-right')">Sky Q Blu</button>
+      <button type="button" class="pr-btn" onclick="applyPreset(this,'Apple TV+ Glass','#16181D','#F4F4F6','2','pill','top-right')">Apple TV Glass</button>
+      <button type="button" class="pr-btn" onclick="applyPreset(this,'Cinema Pure Red','#18090B','#EF4444','3','grid','bottom-right')">Cinema Red</button>
+      <button type="button" class="pr-btn" onclick="applyPreset(this,'Cyber Neon HUD','#071318','#00E5FF','3','horizontal','top-left')">Cyber Neon</button>
+      <button type="button" class="pr-btn" onclick="applyPreset(this,'Sport Arena Pro','#071B14','#10B981','3','horizontal','top-right')">Sport Emerald</button>
+      <button type="button" class="pr-btn" onclick="applyPreset(this,'TiviMate Classic','#0E1420','#F59E0B','2','horizontal','top-right')">TiviMate Style</button>
+      <button type="button" class="pr-btn" onclick="applyPreset(this,'OLED Pure Black','#000000','#E2B15B','2','pill','fullscreen')">OLED Black</button>
+    </div>
+    <div class="sk-grid">
+      <div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><button type="button" class="pr-btn act vtab" onclick="setSimView('epg',this)">📺 1. Guida EPG</button><button type="button" class="pr-btn vtab" onclick="setSimView('fs',this)">🎬 2. Fullscreen &amp; OSD</button><button type="button" class="pr-btn vtab" onclick="setSimView('rec',this)">🕒 3. Canali Recenti</button><button type="button" class="pr-btn vtab" onclick="setSimView('menu',this)">📂 4. Menu &amp; Card</button></div><div id="tvSim" class="tv-sim" style="background:linear-gradient(135deg,#12131A,#090A0F)">
+          <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800"><span id="simTitle" style="color:#E2B15B">CHAMPAGNE GOLD • ANTEPRIMA LIVE</span><span>21:00 • 4K HDR</span></div>
+          <div id="simCols" class="sim-cols" style="grid-template-columns:1fr 1.3fr 1fr">
+            <div class="sim-box"><b>Categorie</b><br>• Cinema &amp; Serie<br>• Sport &amp; Motori<br>• Documentari</div>
+            <div class="sim-box"><b>Canali &amp; EPG</b><br>101 Total Cinema HD<br>102 Arena Sport 1<br>103 Terra &amp; Spazio</div>
+            <div class="sim-box" id="simPip"><b>Monitor Video PiP</b><br>Alto a Destra</div>
+          </div>
+          <div id="simRec" class="sim-rec"><b style="color:#E2B15B">Recenti (Barra Orizzontale):</b> <span>[101 Cinema] [102 Sport] [103 Natura]</span></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center">
+          <button type="button" class="btn-gold" onclick="openFullPreview()">Preview Finale Schermo Intero</button>
+          <input type="text" id="boxIp4" placeholder="IP TV Box LAN (es. 192.168.1.86:8898)" style="max-width:230px;margin:0">
+          <button type="button" class="btn-ghost" onclick="sendSkinToBox()">Invia al TV Box</button>
+          <button type="button" class="btn-ghost" onclick="downloadSkinTtp()">Scarica .ttp</button>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:9px">
+        <div><label style="font-size:12px;font-weight:700;color:var(--gold)">Nome della Skin</label><input type="text" id="skName" value="Champagne Gold" oninput="updSim()"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div><label style="font-size:12px;font-weight:700;color:var(--gold)">Colore Sfondo</label><input type="color" id="skBg" value="#12131A" oninput="updSim()" style="width:100%;height:38px;border:none;border-radius:8px;cursor:pointer"></div>
+          <div><label style="font-size:12px;font-weight:700;color:var(--gold)">Colore Accento</label><input type="color" id="skAc" value="#E2B15B" oninput="updSim()" style="width:100%;height:38px;border:none;border-radius:8px;cursor:pointer"></div>
+        </div>
+        <div><label style="font-size:12px;font-weight:700;color:var(--gold)">Stile Barra OSD (Fullscreen)</label><select id="skOsd" onchange="updSim()"><option value="modern">Barra Moderna Glass (Consigliata)</option><option value="compact">Barra Compatta Sottile</option><option value="classic">Barra Classica Full-Width</option></select></div><div><label style="font-size:12px;font-weight:700;color:var(--gold)">Trasparenza Pannelli TV</label><select id="skAlpha" onchange="updSim()"><option value="0.88">88% Opaco (Alta Leggibilit&agrave;)</option><option value="0.72">72% Vetro Semitrasparente</option><option value="0.96">96% Solido Scuro</option></select></div>
+        <div><label style="font-size:12px;font-weight:700;color:var(--gold)">Colonne Guida EPG</label><select id="skCols" onchange="updSim()"><option value="3">3 Colonne (Categorie + Canali + PiP)</option><option value="2">2 Colonne Compatte (Canali + PiP)</option></select></div>
+        <div><label style="font-size:12px;font-weight:700;color:var(--gold)">Posizione Monitor Video PiP</label><select id="skPip" onchange="updSim()"><option value="top-right">Alto a Destra</option><option value="bottom-right">Basso a Destra</option><option value="top-left">Alto a Sinistra</option><option value="fullscreen">Sfondo a Tutto Schermo</option></select></div>
+        <div><label style="font-size:12px;font-weight:700;color:var(--gold)">Stile Popup Canali Recenti</label><select id="skRec" onchange="updSim()"><option value="horizontal">Barra Orizzontale in Basso (stile TiviMate)</option><option value="vertical">Card Verticale a Sinistra</option><option value="grid">Griglia Compatta 2 Colonne</option><option value="pill">Pillola Minimal Trasparente</option></select></div>
+      </div>
+    </div>
+  </div>
+  <div id="fullPrevModal">
+    <div style="font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.06em">ANTEPRIMA FINALE TV 16:9 — COME APPARIR&Agrave; SUL TELEVISORE</div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button type="button" class="pr-btn" onclick="switchModalView('epg')">📺 Guida EPG</button><button type="button" class="pr-btn" onclick="switchModalView('fs')">🎬 Fullscreen &amp; OSD</button><button type="button" class="pr-btn" onclick="switchModalView('rec')">🕒 Canali Recenti</button><button type="button" class="pr-btn" onclick="switchModalView('menu')">📂 Menu &amp; Card</button></div><div id="fullPrevScreen"></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+      <button type="button" class="btn-ghost" onclick="closeFullPreview()">← Torna all&apos;Editor</button>
+      <button type="button" class="btn-gold" onclick="sendSkinToBox()">🚀 Invia Subito al TV Box</button>
+      <button type="button" class="btn-ghost" onclick="downloadSkinTtp()">⬇️ Scarica File .ttp</button>
+    </div>
+  </div>
+  <div class="ad-slot">Spazio Banner Sponsorizzato 2 - TvBox Total Player</div>
+  <div class="chap">
+    <h2>Guida Completa: Come Creare e Applicare la Tua Skin TV Personalizzata</h2>
+    <p><strong>1. Parti da un modello pronto o crea da zero:</strong> scegli uno degli 8 temi preconfigurati (Obsidian Gold, Sky Q Blu, Apple TV Glass, TiviMate Style, OLED Black, ecc.) e personalizza liberamente colore di sfondo, colore di evidenziazione, colonne EPG, riquadro PiP e stile dei Canali Recenti.</p>
+    <p><strong>2. Verifica con Preview Finale a schermo intero:</strong> premi <b>Preview Finale Schermo Intero</b> per aprire il terminale TV 16:9 e controllare ogni dettaglio prima di inviarlo al televisore; con <b>Torna all&apos;Editor</b> rientri subito alle modifiche.</p>
+    <p><strong>3. Invio al TV Box (Base &amp; PRO):</strong> la <b>Versione Base</b> consente di mantenere fino a <b>2 plugin o skin contemporanei</b> in rete locale (LAN); la <b>Versione PRO</b> sblocca skin e plugin illimitati su 3 dispositivi.</p>
+  </div>
+  <div class="ad-slot">Spazio Banner Sponsorizzato 3 - TvBox Total Player</div>
+  <div class="chap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+    <div><strong style="color:var(--gold)">Prossimo Strumento (Tool N. 5):</strong><div style="color:var(--muted);font-size:13px">Esporta, ripristina o clona l&apos;intera configurazione su pi&ugrave; TV Box.</div></div>
+    <a href="tool-backup.html" class="btn-gold">Vai al Tool N. 5: Backup &amp; Clonazione →</a>
+  </div>
+</main>
+<footer class="foot"><a href="index.html">Panoramica</a><a href="guida.html">Guida 8 Step</a><a href="tools.html">Strumenti Web</a><a href="skinstudio.html">Skin Studio</a><a href="store.html">Store Addon (.ttp)</a><a href="gallery.html">Gallery &amp; Video</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="terms.html">Termini</a></footer>
+<script>
+document.getElementById('boxIp4').value = localStorage.getItem('tvbox_saved_ip') || ''; window.addEventListener('DOMContentLoaded',function(){ var d=sessionStorage.getItem('sk_draft'); if(d){ try{ var o=JSON.parse(d); document.getElementById('skName').value=o.name||''; document.getElementById('skBg').value=o.bgColor||'#12131A'; document.getElementById('skAc').value=o.accentColor||'#E2B15B'; document.getElementById('skCols').value=o.columns||'3'; document.getElementById('skPip').value=o.pipPosition||'top-right'; document.getElementById('skRec').value=o.recentStyle||'horizontal'; updSim(); }catch(e){} } });
+function applyPreset(btn, name, bg, ac, cols, rec, pip){
+  document.querySelectorAll('.pr-btn').forEach(b=>b.classList.remove('act')); btn.classList.add('act');
+  document.getElementById('skName').value=name; document.getElementById('skBg').value=bg; document.getElementById('skAc').value=ac;
+  document.getElementById('skCols').value=cols; document.getElementById('skRec').value=rec; document.getElementById('skPip').value=pip;
+  updSim();
+}
+var SIM_VIEW = 'epg';
+function setSimView(v, btn){
+  SIM_VIEW = v;
+  document.querySelectorAll('.vtab').forEach(b=>b.classList.remove('act'));
+  if(btn) btn.classList.add('act');
+  updSim();
+}
+function renderTvHtml(viewMode){
+  var nm=document.getElementById('skName').value||'Custom Skin', bg=document.getElementById('skBg').value, ac=document.getElementById('skAc').value;
+  var cols=document.getElementById('skCols').value, rec=document.getElementById('skRec').value, pip=document.getElementById('skPip').value;
+  var osd=(document.getElementById('skOsd')||{value:'modern'}).value, al=(document.getElementById('skAlpha')||{value:'0.88'}).value;
+  var videoStage='linear-gradient(125deg,#0f172a 0%,#1e3a8a 45%,#065f46 100%)';
+  var topBar='<div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;z-index:3"><span style="color:'+ac+'">● '+nm.toUpperCase()+'</span><span style="background:rgba(0,0,0,0.55);padding:2px 8px;border-radius:999px">21:15 • 4K HDR 50fps</span></div>';
+  if(viewMode==='fs'){
+    var osdW=(osd==='compact')?'width:74%;align-self:center;':'width:100%;';
+    var osdBox='<div style="'+osdW+'background:rgba(8,10,15,'+al+');border:1.5px solid '+ac+';border-radius:12px;padding:12px 14px;z-index:3"><div style="display:flex;justify-content:space-between;align-items:center"><div><span style="background:'+ac+';color:#111;font-weight:900;padding:2px 7px;border-radius:5px;font-size:10px;margin-right:6px">101</span><b style="font-size:13px">Total Cinema 1 HD</b><div style="font-size:11px;color:#cbd5e1;margin-top:2px">In onda: Prima Serata — Cinema d&apos;Autore (21:00 - 23:00)</div></div><div style="text-align:right;font-size:10px;color:'+ac+'"><b>H.265 • 50fps</b><br>Audio ITA 5.1</div></div><div style="height:4px;background:rgba(255,255,255,0.18);border-radius:4px;margin-top:8px"><div style="width:42%;height:100%;background:'+ac+';border-radius:4px"></div></div></div>';
+    return { bg: videoStage, html: topBar+'<div style="text-align:center;color:rgba(255,255,255,0.45);font-size:12px;font-weight:700">SCHERMO INTERO LIVE TV • PREMERE OK PER GUIDA EPG</div>'+osdBox };
+  }
+  if(viewMode==='rec'){
+    var rLayer='';
+    if(rec==='horizontal'){ rLayer='<div style="background:rgba(8,10,15,'+al+');border:1.5px solid '+ac+';border-radius:12px;padding:10px;z-index:4"><div style="font-size:11px;font-weight:800;color:'+ac+';margin-bottom:6px">🕒 CANALI RECENTI (BARRA ORIZZONTALE TIVIMATE) • [REC] [PiP]</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px"><div class="rec-card" style="border:1px solid '+ac+'"><b>101</b> Cinema 1</div><div class="rec-card"><b>102</b> Arena Sport</div><div class="rec-card"><b>103</b> Terra 4K</div><div class="rec-card"><b>104</b> News 24</div></div></div>'; }
+    else if(rec==='vertical'){ rLayer='<div style="position:absolute;left:14px;top:40px;bottom:14px;width:165px;background:rgba(8,10,15,'+al+');border:1.5px solid '+ac+';border-radius:12px;padding:10px;z-index:4"><b style="color:'+ac+';font-size:11px">🕒 RECENTI</b><div class="rec-card" style="margin-top:7px;border:1px solid '+ac+'">101 Cinema 1</div><div class="rec-card" style="margin-top:5px">102 Arena Sport</div><div class="rec-card" style="margin-top:5px">103 Terra 4K</div></div>'; }
+    else if(rec==='grid'){ rLayer='<div style="position:absolute;inset:42px 16% 18px 16%;background:rgba(8,10,15,'+al+');border:1.5px solid '+ac+';border-radius:12px;padding:10px;z-index:4"><b style="color:'+ac+';font-size:11px">🕒 RECENTI (GRIGLIA 2 COLONNE)</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px"><div class="rec-card" style="border:1px solid '+ac+'">101 Cinema 1</div><div class="rec-card">102 Arena Sport</div><div class="rec-card">103 Terra 4K</div><div class="rec-card">104 News 24</div></div></div>'; }
+    else { rLayer='<div style="align-self:center;background:rgba(8,10,15,'+al+');border:1.5px solid '+ac+';border-radius:999px;padding:6px 16px;font-size:11px;z-index:4"><b style="color:'+ac+'">🕒 Recenti:</b> [101 Cinema] • [102 Sport] • [103 Terra]</div>'; }
+    return { bg: videoStage, html: topBar+'<div></div>'+rLayer };
+  }
+  if(viewMode==='menu'){
+    var mHtml='<div style="display:grid;grid-template-columns:190px 1fr;gap:10px;height:82%;z-index:3"><div style="background:rgba(8,10,15,'+al+');border:1.5px solid '+ac+';border-radius:10px;padding:10px;font-size:11px"><b style="color:'+ac+'">MENU PRINCIPALE</b><div class="epg-row" style="background:'+ac+';color:#111;font-weight:800;margin-top:8px">📺 Live TV</div><div class="epg-row">🎬 Cineteca TMDB</div><div class="epg-row">⚽ Eventi Sportivi</div><div class="epg-row">🧩 Store Addon</div><div class="epg-row">⚙️ Impostazioni</div></div><div style="background:rgba(8,10,15,0.65);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:10px;font-size:11px"><b style="color:'+ac+'">ANTEPRIMA CARD &amp; TESTI</b><p style="margin-top:6px;color:#e2e8f0">Bordi, sfondi e colori di evidenziazione applicati a Cineteca, Eventi e Impostazioni.</p></div></div>';
+    return { bg: 'linear-gradient(135deg,'+bg+',#050507)', html: topBar+mHtml };
+  }
+  var pipBox='<div class="pip-tv" style="border-color:'+ac+'"><span style="background:#dc2626;color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:4px;align-self:flex-start">● LIVE PiP</span><div style="font-size:10.5px;font-weight:700">101 Total Cinema HD<div style="height:3px;background:rgba(255,255,255,0.2);border-radius:2px;margin-top:3px"><div style="width:65%;height:100%;background:'+ac+'"></div></div></div></div>';
+  var catBox='<div class="sim-box" style="background:rgba(10,10,14,'+al+')"><b style="color:'+ac+'">Categorie</b><div class="epg-row" style="background:'+ac+';color:#111;font-weight:800"><span>Cinema &amp; Serie</span><span>12</span></div><div class="epg-row"><span>Sport &amp; Motori</span><span>8</span></div><div class="epg-row"><span>Documentari</span><span>6</span></div></div>';
+  var chBox='<div class="sim-box" style="background:rgba(10,10,14,'+al+')"><b style="color:'+ac+'">Canali &amp; EPG</b><div class="epg-row" style="border:1px solid '+ac+';background:rgba(255,255,255,0.08)"><span><b>101</b> Total Cinema HD</span><span style="color:'+ac+'">21:00</span></div><div class="epg-row"><span><b>102</b> Arena Sport 1</span><span>20:45</span></div><div class="epg-row"><span><b>103</b> Terra &amp; Spazio</span><span>21:15</span></div></div>';
+  var rightCol=(pip==='fullscreen')?'<div class="sim-box" style="background:rgba(10,10,14,'+al+')"><b style="color:'+ac+'">Info EPG</b><div style="margin-top:6px;line-height:1.4">Video attivo a tutto schermo dietro la guida trasparente.</div></div>':(pip==='bottom-right'?'<div style="display:flex;flex-direction:column;justify-content:space-between;gap:6px"><div class="sim-box" style="padding:6px"><b>Trama EPG</b><br>Full HD 50fps</div>'+pipBox+'</div>':pipBox);
+  var gridHtml=(pip==='top-left')?((cols==='2')?(pipBox+chBox):(pipBox+catBox+chBox)):((cols==='2')?(chBox+rightCol):(catBox+chBox+rightCol));
+  var gTpl=(cols==='2')?'1.2fr 1fr':'0.85fr 1.25fr 1fr';
+  return { bg: (pip==='fullscreen')?videoStage:'linear-gradient(135deg,'+bg+',#060608)', html: topBar+'<div class="sim-cols" style="grid-template-columns:'+gTpl+';height:80%;z-index:2">'+gridHtml+'</div>' };
+}
+function updSim(){
+  var r=renderTvHtml(SIM_VIEW), sim=document.getElementById('tvSim');
+  sim.style.background=r.bg; sim.innerHTML=r.html;
+}
+function openFullPreview(){
+  var r=renderTvHtml(SIM_VIEW), scr=document.getElementById('fullPrevScreen');
+  scr.style.background=r.bg; scr.style.borderColor=document.getElementById('skAc').value; scr.innerHTML=r.html;
+  document.getElementById('fullPrevModal').style.display='flex';
+}
+function switchModalView(v){ SIM_VIEW=v; openFullPreview(); } function closeFullPreview(){ var cnt=parseInt(sessionStorage.getItem('sk_reload_cnt')||'0',10); if(cnt<5){ sessionStorage.setItem('sk_reload_cnt',String(cnt+1)); sessionStorage.setItem('sk_draft',JSON.stringify(buildSkinObj())); location.reload(); } else { document.getElementById('fullPrevModal').style.display='none'; } }
+function buildSkinObj(){
+  return { id:'skin_web_'+Date.now(), name:document.getElementById('skName').value||'Custom Web Skin', bgColor:document.getElementById('skBg').value, accentColor:document.getElementById('skAc').value, columns:parseInt(document.getElementById('skCols').value,10), pipPosition:document.getElementById('skPip').value, recentStyle:document.getElementById('skRec').value };
+}
+function downloadSkinTtp(){ var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(buildSkinObj(),null,2)],{type:'application/json'})); a.download=(document.getElementById('skName').value||'custom_skin').toLowerCase().replace(/\s+/g,'_')+'.ttp'; a.click(); }
+async function sendSkinToBox(){
+  var ip=document.getElementById('boxIp4').value.trim(); if(!ip){alert('Inserisci IP TV Box (es. 192.168.1.86:8898)');return;}
+  localStorage.setItem('tvbox_saved_ip',ip); if(!ip.startsWith('http'))ip='http://'+ip;
+  try{ var r=await fetch(ip+'/api/apply_skin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(buildSkinObj())}); alert(r.ok?'Skin applicata con successo sul TV Box!':'Errore applicazione Skin (verifica limite 2 plugin/skin su Base).'); }catch(e){ alert('TV Box non raggiungibile in LAN.'); }
+}
+</script><script src="site.js"></script></body></html>

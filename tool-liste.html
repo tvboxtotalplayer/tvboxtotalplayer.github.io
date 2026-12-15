@@ -1,19 +1,106 @@
-<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tool Inserimento Liste M3U / Xtream / MAC | TvBox Total Player</title><link rel="stylesheet" href="site.css"></head><body>
-<header class="topbar"><div class="wrap nav-inner"><a href="index.html" class="brand"><img src="logo_player.png" alt="TvBox Total Player"><span>TvBox <em>Total Player</em></span></a><nav class="main-nav"><a href="index.html">Panoramica</a><a href="guida.html">Guida 8 Step</a><a href="tools.html">Strumenti Web</a><a href="skinstudio.html">Skin Studio</a><a href="store.html">Store Addon (.ttp)</a><a href="tecnologia.html">Tecnologia</a><a href="faq.html">FAQ</a></nav><div class="nav-actions"><a href="app.html" class="btn-ghost">Web App</a><a href="download.html" class="btn-gold">Scarica App</a></div></div></header>
-<div class="sec"><div class="ad-slot">📢 Spazio Banner AdSense 1 (728x90 / 320x50)</div>
-<div class="card" style="max-width:820px;margin:0 auto">
-  <span class="badge">📋 TOOL 1 • INSERIMENTO RAPIDO LISTE</span>
-  <h1 style="font-size:28px;margin:10px 0">Invia Lista M3U, Xtream o Portale MAC al TV Box</h1>
-  <p style="color:#94A3B8;font-size:14px">Incolla qui sotto il link o il messaggio completo: il sistema riconosce automaticamente il formato e compila User-Agent e ID mancanti. (Versione Base: fino a 3 liste attive).</p>
-  <label style="display:block;margin-top:14px;font-weight:700;font-size:13px">IP del tuo TV Box (es. 192.168.1.50:8898)</label>
-  <input id="ipBox" style="width:100%;padding:11px;margin:6px 0 12px;border-radius:10px;border:1px solid #334155;background:#040814;color:#fff">
-  <label style="display:block;font-weight:700;font-size:13px">Nome Lista (opzionale)</label>
-  <input id="plName" placeholder="Es. Lista Casa" style="width:100%;padding:11px;margin:6px 0 12px;border-radius:10px;border:1px solid #334155;background:#040814;color:#fff">
-  <label style="display:block;font-weight:700;font-size:13px">Incolla URL M3U, Xtream o Portale MAC</label>
-  <textarea id="plRaw" rows="5" placeholder="Incolla qui link http://... oppure testo con URL e MAC..." style="width:100%;padding:12px;margin:6px 0 14px;border-radius:10px;border:1px solid #334155;background:#040814;color:#fff;font-family:monospace"></textarea>
-  <div id="resMsg" style="margin-bottom:12px;font-weight:700;font-size:13.5px"></div>
-  <button class="btn bp" style="width:100%;justify-content:center;font-size:15px" onclick="sendList()">🚀 Invia Lista al TV Box</button>
-</div>
-<div class="ad-slot">📢 Spazio Banner AdSense 2 (728x90 / 320x50)</div></div>
-<footer><div><a href="tools.html">Tutti i Tool</a><a href="tool-verifica.html">Verifica Info</a><a href="tool-skinstudio.html">Skin Studio</a><a href="tool-backup.html">Backup</a><a href="guida.html">Guida</a><a href="privacy.html">Privacy</a></div></footer>
-<script src="site.js"></script><script>const ipEl=document.getElementById('ipBox');ipEl.value=new URLSearchParams(location.search).get('box')||localStorage.getItem('ttp_box_ip')||'';async function sendList(){const ip=ipEl.value.trim();const raw=document.getElementById('plRaw').value.trim();const msg=document.getElementById('resMsg');if(!ip||!raw){msg.style.color='#F59E0B';msg.textContent='⚠️ Inserisci l\'IP del TV Box e la lista da inviare.';return;}localStorage.setItem('ttp_box_ip',ip);const base=ip.startsWith('http')?ip:('http://'+ip);msg.style.color='#38BDF8';msg.textContent='⏳ Invio in corso al TV Box...';try{const r=await fetch(base+'/api/playlist/smart',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({raw:raw,name:document.getElementById('plName').value.trim()})});const j=await r.json();msg.style.color=j.ok?'#34D399':'#F87171';msg.textContent=j.ok?'✅ Lista inviata con successo al TV Box!':('⚠️ '+(j.error||'Limite versione Base raggiunto (max 3 liste)'));}catch(e){msg.style.color='#F87171';msg.textContent='❌ TV Box non raggiungibile. Controlla Wi-Fi e clicca Consenti se richiesto dal browser.';}}</script></body></html>
+<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tool 1: Inserisci &amp; Gestisci Liste TV Box (LAN) | TvBox Total Player</title><link rel="stylesheet" href="site.css"><style>.tool-box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;margin:18px 0}.tool-box textarea,.tool-box input[type=text]{width:100%;background:#0B0B0E;border:1px solid var(--border);color:var(--text);border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14px;outline:none}.meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.meta-card{background:#0B0B0E;border:1px solid var(--border);border-radius:10px;padding:10px}.meta-card small{display:block;color:var(--muted);font-size:11px}.meta-card strong{color:var(--gold);font-size:13px;word-break:break-all}.pl-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#0B0B0E;border:1px solid var(--border);border-radius:10px;margin-top:8px}@media(max-width:760px){.meta-grid{grid-template-columns:1fr}}</style></head><body>
+<header class="topbar"><div class="wrap nav-inner"><a href="index.html" class="brand"><img src="logo_player.png" alt="TvBox Total Player"><span>TvBox <em>Total Player</em></span></a><nav class="main-nav"><a href="index.html">Panoramica</a><a href="guida.html">Guida 8 Step</a><a href="tools.html" class="active">Strumenti Web</a><a href="skinstudio.html">Skin Studio</a><a href="store.html">Store Addon (.ttp)</a><a href="gallery.html">Gallery &amp; Video</a><a href="faq.html">FAQ</a></nav><div class="nav-actions"><a href="app.html" class="btn-ghost">Web App</a><a href="download.html" class="btn-gold">Scarica App</a></div></div></header>
+<main class="wrap">
+  <div class="ad-slot">Spazio Banner Sponsorizzato 1 - TvBox Total Player</div>
+  <div class="page-head">
+    <div class="badge">TOOL WEB N. 1 • INSERIMENTO INTELLIGENTE &amp; GESTIONE LISTE LAN</div>
+    <h1>Inserisci &amp; Gestisci le Liste sul TV Box</h1>
+    <p class="sub">Incolla qualsiasi link M3U, credenziali Xtream o URL + MAC (esclusi Wiseplay e AceStream, riservati alla PRO): il motore estrae automaticamente i parametri nascosti e gestisce le liste sul TV Box in rete locale.</p>
+  </div>
+  <div class="tool-box">
+    <h2 style="font-size:18px;margin-bottom:8px;color:var(--gold)">1. Inserisci Nuova Lista (Estrapolazione Automatica Dati Nascosti)</h2>
+    <textarea id="rawPlIn" rows="3" placeholder="Incolla qui link .m3u, credenziali Xtream oppure Portale + MAC (anche testo disordinato con scritte extra)..."></textarea>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center">
+      <input type="text" id="boxIp" placeholder="IP TV Box LAN (es. 192.168.1.86:8898)" style="max-width:250px">
+      <button type="button" class="btn-ghost" onclick="extractHiddenData()">Analizza &amp; Estrai Dati</button>
+      <button type="button" class="btn-gold" onclick="sendExtractedToBox()">Invia Lista al TV Box</button>
+    </div>
+    <div id="extBox" style="display:none">
+      <div class="meta-grid">
+        <div class="meta-card"><small>Tipo Rilevato</small><strong id="eType">-</strong></div>
+        <div class="meta-card"><small>Host / Server</small><strong id="eHost">-</strong></div>
+        <div class="meta-card"><small>User / Pass / MAC</small><strong id="eCred">-</strong></div>
+        <div class="meta-card"><small>User-Agent &amp; Header Auto</small><strong id="eUa">-</strong></div>
+        <div class="meta-card"><small>Scadenza &amp; Connessioni</small><strong id="eExp">-</strong></div>
+        <div class="meta-card"><small>Nome Lista Generato</small><strong id="eName">-</strong></div>
+      </div>
+    </div>
+  </div>
+  <div class="tool-box">
+    <h2 style="font-size:18px;margin-bottom:8px;color:var(--gold)">2. Liste Presenti sul TV Box (Controlla, Attiva o Elimina)</h2>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <button type="button" class="btn-gold" onclick="loadBoxPlaylists()">Leggi Liste dal TV Box</button>
+      <button type="button" class="btn-ghost" id="btnSelAll" style="display:none" onclick="toggleAllPl()">Seleziona Tutte</button>
+      <button type="button" class="btn-ghost" id="btnDelSel" style="display:none;color:#F87171;border-color:rgba(248,113,113,0.4)" onclick="deleteSelectedPl()">Elimina Selezionate</button>
+      <button type="button" class="btn-ghost" id="btnDelAll" style="display:none;color:#F87171;border-color:rgba(248,113,113,0.4)" onclick="deleteAllPl()">Svuota Tutte</button>
+    </div>
+    <div id="plStatus" style="font-size:13px;color:var(--muted);margin-top:10px">Premi <b>Leggi Liste dal TV Box</b> per visualizzare ed eliminare le liste installate.</div>
+    <div id="plList"></div>
+  </div>
+  <div class="ad-slot">Spazio Banner Sponsorizzato 2 - TvBox Total Player</div>
+  <div class="chap">
+    <h2>Guida Dettagliata: Estrapolazione Dati Nascosti &amp; Gestione Liste</h2>
+    <p><strong>1. Estrazione automatica dei parametri nascosti:</strong> anche se incolli un testo lungo copiato da un messaggio, il motore estrae automaticamente URL del server, porta, username, password, indirizzo MAC, User-Agent compatibile (es. <code>MAG250</code> / <code>VLC</code>) e controlla scadenza e connessioni attive.</p>
+    <p><strong>2. Formati supportati:</strong> nella <b>Versione Base</b> puoi inserire link <code>.m3u</code>, credenziali <b>Xtream Codes</b> e portali <b>MAC</b> (fino a 2 liste attive in LAN). I formati <b>Wiseplay (.w3u)</b> e <b>AceStream</b> sono esclusivi della <b>Versione PRO</b>.</p>
+    <p><strong>3. Controllo ed eliminazione dal TV Box:</strong> premi <b>Leggi Liste dal TV Box</b> per vedere tutte le liste salvate sul televisore, spuntarne una, pi&ugrave; di una o tutte e cancellarle istantaneamente.</p>
+  </div>
+  <div class="ad-slot">Spazio Banner Sponsorizzato 3 - TvBox Total Player</div>
+  <div class="chap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+    <div><strong style="color:var(--gold)">Prossimo Strumento (Tool N. 2):</strong><div style="color:var(--muted);font-size:13px">Verifica scadenza, connessioni e parametri tecnici con Ispettore Canali &amp; Filtro Paesi.</div></div>
+    <a href="tool-verifica.html" class="btn-gold">Vai al Tool N. 2: Ispettore Canali &amp; Filtro Paesi →</a>
+  </div>
+</main>
+<footer class="foot"><a href="index.html">Panoramica</a><a href="guida.html">Guida 8 Step</a><a href="tools.html">Strumenti Web</a><a href="skinstudio.html">Skin Studio</a><a href="store.html">Store Addon (.ttp)</a><a href="gallery.html">Gallery &amp; Video</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="terms.html">Termini</a></footer>
+<script>
+document.getElementById('boxIp').value = localStorage.getItem('tvbox_saved_ip') || '';
+var boxPlaylists = [], lastExtracted = null;
+function getBase(){ var ip=document.getElementById('boxIp').value.trim(); if(!ip){alert('Inserisci IP TV Box LAN (es. 192.168.1.86:8898)');return '';} localStorage.setItem('tvbox_saved_ip',ip); return ip.startsWith('http')?ip:'http://'+ip; }
+async function extractHiddenData(){
+  var raw=document.getElementById('rawPlIn').value.trim(); if(!raw){alert('Incolla prima una lista M3U, Xtream o URL + MAC.');return null;}
+  if(/(\.w3u\b|\.wise\b|acestream:\/\/|wiseplay)/i.test(raw)){ alert('I formati Wiseplay (.w3u) e AceStream sono esclusivi della Versione PRO.'); return null; }
+  var uM=raw.match(/https?:\/\/[^\s"'<>]+/i), mM=raw.match(/([0-9A-Fa-f]{2}[:\-]){5}[0-9A-Fa-f]{2}/);
+  var url=uM?uM[0]:'', mac=mM?mM[0].toUpperCase().replace(/-/g,':'):'', user='', pass='', host=url, type='M3U Direct', ua='VLC/3.0.18 LibVLC';
+  if(url){ try{ var u=new URL(url); host=u.origin; user=u.searchParams.get('username')||''; pass=u.searchParams.get('password')||''; if(mac){type='Portale Stalker / MAC';ua='Model: MAG250; Link: WiFi';} else if(user&&pass){type='Xtream Codes API';ua='ExoPlayer / Xtream';} }catch(e){} }
+  var nm=(host.replace(/^https?:\/\//,'').split(':')[0]||'Lista_TV')+(mac?'_'+mac.slice(-5).replace(':',''):'');
+  lastExtracted={id:'pl_'+Date.now(),name:nm,type:mac?'stalker':(user?'xtream':'m3u'),url:mac?host:url,mac:mac,username:user,password:pass,userAgent:ua};
+  document.getElementById('eType').textContent=type; document.getElementById('eHost').textContent=host||'-';
+  document.getElementById('eCred').textContent=mac?('MAC: '+mac):(user?('User: '+user+' | Pass: '+pass):'Accesso Diretto');
+  document.getElementById('eUa').textContent=ua; document.getElementById('eName').textContent=nm;
+  document.getElementById('eExp').textContent=user?'Verifica API...':'Pronta al caricamento';
+  document.getElementById('extBox').style.display='block';
+  if(user&&pass&&host){ try{ var r=await fetch(host+'/player_api.php?username='+encodeURIComponent(user)+'&password='+encodeURIComponent(pass)); if(r.ok){ var j=await r.json(),ui=j.user_info||{}; var d=ui.exp_date?new Date(parseInt(ui.exp_date,10)*1000).toLocaleDateString('it-IT'):'Illimitata'; document.getElementById('eExp').textContent=(ui.status||'OK')+' • Scad: '+d+' • Conn: '+(ui.active_cons||0)+'/'+(ui.max_connections||1); } }catch(e){ document.getElementById('eExp').textContent='Server protetto CORS (verifica completa sul TV Box)'; } }
+  return lastExtracted;
+}
+async function sendExtractedToBox(){
+  var obj=lastExtracted || await extractHiddenData(); if(!obj||!obj.url) return;
+  var b=getBase(); if(!b) return;
+  try{ var r=await fetch(b+'/api/add_playlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)}); if(r.ok){ alert('Lista inviata con successo al TV Box!'); loadBoxPlaylists(); } else { alert('Errore dal TV Box (verifica il limite di 2 liste nella Versione Base).'); } }catch(e){ alert('TV Box non raggiungibile in LAN.'); }
+}
+async function loadBoxPlaylists(){
+  var b=getBase(); if(!b) return; document.getElementById('plStatus').textContent='Lettura liste dal TV Box...';
+  try{
+    var r=await fetch(b+'/api/state'); var j=await r.json(); boxPlaylists=j.playlists||[];
+    var box=document.getElementById('plList'); box.innerHTML='';
+    document.getElementById('plStatus').textContent='Trovate '+boxPlaylists.length+' liste sul TV Box.';
+    ['btnSelAll','btnDelSel','btnDelAll'].forEach(id=>document.getElementById(id).style.display=boxPlaylists.length?'inline-flex':'none');
+    boxPlaylists.forEach(function(p,i){
+      var d=document.createElement('div'); d.className='pl-row';
+      d.innerHTML='<label style="display:flex;align-items:center;gap:10px;cursor:pointer;flex:1"><input type="checkbox" class="pl-chk" data-id="'+p.id+'"><div><b>'+(p.name||'Lista '+(i+1))+'</b><div style="font-size:12px;color:var(--muted)">'+(p.type||'m3u').toUpperCase()+' • '+(p.url||'')+'</div></div></label><button type="button" class="btn-ghost" style="padding:6px 10px;font-size:12px" onclick="actPl(\''+p.id+'\')">Attiva</button>';
+      box.appendChild(d);
+    });
+  }catch(e){ document.getElementById('plStatus').textContent='TV Box non raggiungibile in LAN.'; }
+}
+function toggleAllPl(){ var c=document.querySelectorAll('.pl-chk'); var any=Array.from(c).some(x=>!x.checked); c.forEach(x=>x.checked=any); }
+async function deleteSelectedPl(){
+  var b=getBase(); if(!b) return; var ids=Array.from(document.querySelectorAll('.pl-chk:checked')).map(x=>x.getAttribute('data-id'));
+  if(!ids.length){ alert('Spunta almeno una lista.'); return; } if(!confirm('Eliminare '+ids.length+' liste selezionate?')) return;
+  for(var i=0;i<ids.length;i++){ await fetch(b+'/api/delete_playlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:ids[i]})}); }
+  loadBoxPlaylists();
+}
+async function deleteAllPl(){
+  var b=getBase(); if(!b||!boxPlaylists.length||!confirm('Svuotare TUTTE le '+boxPlaylists.length+' liste?')) return;
+  for(var i=0;i<boxPlaylists.length;i++){ await fetch(b+'/api/delete_playlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:boxPlaylists[i].id})}); }
+  loadBoxPlaylists();
+}
+async function actPl(id){ var b=getBase(); if(!b) return; await fetch(b+'/api/activate_playlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:id})}); alert('Lista attivata sul TV Box!'); }
+</script><script src="site.js"></script></body></html>
