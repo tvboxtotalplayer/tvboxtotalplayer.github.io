@@ -1,4 +1,12 @@
 (function(){
+  if(!document.getElementById('tvbNavAlignCss')){
+    var s = document.createElement('style');
+    s.id = 'tvbNavAlignCss';
+    s.textContent = '.topbar .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap}.topbar .brand{flex-shrink:0;white-space:nowrap}.topbar nav,.topbar .nav-links{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;min-width:0}.topbar nav a,.topbar .nav-links a{font-size:13px;white-space:nowrap}.topbar .lang-sel,.topbar .btn-gold{flex-shrink:0;white-space:nowrap}';
+    document.head.appendChild(s);
+  }
+})();
+(function(){
   if(!document.getElementById('tvboxAdSlotCss')){
     var st = document.createElement('style');
     st.id = 'tvboxAdSlotCss';
@@ -100,6 +108,17 @@
     return 'en';
   }
 
+    var KEEP_TERMS = ['TvBox Total Player','Skin Studio','Store Addon (.ttp)','Android TV','Google TV','Web App Console','Web App','Total Free Store'];
+  function maskTerms(s){
+    var out = s;
+    KEEP_TERMS.forEach(function(t, i){ out = out.split(t).join('__TVB_K' + i + '__'); });
+    return out;
+  }
+  function unmaskTerms(s){
+    var out = s;
+    KEEP_TERMS.forEach(function(t, i){ out = out.replace(new RegExp('__\\s*TVB_K' + i + '\\s*__', 'gi'), t); });
+    return out;
+  }
   var textNodes = [];
   function collectTextNodes(){
     textNodes = [];
@@ -114,7 +133,7 @@
   }
 
   function applyCache(lang){
-    var raw = localStorage.getItem('tvb_tr_cache_' + lang);
+    var raw = localStorage.getItem('tvb_tr_v2_' + lang);
     if(!raw) return false;
     try{
       var map = JSON.parse(raw);
@@ -137,7 +156,7 @@
     }
     applyCache(lang);
     var cache = {};
-    try{ cache = JSON.parse(localStorage.getItem('tvb_tr_cache_' + lang) || '{}'); }catch(_){}
+    try{ cache = JSON.parse(localStorage.getItem('tvb_tr_v2_' + lang) || '{}'); }catch(_){}
     var missing = [];
     textNodes.forEach(function(n){
       var k = n.__origIt.trim();
@@ -149,16 +168,16 @@
     for(var i=0; i<missing.length; i+=25){
       var batch = missing.slice(i, i+25);
       var sep = ' ||| ';
-      var q = encodeURIComponent(batch.join(sep));
+      var q = encodeURIComponent(batch.map(maskTerms).join(sep));
       try{
         var res = await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=it&tl=' + lang + '&dt=t&q=' + q);
         var data = await res.json();
         var joined = (data && data[0]) ? data[0].map(function(x){ return x[0] || ''; }).join('') : '';
         var parts = joined.split(/\s*\|\|\|\s*/);
         batch.forEach(function(orig, idx){
-          if(parts[idx] && parts[idx].trim()) cache[orig] = parts[idx].trim();
+          if(parts[idx] && parts[idx].trim()) cache[orig] = unmaskTerms(parts[idx].trim());
         });
-        localStorage.setItem('tvb_tr_cache_' + lang, JSON.stringify(cache));
+        localStorage.setItem('tvb_tr_v2_' + lang, JSON.stringify(cache));
         applyCache(lang);
       }catch(_){}
     }
