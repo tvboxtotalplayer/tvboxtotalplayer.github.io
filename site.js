@@ -65,7 +65,7 @@
 
     var sc = document.createElement('script');
     sc.async = true;
-    sc.src = 'https://googlesyndication.com';
+    sc.src = 'https://googlesyndication.com/pagead/js/adsbygoogle.js';
     sc.onerror = function(){ onDetected(); };
     document.head.appendChild(sc);
   }
