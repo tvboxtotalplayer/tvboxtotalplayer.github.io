@@ -63,11 +63,7 @@
     if(slot && (slot.offsetHeight === 0 || window.getComputedStyle(slot).display === 'none')) domBlocked = true;
     if(domBlocked){ onDetected(); return; }
 
-    var sc = document.createElement('script');
-    sc.async = true;
-    sc.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
-    sc.onerror = function(){ onDetected(); };
-    document.head.appendChild(sc);
+    var b2 = document.createElement("ins"); b2.className = "adsbygoogle"; b2.style.cssText = "display:block;width:16px;height:16px;position:fixed;left:-9999px"; document.body.appendChild(b2); var insBlk = (b2.offsetHeight === 0 || window.getComputedStyle(b2).display === "none"); b2.remove(); if(insBlk) onDetected();
   }
 
   if(document.readyState === 'complete' || document.readyState === 'interactive'){
