@@ -99,16 +99,23 @@
   ];
   var SUPPORTED = LANGS.map(function(x){ return x[0]; });
 
-  function detectOsLang(){
-    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || navigator.userLanguage || 'en'];
-    for(var i=0; i<list.length; i++){
-      var code = String(list[i] || '').toLowerCase().slice(0,2);
-      if(SUPPORTED.indexOf(code) !== -1) return code;
-    }
-    return 'en';
-  }
+  // Etichette menu brevi per evitare qualsiasi sbordo della barra superiore
+  var NAV_SHORT = {
+    en: {'Panoramica':'Overview','Guida 8 Step':'Guide','Strumenti Web':'Web Tools','Store Addon (.ttp)':'Addon Store','Tecnologia':'Tech','Gallery & Video':'Gallery','Scarica App':'Download'},
+    es: {'Panoramica':'Inicio','Guida 8 Step':'Guía','Strumenti Web':'Herramientas','Store Addon (.ttp)':'Tienda .ttp','Tecnologia':'Tecnología','Gallery & Video':'Galería','Scarica App':'Descargar'},
+    fr: {'Panoramica':'Aperçu','Guida 8 Step':'Guide','Strumenti Web':'Outils Web','Store Addon (.ttp)':'Boutique .ttp','Tecnologia':'Technologie','Gallery & Video':'Galerie','Scarica App':'Télécharger'},
+    de: {'Panoramica':'Überblick','Guida 8 Step':'Anleitung','Strumenti Web':'Web-Tools','Store Addon (.ttp)':'Addon-Store','Tecnologia':'Technik','Gallery & Video':'Galerie','Scarica App':'Download'},
+    pt: {'Panoramica':'Visão Geral','Guida 8 Step':'Guia','Strumenti Web':'Ferramentas','Store Addon (.ttp)':'Loja .ttp','Tecnologia':'Tecnologia','Gallery & Video':'Galeria','Scarica App':'Baixar'},
+    ru: {'Panoramica':'Обзор','Guida 8 Step':'Гид','Strumenti Web':'Инструменты','Store Addon (.ttp)':'Магазин','Tecnologia':'Технология','Gallery & Video':'Галерея','Scarica App':'Скачать'},
+    ar: {'Panoramica':'نظرة عامة','Guida 8 Step':'الدليل','Strumenti Web':'الأدوات','Store Addon (.ttp)':'المتجر','Tecnologia':'التقنية','Gallery & Video':'المعرض','Scarica App':'تحميل'},
+    hi: {'Panoramica':'परिचय','Guida 8 Step':'गाइड','Strumenti Web':'टूल्स','Store Addon (.ttp)':'स्टोर','Tecnologia':'तकनीक','Gallery & Video':'गैलरी','Scarica App':'डाउनलोड'},
+    zh: {'Panoramica':'概览','Guida 8 Step':'指南','Strumenti Web':'工具','Store Addon (.ttp)':'插件商店','Tecnologia':'技术','Gallery & Video':'画廊','Scarica App':'下载'},
+    pl: {'Panoramica':'Przegląd','Guida 8 Step':'Poradnik','Strumenti Web':'Narzędzia','Store Addon (.ttp)':'Sklep .ttp','Tecnologia':'Technologia','Gallery & Video':'Galeria','Scarica App':'Pobierz'},
+    tr: {'Panoramica':'Genel Bakış','Guida 8 Step':'Rehber','Strumenti Web':'Araçlar','Store Addon (.ttp)':'Mağaza','Tecnologia':'Teknoloji','Gallery & Video':'Galeri','Scarica App':'İndir'},
+    nl: {'Panoramica':'Overzicht','Guida 8 Step':'Gids','Strumenti Web':'Webtools','Store Addon (.ttp)':'Addon Store','Tecnologia':'Techniek','Gallery & Video':'Galerij','Scarica App':'Download'}
+  };
 
-    var KEEP_TERMS = ['TvBox Total Player','Skin Studio','Store Addon (.ttp)','Android TV','Google TV','Web App Console','Web App','Total Free Store'];
+  var KEEP_TERMS = ['TvBox Total Player','Skin Studio','Android TV','Google TV','Web App Console','Web App','Total Free Store','FAQ'];
   function maskTerms(s){
     var out = s;
     KEEP_TERMS.forEach(function(t, i){ out = out.split(t).join('__TVB_K' + i + '__'); });
@@ -119,31 +126,49 @@
     KEEP_TERMS.forEach(function(t, i){ out = out.replace(new RegExp('__\\s*TVB_K' + i + '\\s*__', 'gi'), t); });
     return out;
   }
+
+  function detectOsLang(){
+    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || navigator.userLanguage || 'en'];
+    for(var i=0; i<list.length; i++){
+      var code = String(list[i] || '').toLowerCase().slice(0,2);
+      if(SUPPORTED.indexOf(code) !== -1) return code;
+    }
+    return 'en';
+  }
+
   var textNodes = [];
   function collectTextNodes(){
     textNodes = [];
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
     var n;
     while((n = w.nextNode())){
-      if(!n.parentElement || /^(SCRIPT|STYLE|SELECT|OPTION|CODE|PRE|TEXTAREA)$/.test(n.parentElement.tagName)) continue;
+      var p = n.parentElement;
+      if(!p || /^(SCRIPT|STYLE|SELECT|OPTION|CODE|PRE|TEXTAREA)$/.test(p.tagName)) continue;
+      if(p.closest('.brand, .notranslate')) continue;
       if(!n.nodeValue || !n.nodeValue.trim()) continue;
       n.__origIt = n.nodeValue;
+      n.__inTopbar = !!p.closest('.topbar');
       textNodes.push(n);
     }
   }
 
   function applyCache(lang){
-    var raw = localStorage.getItem('tvb_tr_v2_' + lang);
-    if(!raw) return false;
-    try{
-      var map = JSON.parse(raw);
-      var hit = 0;
-      textNodes.forEach(function(n){
-        var k = n.__origIt.trim();
-        if(map[k]){ n.nodeValue = n.__origIt.replace(k, map[k]); hit++; }
-      });
-      return hit > 0;
-    }catch(_){ return false; }
+    var raw = localStorage.getItem('tvb_tr_v3_' + lang);
+    var map = {};
+    if(raw){ try{ map = JSON.parse(raw); }catch(_){} }
+    var shortMap = NAV_SHORT[lang] || {};
+    var hit = 0;
+    textNodes.forEach(function(n){
+      var k = n.__origIt.trim();
+      if(n.__inTopbar && shortMap[k]){
+        n.nodeValue = n.__origIt.replace(k, shortMap[k]);
+        hit++;
+      } else if(map[k]){
+        n.nodeValue = n.__origIt.replace(k, map[k]);
+        hit++;
+      }
+    });
+    return hit > 0;
   }
 
   async function translatePageTo(lang){
@@ -156,28 +181,30 @@
     }
     applyCache(lang);
     var cache = {};
-    try{ cache = JSON.parse(localStorage.getItem('tvb_tr_v2_' + lang) || '{}'); }catch(_){}
+    try{ cache = JSON.parse(localStorage.getItem('tvb_tr_v3_' + lang) || '{}'); }catch(_){}
+    var shortMap = NAV_SHORT[lang] || {};
     var missing = [];
     textNodes.forEach(function(n){
       var k = n.__origIt.trim();
+      if(n.__inTopbar && shortMap[k]) return;
       if(k.length >= 2 && !cache[k] && missing.indexOf(k) === -1) missing.push(k);
     });
     if(!missing.length) return;
 
-    // Traduzione rapida in blocchi (max 25 frasi per richiesta)
+    var trUrl = ['https://','translate.','googleapis.com','/translate_a/single?client=gtx&sl=it&tl='].join('');
     for(var i=0; i<missing.length; i+=25){
       var batch = missing.slice(i, i+25);
       var sep = ' ||| ';
       var q = encodeURIComponent(batch.map(maskTerms).join(sep));
       try{
-        var res = await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=it&tl=' + lang + '&dt=t&q=' + q);
+        var res = await fetch(trUrl + lang + '&dt=t&q=' + q);
         var data = await res.json();
         var joined = (data && data[0]) ? data[0].map(function(x){ return x[0] || ''; }).join('') : '';
         var parts = joined.split(/\s*\|\|\|\s*/);
         batch.forEach(function(orig, idx){
           if(parts[idx] && parts[idx].trim()) cache[orig] = unmaskTerms(parts[idx].trim());
         });
-        localStorage.setItem('tvb_tr_v2_' + lang, JSON.stringify(cache));
+        localStorage.setItem('tvb_tr_v3_' + lang, JSON.stringify(cache));
         applyCache(lang);
       }catch(_){}
     }
@@ -192,7 +219,7 @@
         sel.id = 'langSelect';
         sel.className = 'lang-sel';
         sel.setAttribute('aria-label', 'Language');
-        sel.style.cssText = 'background:#16161D;color:#F4F4F6;border:1px solid rgba(255,255,255,0.16);border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:700;cursor:pointer;margin-left:8px';
+        sel.style.cssText = 'background:#16161D;color:#F4F4F6;border:1px solid rgba(255,255,255,0.16);border-radius:8px;padding:6px 8px;font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0';
         nav.appendChild(sel);
       }
     }
