@@ -1,0 +1,31 @@
+﻿#EXTM3U
+#EXTINF:-1 tvg-id="demo.1" tvg-name="Total Channel 1 HD" group-title="Demo Live",Total Channel 1 HD
+https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7&forceUserAgent=raiplayappletv
+#EXTINF:-1 tvg-id="demo.2" tvg-name="Total Channel 2 HD" group-title="Demo Live",Total Channel 2 HD
+https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7&forceUserAgent=raiplayappletv
+#EXTINF:-1 tvg-id="demo.3" tvg-name="Total Channel 3 HD" group-title="Demo Live",Total Channel 3 HD
+https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308709&output=7&forceUserAgent=raiplayappletv
+#EXTINF:-1 tvg-id="demo.4" tvg-name="Total Channel 4 HD" group-title="Demo Live",Total Channel 4 HD
+https://live03-col.msf.cdn.mediaset.net/live/ch-r4/r4-clr.isml/manifest.mpd
+#EXTINF:-1 tvg-id="demo.5" tvg-name="Total Channel 5 HD" group-title="Demo Live",Total Channel 5 HD
+https://live03-col.msf.cdn.mediaset.net/live/ch-c5/c5-clr.isml/manifest.mpd
+#EXTINF:-1 tvg-id="demo.6" tvg-name="Total Channel 6 HD" group-title="Demo Live",Total Channel 6 HD
+https://live03-col.msf.cdn.mediaset.net/live/ch-i1/i1-clr.isml/manifest.mpd
+#EXTINF:-1 tvg-id="demo.7" tvg-name="Total Channel 7 HD" group-title="Demo Live",Total Channel 7 HD
+https://d1chghleocc9sm.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-evfku205gqrtf/Live.m3u8
+#EXTINF:-1 tvg-id="demo.8" tvg-name="Total Channel 8 HD" group-title="Demo Live",Total Channel 8 HD
+https://hlslive-web-gcdn-skycdn-it.akamaized.net/TACT/11223/tv8web/master.m3u8?hdnts=st=1764666351~exp=1829466206~acl=/*~hmac=b0e9165b6c55027903ad103c8219f363d8765eb300c0d9a339e9767fc3509556
+#EXTINF:-1 tvg-id="demo.9" tvg-name="Total Channel 9 HD" group-title="Demo Live",Total Channel 9 HD
+https://d31mw7o1gs0dap.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-y5pbi2sq9r609/NOVE_IT.m3u8
+#EXTINF:-1 tvg-id="demo.10" tvg-name="Total Channel 10 HD" group-title="Demo Live",Total Channel 10 HD
+https://live03-col.msf.cdn.mediaset.net/live/ch-lb/lb-clr.isml/manifest.mpd
+#EXTINF:-1 tvg-id="demo.11" tvg-name="Total Channel 11 HD" group-title="Demo Live",Total Channel 11 HD
+https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746966&output=7&forceUserAgent=raiplayappletv
+#EXTINF:-1 tvg-id="demo.12" tvg-name="Total Channel 12 HD" group-title="Demo Live",Total Channel 12 HD
+https://live03-col.msf.cdn.mediaset.net/live/ch-ki/ki-clr.isml/manifest.mpd
+#EXTINF:-1 tvg-id="demo.13" tvg-name="Total Channel 13 HD" group-title="Demo Live",Total Channel 13 HD
+https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=395276&output=7&forceUserAgent=raiplayappletv
+#EXTINF:-1 tvg-id="demo.14" tvg-name="Total Channel 14 HD" group-title="Demo Live",Total Channel 14 HD
+https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=747002&output=7&forceUserAgent=raiplayappletv
+#EXTINF:-1 tvg-id="demo.15" tvg-name="Total Channel 15 HD" group-title="Demo Live",Total Channel 15 HD
+https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746992&output=7&forceUserAgent=raiplayappletv
