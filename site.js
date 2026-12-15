@@ -1,4 +1,12 @@
 (function(){
+  if(!document.getElementById('tvboxAdSlotCss')){
+    var st = document.createElement('style');
+    st.id = 'tvboxAdSlotCss';
+    st.textContent = '.ad-slot{display:flex;align-items:center;justify-content:center;min-height:90px;max-width:760px;margin:22px auto;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,0.025);border:1px dashed rgba(226,177,91,0.38);color:#9898A2;font-size:12.5px;font-weight:700;letter-spacing:.3px;text-align:center}';
+    document.head.appendChild(st);
+  }
+})();
+(function(){
   var path = (window.location.pathname || '').toLowerCase();
   var isToolPage = /(tool-|tools\.html)/.test(path);
   var gateTriggered = false;
