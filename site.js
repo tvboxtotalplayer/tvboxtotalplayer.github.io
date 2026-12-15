@@ -52,22 +52,27 @@
     else showGentleToast();
   }
 
-  window.addEventListener('load', function(){
-    setTimeout(function(){
-      var b = document.createElement('div');
-      b.className = 'adsbygoogle adsbox ad-banner ad-placement';
-      b.style.cssText = 'position:fixed;left:-9999px;width:16px;height:16px;';
-      document.body.appendChild(b);
-      var domBlocked = (b.offsetHeight === 0 || b.clientHeight === 0 || window.getComputedStyle(b).display === 'none');
-      b.remove();
-      var slot = document.querySelector('.ad-slot');
-      if(slot && (slot.offsetHeight === 0 || window.getComputedStyle(slot).display === 'none')) domBlocked = true;
-      if(domBlocked){ onDetected(); return; }
+  function runCheck(){
+    var b = document.createElement('div');
+    b.className = 'adsbygoogle adsbox ad-banner ad-placement';
+    b.style.cssText = 'position:fixed;left:-9999px;width:16px;height:16px;';
+    document.body.appendChild(b);
+    var domBlocked = (b.offsetHeight === 0 || b.clientHeight === 0 || window.getComputedStyle(b).display === 'none');
+    b.remove();
+    var slot = document.querySelector('.ad-slot');
+    if(slot && (slot.offsetHeight === 0 || window.getComputedStyle(slot).display === 'none')) domBlocked = true;
+    if(domBlocked){ onDetected(); return; }
 
-      if(typeof fetch === 'function'){
-        fetch('https://googlesyndication.com', { mode: 'no-cors', cache: 'no-store' })
-          .catch(function(){ onDetected(); });
-      }
-    }, 650);
-  });
+    var sc = document.createElement('script');
+    sc.async = true;
+    sc.src = 'https://googlesyndication.com';
+    sc.onerror = function(){ onDetected(); };
+    document.head.appendChild(sc);
+  }
+
+  if(document.readyState === 'complete' || document.readyState === 'interactive'){
+    setTimeout(runCheck, 350);
+  } else {
+    window.addEventListener('DOMContentLoaded', function(){ setTimeout(runCheck, 350); });
+  }
 })();
