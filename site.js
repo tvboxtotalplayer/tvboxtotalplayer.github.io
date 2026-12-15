@@ -10,7 +10,7 @@
       if(!blocked) return;
 
       var path = (window.location.pathname || '').toLowerCase();
-      var isToolPage = /(tool-|tools\.html|app\.html)/.test(path);
+      var isToolPage = /(tool-|tools\.html)/.test(path);
 
       if(isToolPage){
         document.querySelectorAll('button, input, textarea, select').forEach(function(el){
@@ -29,7 +29,7 @@
           '3. Premi il pulsante qui sotto per sbloccare subito lo strumento.</div>' +
           '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">' +
           '<button onclick="window.location.reload()" style="background:linear-gradient(180deg,#E2B15B,#C5923A);color:#111;border:none;border-radius:10px;padding:11px 20px;font-weight:800;font-size:13.5px;cursor:pointer">🔄 Ho consentito gli annunci — Sblocca</button>' +
-          '<a href="index.html" style="background:#1A1A20;color:#F4F4F6;border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:11px 16px;font-weight:700;font-size:13.5px;text-decoration:none">Torna alla Home</a>' +
+          '<a href="download.html" style="background:#1A1A20;color:#E2B15B;border:1px solid rgba(226,177,91,0.35);border-radius:10px;padding:11px 16px;font-weight:800;font-size:13.5px;text-decoration:none">&#128142; Versione PRO (No Ads)</a><a href="index.html" style="background:#1A1A20;color:#F4F4F6;border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:11px 16px;font-weight:700;font-size:13.5px;text-decoration:none">Torna alla Home</a>' +
           '</div></div>';
         document.body.appendChild(ov);
         return;
