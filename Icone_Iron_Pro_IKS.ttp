@@ -1,54 +1,74 @@
 ﻿{
-  "ttp": 2,
-  "type": "skin",
-  "id": "skin.icone.ironpro.iks",
-  "name": "Icone Iron Pro SAT-MESH",
-  "author": "TvBox x Icone KSA",
-  "description": "Edizione Esclusiva Icone Iron Pro: icona e brand personalizzati, sfondo olografico EPG, font informatico monospace e HUD ciano/ambra.",
-  "brandLogoUrl": "https://tvboxtotalplayer.com",
-  "brandTitle": "ICONE IRON PRO",
-  "epgBgUrl": "https://tvboxtotalplayer.com",
-  "fontFamily": "monospace",
-  "palette": {
-    "bg": "#FF060B12",
-    "panel": "#FF0B1522",
-    "card": "#FF112134",
-    "border": "#FF22D3EE",
-    "accent": "#FF22D3EE",
-    "accentFg": "#FF03131A",
-    "cursorColor": "#FFF59E0B",
-    "text": "#FFF8FAFC",
-    "subtext": "#FF7DD3FC",
-    "hover": "#FF18304A"
-  },
-  "geometry": {
-    "borderRadius": 6.0,
-    "focusBorderWidth": 2.8,
-    "panelOpacity": 0.48
-  },
-  "layout": {
-    "pipMode": "topRight",
-    "epgStyle": "splitPrime",
-    "osdStyle": "cyberHud",
-    "navStyle": "bottomDock",
-    "shellType": "estuary",
-    "cursorStyle": "neon_double",
-    "drawerStyle": "cyber_hud",
-    "drawerPos": "left",
-    "dockSize": "compact",
-    "dockLabelMode": "icon_text",
-    "navSound": "cyber_blip",
-    "progStyle": "neon_glow",
-    "logoFrame": "rounded",
-    "fontScale": "normal",
-    "fontFamily": "monospace",
-    "brandLogoUrl": "https://tvboxtotalplayer.com",
-    "brandTitle": "ICONE IRON PRO",
-    "epgBgUrl": "https://tvboxtotalplayer.com",
-    "recentStyle": "horizontal_tivimate",
-    "pipRect": { "x": 0.74, "y": 0.04, "w": 0.24, "h": 0.23 },
-    "navRect": { "x": 0.0, "y": 0.91, "w": 1.0, "h": 0.09 },
-    "epgRect": { "x": 0.27, "y": 0.29, "w": 0.71, "h": 0.60 },
-    "osdRect": { "x": 0.04, "y": 0.74, "w": 0.92, "h": 0.16 }
-  }
+    "ttp":  2,
+    "type":  "skin",
+    "id":  "skin.icone.ironpro.iks",
+    "name":  "Icone Iron Pro SAT-MESH",
+    "author":  "TvBox x Icone KSA",
+    "description":  "Skin Esclusiva Icone Iron Pro",
+    "brandLogoUrl":  "https://tvboxtotalplayer.com/img/Icone_IconaTvBoxTotalPlayer.png",
+    "brandTitle":  "ICONE IRON PRO",
+    "epgBgUrl":  "https://tvboxtotalplayer.com/img/EPG_Icone.png",
+    "fontFamily":  "monospace",
+    "palette":  {
+                    "bg":  "#78060B12",
+                    "panel":  "#880B1522",
+                    "card":  "#9E112134",
+                    "border":  "#FF22D3EE",
+                    "accent":  "#FF22D3EE",
+                    "accentFg":  "#FF03131A",
+                    "cursorColor":  "#FFF59E0B",
+                    "text":  "#FFF8FAFC",
+                    "subtext":  "#FF7DD3FC",
+                    "hover":  "#CC18304A"
+                },
+    "geometry":  {
+                     "borderRadius":  6,
+                     "focusBorderWidth":  2.8,
+                     "panelOpacity":  0.28
+                 },
+    "layout":  {
+                   "pipMode":  "topRight",
+                   "epgStyle":  "splitPrime",
+                   "osdStyle":  "cyberHud",
+                   "navStyle":  "bottomDock",
+                   "shellType":  "estuary",
+                   "cursorStyle":  "neon_double",
+                   "drawerStyle":  "cyber_hud",
+                   "drawerPos":  "left",
+                   "dockSize":  "compact",
+                   "dockLabelMode":  "icon_text",
+                   "navSound":  "cyber_blip",
+                   "progStyle":  "neon_glow",
+                   "logoFrame":  "rounded",
+                   "fontScale":  "normal",
+                   "fontFamily":  "monospace",
+                   "brandLogoUrl":  "https://tvboxtotalplayer.com/img/Icone_IconaTvBoxTotalPlayer.png",
+                   "brandTitle":  "ICONE IRON PRO",
+                   "epgBgUrl":  "https://tvboxtotalplayer.com/img/EPG_Icone.png",
+                   "recentStyle":  "horizontal_tivimate",
+                   "pipRect":  {
+                                   "y":  0.04,
+                                   "w":  0.24,
+                                   "h":  0.23,
+                                   "x":  0.74
+                               },
+                   "navRect":  {
+                                   "y":  0.91,
+                                   "w":  1,
+                                   "h":  0.09,
+                                   "x":  0
+                               },
+                   "epgRect":  {
+                                   "y":  0.29,
+                                   "w":  0.71,
+                                   "h":  0.6,
+                                   "x":  0.27
+                               },
+                   "osdRect":  {
+                                   "y":  0.74,
+                                   "w":  0.92,
+                                   "h":  0.16,
+                                   "x":  0.04
+                               }
+               }
 }
