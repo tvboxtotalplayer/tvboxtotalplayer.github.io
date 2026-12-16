@@ -92,43 +92,38 @@ img, video, iframe { max-width: 100%; height: auto; }
 
 @media (max-width: 1024px) {
   .wrap { padding-left: 14px !important; padding-right: 14px !important; }
-  .nav-inner { height: 58px !important; flex-wrap: nowrap !important; gap: 8px !important; }
+  .nav-inner { height: 60px !important; flex-wrap: nowrap !important; gap: 10px !important; }
+  nav.main-nav { display: none !important; }
   .tvb-burger {
-    display: inline-flex !important; align-items: center; justify-content: center;
-    width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
-    background: rgba(226,177,91,0.14); border: 1px solid rgba(226,177,91,0.45);
-    color: #E2B15B; font-size: 20px; font-weight: 800; cursor: pointer;
+    display: inline-flex !important; align-items: center !important; justify-content: center !important;
+    width: 44px !important; height: 44px !important; min-width: 44px !important;
+    border-radius: 11px !important; flex-shrink: 0 !important;
+    background: rgba(226,177,91,0.22) !important; border: 1.5px solid #E2B15B !important;
+    color: #F6D992 !important; font-size: 22px !important; line-height: 1 !important;
+    font-weight: 800 !important; cursor: pointer !important; padding: 0 !important;
   }
-  .brand { font-size: 15px !important; }
+  .brand { font-size: 15.5px !important; }
   .nav-actions { margin-left: auto !important; gap: 6px !important; }
-  nav.main-nav {
-    display: none !important;
-    position: fixed !important; top: 58px; left: 0; right: 0; z-index: 9990;
-    flex-direction: column !important; align-items: stretch !important;
-    background: rgba(13,15,22,0.96) !important; backdrop-filter: blur(18px) !important; -webkit-backdrop-filter: blur(18px) !important;
-    border-bottom: 1px solid rgba(226,177,91,0.35) !important;
-    padding: 12px 16px 18px !important; gap: 6px !important;
-    box-shadow: 0 24px 50px rgba(0,0,0,0.8) !important;
-    max-height: calc(100vh - 58px); overflow-y: auto !important;
-  }
-  nav.main-nav.open { display: flex !important; }
-  nav.main-nav a {
-    padding: 11px 14px !important; font-size: 14.5px !important;
-    border-radius: 10px !important; background: rgba(255,255,255,0.04) !important;
-    border: 1px solid rgba(255,255,255,0.07) !important;
-  }
   .hero, .grid-2, .grid-3, .grid-4, .foot-grid { grid-template-columns: 1fr !important; gap: 14px !important; }
-  section, .section { padding-top: 22px !important; padding-bottom: 22px !important; }
+  .hero { padding: 18px 0 14px !important; }
+  .hero h1 { font-size: clamp(24px, 6.2vw, 34px) !important; margin: 8px 0 !important; }
+  .hero p { font-size: 14px !important; line-height: 1.5 !important; }
+  .tv-frame { width: 100% !important; max-width: 100% !important; padding: 10px !important; }
+  .tv-tabs { display: flex !important; flex-wrap: wrap !important; gap: 6px !important; justify-content: center !important; padding-top: 8px !important; }
+  .tv-tab { flex: 1 1 auto !important; min-width: calc(50% - 8px) !important; text-align: center !important; padding: 8px 8px !important; font-size: 12px !important; white-space: nowrap !important; }
+  section, .section { padding-top: 16px !important; padding-bottom: 16px !important; margin-top: 12px !important; margin-bottom: 12px !important; }
+  .page-head { padding: 16px 0 14px !important; margin-bottom: 14px !important; }
+  .ad-slot { min-height: 76px !important; margin: 14px 0 !important; padding: 10px !important; font-size: 11.5px !important; }
   .table-wrap, table { display: block !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; }
 }
 
 @media (max-width: 600px) {
   .brand { font-size: 13.5px !important; }
-  .nav-actions .btn-gold, .nav-actions .btn-ghost { padding: 7px 10px !important; font-size: 12px !important; }
-  #langSelect { padding: 5px 5px !important; font-size: 11.5px !important; }
-  .cta { flex-direction: column !important; align-items: stretch !important; }
+  .nav-actions .btn-gold, .nav-actions .btn-ghost { padding: 8px 10px !important; font-size: 12px !important; }
+  #langSelect { padding: 6px 5px !important; font-size: 12px !important; }
+  .cta { flex-direction: column !important; align-items: stretch !important; gap: 8px !important; }
   .cta .btn, .cta .btn-gold, .cta .btn-ghost { width: 100% !important; margin-left: 0 !important; min-height: 44px !important; }
   .btn + .btn, .btn-gold + .btn-gold, .btn-ghost + .btn-ghost, .btn-gold + .btn-ghost, .btn-ghost + .btn-gold { margin-left: 0 !important; }
-  .card, .box, .banner-box { padding: 15px !important; }
+  .card, .box, .banner-box { padding: 14px !important; }
   .tvb-comm-bar { flex-direction: column !important; align-items: flex-start !important; gap: 8px !important; }
 }

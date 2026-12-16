@@ -252,19 +252,37 @@
     btn.className = 'tvb-burger';
     btn.type = 'button';
     btn.setAttribute('aria-label', 'Menu');
-    btn.innerHTML = '☰';
+    btn.textContent = '☰';
     ni.insertBefore(btn, ni.firstChild);
-    btn.onclick = function(e){
-      e.stopPropagation();
-      var open = nav.classList.toggle('open');
-      btn.innerHTML = open ? '✕' : '☰';
-    };
-    document.addEventListener('click', function(e){
-      if (nav.classList.contains('open') && !nav.contains(e.target) && e.target !== btn) {
-        nav.classList.remove('open');
-        btn.innerHTML = '☰';
-      }
+
+    var drawer = document.createElement('div');
+    drawer.id = 'tvbMobileDrawer';
+    drawer.style.cssText = 'display:none;position:fixed;inset:60px 0 0 0;z-index:999999;background:rgba(11,13,20,0.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:16px;overflow-y:auto;border-top:1px solid rgba(226,177,91,0.4);';
+    var box = document.createElement('div');
+    box.style.cssText = 'display:flex;flex-direction:column;gap:8px;max-width:480px;margin:0 auto;';
+    nav.querySelectorAll('a').forEach(function(a){
+      var cl = a.cloneNode(true);
+      cl.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);color:#F4F4F6;font-size:15px;font-weight:700;text-decoration:none;';
+      cl.innerHTML = '<span>' + a.textContent + '</span><span style="color:#E2B15B">›</span>';
+      box.appendChild(cl);
     });
+    var tgLink = document.createElement('a');
+    tgLink.href = 'https://t.me/tvboxtotalplayer';
+    tgLink.target = '_blank';
+    tgLink.rel = 'noopener';
+    tgLink.style.cssText = 'display:flex;align-items:center;justify-content:space-between;margin-top:6px;padding:13px 16px;border-radius:12px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);color:#38BDF8;font-size:14.5px;font-weight:800;text-decoration:none;';
+    tgLink.innerHTML = '<span>📢 Canale Telegram @tvboxtotalplayer</span><span>↗</span>';
+    box.appendChild(tgLink);
+    drawer.appendChild(box);
+    document.body.appendChild(drawer);
+
+    function toggle(force){
+      var open = typeof force === 'boolean' ? force : drawer.style.display === 'none';
+      drawer.style.display = open ? 'block' : 'none';
+      btn.textContent = open ? '✕' : '☰';
+    }
+    btn.onclick = function(e){ e.stopPropagation(); toggle(); };
+    drawer.onclick = function(e){ if (e.target === drawer) toggle(false); };
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initBurger);
   else initBurger();
