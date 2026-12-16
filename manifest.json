@@ -1,3 +1,1 @@
-﻿{"name":"TvBox Total Player Control","short_name":"TvBox Control","start_url":"./app.html","display":"standalone","background_color":"#081122","theme_color":"#0B1324","icons":[{"src":"https://github.io","sizes":"512x512","type":"image/png"}]}
-
-
+﻿{"name":"TvBox Total Player PRO","short_name":"TvBox PRO","start_url":"./app.html","scope":"./","display":"standalone","orientation":"any","background_color":"#081122","theme_color":"#0B1324","icons":[{"src":"./logo_player.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
