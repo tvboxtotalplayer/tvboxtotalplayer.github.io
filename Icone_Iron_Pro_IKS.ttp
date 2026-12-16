@@ -10,21 +10,21 @@
     "epgBgUrl":  "https://tvboxtotalplayer.com/img/EPG_Icone.png",
     "fontFamily":  "monospace",
     "palette":  {
-                    "bg":  "#78060B12",
-                    "panel":  "#880B1522",
-                    "card":  "#9E112134",
+                    "bg":  "#38060B12",
+                    "panel":  "#4A0B1522",
+                    "card":  "#66112134",
                     "border":  "#FF22D3EE",
                     "accent":  "#FF22D3EE",
                     "accentFg":  "#FF03131A",
                     "cursorColor":  "#FFF59E0B",
                     "text":  "#FFF8FAFC",
                     "subtext":  "#FF7DD3FC",
-                    "hover":  "#CC18304A"
+                    "hover":  "#B818304A"
                 },
     "geometry":  {
                      "borderRadius":  6,
                      "focusBorderWidth":  2.8,
-                     "panelOpacity":  0.28
+                     "panelOpacity":  0.25
                  },
     "layout":  {
                    "pipMode":  "topRight",
