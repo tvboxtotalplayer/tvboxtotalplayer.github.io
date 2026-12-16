@@ -1,0 +1,55 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Area Partner — TvBox Total Player</title><link rel="stylesheet" href="site.css?v=20261216d">
+<style>.p-box{max-width:860px;margin:24px auto;background:rgba(18,20,28,.92);border:1px solid rgba(226,177,91,.35);border-radius:18px;padding:24px}.p-tabs{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}.p-tab{padding:9px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#cbd5e1;font-weight:700;cursor:pointer}.p-tab.active{background:linear-gradient(180deg,#E2B15B,#C5923A);color:#111;border-color:#E2B15B}.p-in{width:100%;padding:11px 13px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:#0d0f16;color:#fff;font-size:14px;margin-bottom:10px;box-sizing:border-box}.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}.kpi{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:14px}.kpi small{color:#94a3b8;display:block;font-size:12px;margin-bottom:4px}.kpi strong{color:#F6D992;font-size:21px}.row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.row-2{grid-template-columns:1fr}}</style></head>
+<body><header class="topbar"><div class="wrap nav-inner"><a href="index.html" class="brand"><img src="logo_player.png" alt="Logo" style="height:30px"><span>TvBox Total Player</span></a><nav class="main-nav"><a href="index.html">Panoramica</a><a href="collabora.html">Lavora con noi &amp; Affiliazione</a></nav><div class="nav-actions"><a href="download.html" class="btn-gold">Scarica</a></div></div></header>
+<main class="wrap"><div class="p-box">
+<div class="p-tabs"><button class="p-tab active" id="tabP" onclick="showPane('p')">🔐 Accesso Partner</button><button class="p-tab" id="tabA" onclick="showPane('a')">⚙️ Gestione Admin</button></div>
+<div id="paneP"><div id="loginForm"><h2 style="margin:0 0 8px;color:#fff">Area Riservata Partner</h2><p style="color:#94a3b8;font-size:13.5px;margin:0 0 14px">Inserisci le credenziali ricevute per visualizzare link personale, traffico, vendite PRO e compensi netti.</p><input id="pUser" class="p-in" placeholder="Username Partner"><input id="pPass" class="p-in" type="password" placeholder="Password personale"><button class="btn-gold" onclick="doPartnerLogin()">Accedi alla Scheda</button><p id="pErr" style="color:#f87171;font-size:13px;margin-top:8px"></p></div>
+<div id="dashP" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><h2 id="dTitle" style="margin:0;color:#fff"></h2><span id="dPct" style="color:#E2B15B;font-size:13px;font-weight:700"></span></div><div style="display:flex;gap:6px"><button class="p-tab active" onclick="renderPeriod(1,this)">Oggi</button><button class="p-tab" onclick="renderPeriod(7,this)">7 Giorni</button><button class="p-tab" onclick="renderPeriod(30,this)">30 Giorni</button></div></div>
+<div style="margin:14px 0;padding:12px;border-radius:10px;background:rgba(226,177,91,.08);border:1px solid rgba(226,177,91,.3);display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="font-size:13px;color:#cbd5e1">🔗 Link Personale:</span><code id="dLink" style="color:#F6D992;font-size:13px;word-break:break-all"></code><button class="btn-gold" style="padding:6px 12px;font-size:12px" onclick="navigator.clipboard.writeText(document.getElementById('dLink').textContent);this.textContent='Copiato ✓'">Copia Link</button></div>
+<div class="kpi-grid"><div class="kpi"><small>Visite Uniche</small><strong id="kVisits">0</strong></div><div class="kpi"><small>Visualizzazioni Banner</small><strong id="kViews">0</strong></div><div class="kpi"><small>Vendite PRO</small><strong id="kSales">0</strong></div><div class="kpi"><small>Maturato Netto</small><strong id="kNet">0,00 &euro;</strong></div><div class="kpi"><small>Gi&agrave; Liquidato</small><strong id="kPaid">0,00 &euro;</strong></div></div>
+<div style="padding:12px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);font-size:13px;color:#cbd5e1"><strong>📋 Note &amp; Pagamenti:</strong> <span id="dNotes"></span><div style="color:#94a3b8;font-size:12px;margin-top:6px">* Percentuali calcolate al netto di spese operative, commissioni store e oneri fiscali.</div></div></div></div>
+<div id="paneA" style="display:none"><h2 style="margin:0 0 10px;color:#fff">Pannello Admin — Gestione Partner</h2><div class="row-2"><input id="aSecret" class="p-in" type="password" placeholder="Password Admin"><button class="btn-gold" onclick="loadAdmin()">Carica Partner</button></div><hr style="border-color:rgba(255,255,255,.08);margin:14px 0"><div class="row-2"><input id="cId" class="p-in" placeholder="Username / ID (es. marco)"><input id="cName" class="p-in" placeholder="Nome / Canale"><input id="cPass" class="p-in" placeholder="Password Partner"><input id="cPct" class="p-in" type="number" placeholder="Percentuale % (20, 25, 30)"><input id="cSales" class="p-in" type="number" placeholder="Vendite PRO"><input id="cNet" class="p-in" type="number" step="0.01" placeholder="Maturato Netto (€)"><input id="cPaid" class="p-in" type="number" step="0.01" placeholder="Già Pagato (€)"><input id="cNotes" class="p-in" placeholder="Note / Storico Pagamenti"></div><button class="btn-gold" onclick="savePartner()">💾 Salva Partner</button><p id="aMsg" style="color:#38BDF8;font-size:13px;margin-top:8px"></p><div id="aList" style="margin-top:14px;display:flex;flex-direction:column;gap:8px"></div></div>
+</div></main><footer class="site-foot"><div class="wrap"></div></footer><script src="site.js?v=20261216d"></script>
+<script>
+const API = "https://tvbox-license-api.tvboxtotalplayer.workers.dev", LINK_BASE = "https://tvboxtotalplayer.com/p.html?u="; let curData = null;
+function showPane(w){ document.getElementById('paneP').style.display=w==='p'?'block':'none'; document.getElementById('paneA').style.display=w==='a'?'block':'none'; document.getElementById('tabP').classList.toggle('active',w==='p'); document.getElementById('tabA').classList.toggle('active',w==='a'); }
+async function doPartnerLogin(){
+  const user=document.getElementById('pUser').value.trim(), pass=document.getElementById('pPass').value;
+  document.getElementById('pErr').textContent='Verifica in corso...';
+  const r=await fetch(API+'/partner-login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user,pass})});
+  const d=await r.json().catch(()=>({}));
+  if(!d.ok){ document.getElementById('pErr').textContent='Credenziali non valide.'; return; }
+  curData=d; document.getElementById('loginForm').style.display='none'; document.getElementById('dashP').style.display='block';
+  document.getElementById('dTitle').textContent='Ciao, '+(d.cfg.name||d.cfg.id);
+  document.getElementById('dPct').textContent='Quota riconosciuta: '+(d.cfg.pct||20)+'% sul netto';
+  document.getElementById('dLink').textContent=LINK_BASE+d.cfg.id;
+  document.getElementById('kSales').textContent=d.cfg.sales||0;
+  document.getElementById('kNet').textContent=Number(d.cfg.net||0).toFixed(2).replace('.',',')+' €';
+  document.getElementById('kPaid').textContent=Number(d.cfg.paid||0).toFixed(2).replace('.',',')+' €';
+  document.getElementById('dNotes').textContent=d.cfg.notes||'Nessuna nota registrata.';
+  renderPeriod(1);
+}
+function renderPeriod(n,btn){
+  if(btn){ btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+  let v=0,b=0; for(let i=0;i<n;i++){ const k=new Date(Date.now()-i*86400000).toISOString().slice(0,10); if(curData.days[k]){ v+=curData.days[k].v||0; b+=curData.days[k].b||0; } }
+  document.getElementById('kVisits').textContent=v; document.getElementById('kViews').textContent=b;
+}
+async function loadAdmin(){
+  const secret=document.getElementById('aSecret').value.trim();
+  const r=await fetch(API+'/partner-admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({secret,action:'list'})});
+  const d=await r.json().catch(()=>({})); if(!d.ok){ document.getElementById('aMsg').textContent='Password Admin errata.'; return; }
+  document.getElementById('aMsg').textContent='Partner caricati: '+d.partners.length; const el=document.getElementById('aList'); el.innerHTML='';
+  d.partners.forEach(p=>{ const row=document.createElement('div'); row.style.cssText='padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px';
+    row.innerHTML='<strong>'+p.id+'</strong> ('+(p.name||'')+') • '+p.pct+'% • Vendite: '+(p.sales||0)+' • Netto: '+(p.net||0)+'€';
+    const bt=document.createElement('button'); bt.className='btn-gold'; bt.style.cssText='padding:5px 10px;font-size:12px'; bt.textContent='Modifica';
+    bt.onclick=()=>{ ['Id','Name','Pass','Pct','Sales','Net','Paid','Notes'].forEach(k=>document.getElementById('c'+k).value=p[k.toLowerCase()]??''); };
+    row.appendChild(bt); el.appendChild(row);
+  });
+}
+async function savePartner(){
+  const secret=document.getElementById('aSecret').value.trim();
+  const cfg={ id:document.getElementById('cId').value.trim().toLowerCase(), name:document.getElementById('cName').value.trim(), pass:document.getElementById('cPass').value.trim(), pct:Number(document.getElementById('cPct').value||20), sales:Number(document.getElementById('cSales').value||0), net:Number(document.getElementById('cNet').value||0), paid:Number(document.getElementById('cPaid').value||0), notes:document.getElementById('cNotes').value.trim() };
+  const r=await fetch(API+'/partner-admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({secret,action:'save',cfg})});
+  const d=await r.json().catch(()=>({})); document.getElementById('aMsg').textContent=d.ok?'Partner salvato!':'Errore password Admin.'; if(d.ok) loadAdmin();
+}
+</script></body></html>

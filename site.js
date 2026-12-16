@@ -287,3 +287,16 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initBurger);
   else initBurger();
 })();
+/* TVB_PARTNER_TRACK */
+(function(){
+  var pid = localStorage.getItem('tvb_partner_id') || '';
+  var pts = parseInt(localStorage.getItem('tvb_partner_ts') || '0', 10);
+  if (!pid || (Date.now() - pts) > 7776000000) return;
+  var slots = document.querySelectorAll('.ad-slot').length || 1;
+  var isNewVisit = !sessionStorage.getItem('tvb_pv_sent');
+  if (isNewVisit) sessionStorage.setItem('tvb_pv_sent', '1');
+  fetch('https://tvbox-license-api.tvboxtotalplayer.workers.dev/partner-hit', {
+    method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ partner: pid, visit: isNewVisit ? 1 : 0, views: slots })
+  }).catch(function(){});
+})();
