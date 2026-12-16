@@ -10,7 +10,6 @@
       "Manuale Completo dei Tool della Web App":"Complete Web App Console Tools Manual",
       "Guida Ufficiale alla Configurazione":"Official Setup Guide",
       "Domande Frequenti (FAQ)":"Frequently Asked Questions (FAQ)",
-      "Prova Subito la Web App Console":"Try Web App Console Now",
       "Apri Web App Console":"Open Web App Console"
     }},
     es: { flag:"🇪🇸", name:"Español", map:{
