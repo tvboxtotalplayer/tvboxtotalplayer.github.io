@@ -300,3 +300,15 @@
     body: JSON.stringify({ partner: pid, visit: isNewVisit ? 1 : 0, views: slots })
   }).catch(function(){});
 })();
+/* TVB_COLLAB_RIBBON */
+(function(){
+  if (location.pathname.indexOf('collabora.html') !== -1 || location.pathname.indexOf('partner.html') !== -1) return;
+  function addRib(){
+    var hd = document.querySelector('header.topbar'); if (!hd || document.getElementById('tvbCollabRib')) return;
+    var d = document.createElement('div'); d.id = 'tvbCollabRib';
+    d.style.cssText = 'background:linear-gradient(90deg,rgba(226,177,91,0.14),rgba(56,189,248,0.10),rgba(226,177,91,0.14));border-bottom:1px solid rgba(226,177,91,0.32);padding:7px 14px;text-align:center;font-size:12.5px;';
+    d.innerHTML = '<a href="collabora.html" style="color:#F6D992;font-weight:800;text-decoration:none">🤝 Lavora con noi &amp; Affiliazione: cerchiamo Partner Social &amp; Creator in tutto il mondo &bull; <span style="text-decoration:underline;color:#fff">Scopri i requisiti &rarr;</span></a>';
+    hd.insertAdjacentElement('afterend', d);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addRib); else addRib();
+})();
