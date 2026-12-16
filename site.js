@@ -241,3 +241,31 @@
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initLangSelector);
   else initLangSelector();
 })();
+/* TVB_BURGER_INIT */
+(function(){
+  function initBurger(){
+    var ni = document.querySelector('.nav-inner');
+    var nav = document.querySelector('nav.main-nav');
+    if (!ni || !nav || document.getElementById('tvbBurgerBtn')) return;
+    var btn = document.createElement('button');
+    btn.id = 'tvbBurgerBtn';
+    btn.className = 'tvb-burger';
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'Menu');
+    btn.innerHTML = '☰';
+    ni.insertBefore(btn, ni.firstChild);
+    btn.onclick = function(e){
+      e.stopPropagation();
+      var open = nav.classList.toggle('open');
+      btn.innerHTML = open ? '✕' : '☰';
+    };
+    document.addEventListener('click', function(e){
+      if (nav.classList.contains('open') && !nav.contains(e.target) && e.target !== btn) {
+        nav.classList.remove('open');
+        btn.innerHTML = '☰';
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initBurger);
+  else initBurger();
+})();
