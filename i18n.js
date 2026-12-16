@@ -6,7 +6,7 @@
       "Scarica TvBox Total Player":"Download TvBox Total Player",
       "Un Player Intelligente che si Adatta al Tuo Dispositivo":"An Intelligent Player That Adapts to Your Device",
       "8 Funzioni Esclusive che Nessun Altro Player Ha":"8 Exclusive Features No Other Player Has",
-      "Confronto Completo: Base (Gratis) vs PRO (9,99 €) vs Altri Player":"Full Comparison: Basic (Free) vs PRO (€9.99) vs Other Players",
+      "Confronto Completo: Base (Gratis) vs PRO vs Altri Player":"Full Comparison: Basic (Free) vs PRO ( ) vs Other Players",
       "Manuale Completo dei Tool della Web App":"Complete Web App Console Tools Manual",
       "Guida Ufficiale alla Configurazione":"Official Setup Guide",
       "Domande Frequenti (FAQ)":"Frequently Asked Questions (FAQ)",
