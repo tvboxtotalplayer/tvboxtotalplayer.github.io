@@ -102,18 +102,18 @@
 
   // Etichette menu brevi per evitare qualsiasi sbordo della barra superiore
   var NAV_SHORT = {
-    en: {'Panoramica':'Overview','Guida 8 Step':'Guide','Strumenti Web':'Web Tools','Store Addon (.ttp)':'Addon Store','Tecnologia':'Tech','Gallery & Video':'Gallery','Scarica App':'Download'},
-    es: {'Panoramica':'Inicio','Guida 8 Step':'Guía','Strumenti Web':'Herramientas','Store Addon (.ttp)':'Tienda .ttp','Tecnologia':'Tecnología','Gallery & Video':'Galería','Scarica App':'Descargar'},
+    en: {'Panoramica':'Overview','Guida 8 Step':'Guide','Strumenti Web':'Web Tools','Store Addon (.ttp)':'Addon Store','Tecnologia':'Tech','Gallery & Video':'Gallery','Scarica App':'Download','Lavora con noi':'Work with us'},
+    es: {'Panoramica':'Inicio','Guida 8 Step':'Guía','Strumenti Web':'Herramientas','Store Addon (.ttp)':'Tienda .ttp','Tecnologia':'Tecnología','Gallery & Video':'Galería','Scarica App':'Descargar','Lavora con noi':'Trabaja con nosotros'},
     fr: {'Panoramica':'Aperçu','Guida 8 Step':'Guide','Strumenti Web':'Outils Web','Store Addon (.ttp)':'Boutique .ttp','Tecnologia':'Technologie','Gallery & Video':'Galerie','Scarica App':'Télécharger'},
-    de: {'Panoramica':'Überblick','Guida 8 Step':'Anleitung','Strumenti Web':'Web-Tools','Store Addon (.ttp)':'Addon-Store','Tecnologia':'Technik','Gallery & Video':'Galerie','Scarica App':'Download'},
-    pt: {'Panoramica':'Visão Geral','Guida 8 Step':'Guia','Strumenti Web':'Ferramentas','Store Addon (.ttp)':'Loja .ttp','Tecnologia':'Tecnologia','Gallery & Video':'Galeria','Scarica App':'Baixar'},
+    de: {'Panoramica':'Überblick','Guida 8 Step':'Anleitung','Strumenti Web':'Web-Tools','Store Addon (.ttp)':'Addon-Store','Tecnologia':'Technik','Gallery & Video':'Galerie','Scarica App':'Download','Lavora con noi':'Work with us'},
+    pt: {'Panoramica':'Visão Geral','Guida 8 Step':'Guia','Strumenti Web':'Ferramentas','Store Addon (.ttp)':'Loja .ttp','Tecnologia':'Tecnologia','Gallery & Video':'Galeria','Scarica App':'Baixar','Lavora con noi':'Trabalhe conosco'},
     ru: {'Panoramica':'Обзор','Guida 8 Step':'Гид','Strumenti Web':'Инструменты','Store Addon (.ttp)':'Магазин','Tecnologia':'Технология','Gallery & Video':'Галерея','Scarica App':'Скачать'},
     ar: {'Panoramica':'نظرة عامة','Guida 8 Step':'الدليل','Strumenti Web':'الأدوات','Store Addon (.ttp)':'المتجر','Tecnologia':'التقنية','Gallery & Video':'المعرض','Scarica App':'تحميل'},
     hi: {'Panoramica':'परिचय','Guida 8 Step':'गाइड','Strumenti Web':'टूल्स','Store Addon (.ttp)':'स्टोर','Tecnologia':'तकनीक','Gallery & Video':'गैलरी','Scarica App':'डाउनलोड'},
     zh: {'Panoramica':'概览','Guida 8 Step':'指南','Strumenti Web':'工具','Store Addon (.ttp)':'插件商店','Tecnologia':'技术','Gallery & Video':'画廊','Scarica App':'下载'},
-    pl: {'Panoramica':'Przegląd','Guida 8 Step':'Poradnik','Strumenti Web':'Narzędzia','Store Addon (.ttp)':'Sklep .ttp','Tecnologia':'Technologia','Gallery & Video':'Galeria','Scarica App':'Pobierz'},
+    pl: {'Panoramica':'Przegląd','Guida 8 Step':'Poradnik','Strumenti Web':'Narzędzia','Store Addon (.ttp)':'Sklep .ttp','Tecnologia':'Technologia','Gallery & Video':'Galeria','Scarica App':'Pobierz','Lavora con noi':'WspÃ³Å‚praca'},
     tr: {'Panoramica':'Genel Bakış','Guida 8 Step':'Rehber','Strumenti Web':'Araçlar','Store Addon (.ttp)':'Mağaza','Tecnologia':'Teknoloji','Gallery & Video':'Galeri','Scarica App':'İndir'},
-    nl: {'Panoramica':'Overzicht','Guida 8 Step':'Gids','Strumenti Web':'Webtools','Store Addon (.ttp)':'Addon Store','Tecnologia':'Techniek','Gallery & Video':'Galerij','Scarica App':'Download'}
+    nl: {'Panoramica':'Overzicht','Guida 8 Step':'Gids','Strumenti Web':'Webtools','Store Addon (.ttp)':'Addon Store','Tecnologia':'Techniek','Gallery & Video':'Galerij','Scarica App':'Download','Lavora con noi':'Work with us'}
   };
 
   var KEEP_TERMS = ['TvBox Total Player','Skin Studio','Android TV','Google TV','Web App Console','Web App','Total Free Store','FAQ'];

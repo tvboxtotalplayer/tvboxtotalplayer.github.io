@@ -53,7 +53,7 @@
 </main>
 <footer class="foot"><a href="index.html">Home</a><a href="guida.html">Guida</a><a href="tools.html">Strumenti</a><a href="skinstudio.html">Skin Studio</a><a href="store.html">Store</a><a href="gallery.html">Gallery</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="terms.html">Termini</a></footer>
 <script>
-document.getElementById('boxIp').value = localStorage.getItem('tvbox_saved_ip') || '';
+var _uIp = new URLSearchParams(location.search).get('ip'); if(_uIp){ localStorage.setItem('tvbox_saved_ip', _uIp); } document.getElementById('boxIp').value = _uIp || localStorage.getItem('tvbox_saved_ip') || '';
 var boxPlaylists = [], lastExtracted = null;
 function getBase(){ var ip=document.getElementById('boxIp').value.trim(); if(!ip){alert('Inserisci IP TV Box LAN (es. 192.168.1.86:8898)');return '';} localStorage.setItem('tvbox_saved_ip',ip); return ip.startsWith('http')?ip:'http://'+ip; }
 async function extractHiddenData(){
