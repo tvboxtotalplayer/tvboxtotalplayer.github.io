@@ -291,7 +291,7 @@
 (function(){
   var pid = localStorage.getItem('tvb_partner_id') || '';
   var pts = parseInt(localStorage.getItem('tvb_partner_ts') || '0', 10);
-  if (!pid || (Date.now() - pts) > 7776000000) return;
+  if (!pid) return;
   var slots = document.querySelectorAll('.ad-slot').length || 1;
   var isNewVisit = !sessionStorage.getItem('tvb_pv_sent');
   if (isNewVisit) sessionStorage.setItem('tvb_pv_sent', '1');

@@ -1,0 +1,12 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>TvBox Total Player</title>
+<script>
+(function(){
+  var seg = (location.pathname || '').replace(/^\/+|\/+$/g, '').split('/')[0] || '';
+  var clean = seg.replace(/[^a-zA-Z0-9_-]/g, '').toLowerCase();
+  if (clean && clean !== 'index.html' && !clean.endsWith('.html')) {
+    localStorage.setItem('tvb_partner_id', clean);
+    localStorage.setItem('tvb_partner_ts', Date.now());
+  }
+  location.replace('https://tvboxtotalplayer.com');
+})();
+</script></head><body style="background:#0A0A0C"></body></html>
