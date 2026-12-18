@@ -23,7 +23,7 @@
 <div class="kpi-grid"><div class="kpi"><small>Visite Uniche</small><strong id="kVisits">0</strong></div><div class="kpi"><small>Visualizzazioni Banner</small><strong id="kViews">0</strong></div><div class="kpi"><small>Vendite PRO</small><strong id="kSales">0</strong></div><div class="kpi"><small>Maturato Netto</small><strong id="kNet">0,00 &euro;</strong></div><div class="kpi"><small>Gi&agrave; Liquidato</small><strong id="kPaid">0,00 &euro;</strong></div></div>
 <div style="padding:12px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);font-size:13px;color:#cbd5e1">
 <div style="margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(34,197,94,.07);border:1px solid rgba(34,197,94,.3);font-size:12px;color:#cbd5e1;line-height:1.55">
-  <strong>Obiettivi &amp; Soglie Concordate:</strong> Ogni collaborazione prevede obiettivi minimi di attivita/traffico concordati direttamente in chat con l&apos;Amministrazione; in caso di mancato raggiungimento degli obiettivi o di violazione delle regole, l&apos;affiliazione puo essere revocata con liquidazione di tutto il maturato netto valido fino alla data di revoca.<br><strong style="color:#4ADE80">&#x1F6E1;&#xFE0F; Garanzia Riservata Anti-Taglio Ref &amp; Tutela Collaboratore:</strong> Il tuo account &egrave; protetto da attribuzione illimitata a vita (tripla persistenza locale + cookie 10 anni + riconoscimento automatico del tuo sito/canale sorgente). Anche se un utente rimuove manualmente il tuo identificativo finale dall&apos;URL, il traffico e le vendite restano comunque collegati al tuo profilo. In caso di revoca per violazione delle regole, ti viene comunque garantito il pagamento di tutto il maturato valido fino al momento della revoca.
+  <strong>Obiettivi &amp; Soglie Concordate:</strong> Crescita senza esclusione: parti da zero e per passare alla categoria superiore ti basta portare pi&ugrave; traffico e attivazioni; la revoca avviene solo in caso di spam, bot o violazione delle regole (fermo restando il pagamento del maturato valido).<br><strong style="color:#4ADE80">&#x1F6E1;&#xFE0F; Garanzia Riservata Anti-Taglio Ref &amp; Tutela Collaboratore:</strong> Il tuo account &egrave; protetto da attribuzione illimitata a vita (tripla persistenza locale + cookie 10 anni + riconoscimento automatico del tuo sito/canale sorgente). Anche se un utente rimuove manualmente il tuo identificativo finale dall&apos;URL, il traffico e le vendite restano comunque collegati al tuo profilo. In caso di revoca per violazione delle regole, ti viene comunque garantito il pagamento di tutto il maturato valido fino al momento della revoca.
 </div>
 <strong>📋 Note &amp; Pagamenti:</strong> <span id="dNotes"></span><div style="color:#94a3b8;font-size:12px;margin-top:6px">* Percentuali calcolate al netto di spese operative, commissioni store e oneri fiscali.</div></div>
 <div style="margin-top:16px;padding:16px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(56,189,248,.3)">
@@ -73,7 +73,7 @@
           <input id="cSales" class="p-in" type="number" placeholder="Vendite PRO">
           <input id="cNet" class="p-in" type="number" step="0.01" placeholder="Maturato Netto €">
           <input id="cPaid" class="p-in" type="number" step="0.01" placeholder="Già Pagato €">
-          <input id="cBudget" class="p-in" type="number" step="0.01" placeholder="Soglia / Budget € (es. 50)"><input id="cRefDomain" class="p-in" style="grid-column:span 2" placeholder="Sito/Canale Partner per auto-tracking (es. miosito.it)"><input id="cNotes" class="p-in" style="grid-column:span 2" placeholder="Note / Storico Pagamenti">
+          <input id="cBudget" class="p-in" type="number" step="0.01" placeholder="Soglia / Budget € (es. 50)"><input id="cRole" class="p-in" placeholder="Ruolo (es. Affiliato / Esclusiva Facebook)"><input id="cRefDomain" class="p-in" placeholder="Dominio/Social (es. facebook.com)"><input id="cNotes" class="p-in" style="grid-column:span 2" placeholder="Note / Storico Pagamenti">
         </div>
         <button class="btn-gold" style="padding:8px 16px;font-size:13px" onclick="savePartner()">&#x1F4BE; Salva Partner &amp; Percentuale</button>
       </div>
@@ -164,7 +164,18 @@ async function doPartnerLogin(){
   if(!d.ok){ document.getElementById('pErr').textContent='Credenziali non valide.'; return; }
   curData=d; document.getElementById('loginForm').style.display='none'; document.getElementById('dashP').style.display='block';
   document.getElementById('dTitle').textContent='Ciao, '+(d.cfg.name||d.cfg.id);
-  document.getElementById('dPct').textContent=(Number(d.cfg.pct||0)>0)?('Quota riconosciuta: '+d.cfg.pct+'% sul netto'):'Quota %: In attesa di definizione con Admin';
+  
+  let v30=0; for(let i=0;i<30;i++){ const k=new Date(Date.now()-i*86400000).toISOString().slice(0,10); if(d.days&&d.days[k]) v30+=d.days[k].v||0; }
+  const sl=Number(d.cfg.sales||0); let effPct=Number(d.cfg.pct||0);
+  if(effPct>0){
+    if(v30>=300000||sl>=500) effPct=Math.max(effPct,45);
+    else if(v30>=150000||sl>=250) effPct=Math.max(effPct,40);
+    else if(v30>=45000||sl>=75) effPct=Math.max(effPct,30);
+    else if(v30>=15000||sl>=25) effPct=Math.max(effPct,25);
+  }
+  const roleTag = d.cfg.role ? (' ['+d.cfg.role+']') : '';
+  document.getElementById('dPct').textContent=(effPct>0)?('Quota attiva: '+effPct+'% sul netto'+roleTag):('Ruolo'+roleTag+' — Quota % in attesa di definizione con Admin');
+
   document.getElementById('dLink').textContent=LINK_BASE+d.cfg.id;
   document.getElementById('kSales').textContent=d.cfg.sales||0;
   document.getElementById('kNet').textContent=Number(d.cfg.net||0).toFixed(2).replace('.',',')+' €';
@@ -185,13 +196,13 @@ async function loadAdmin(){
   d.partners.forEach(p=>{ const row=document.createElement('div'); row.style.cssText='padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px';
     const hitGoal=(Number(p.budget||0)>0 && Number(p.net||0)>=Number(p.budget||0));row.innerHTML='<div style="flex:1;min-width:220px"><strong>/'+p.id+'</strong> ('+(p.name||'')+') &bull; <span style="color:#E2B15B">Quota: '+(p.pct||0)+'%</span>'+(hitGoal?' <span style="background:#16A34A;color:#fff;padding:1px 6px;border-radius:5px;font-size:11px;font-weight:800">SOGLIA OK</span>':'')+'<div style="font-size:12px;color:#94A3B8;margin-top:3px">Visite: <b style="color:#fff">'+(p.totalVisits||0)+'</b> &bull; Banner: <b style="color:#38BDF8">'+(p.totalViews||0)+'</b> &bull; Vendite PRO: <b style="color:#4ADE80">'+(p.sales||0)+'</b> &bull; Netto: <b style="color:#F6D992">'+Number(p.net||0).toFixed(2)+'€</b>'+(Number(p.budget||0)>0?' / Budget '+Number(p.budget).toFixed(2)+'€':'')+'</div></div>';
     const bt=document.createElement('button'); bt.className='btn-gold'; bt.style.cssText='padding:5px 10px;font-size:12px'; bt.textContent='Modifica';const bc=document.createElement('button');bc.className='p-tab';bc.style.cssText='padding:5px 10px;font-size:12px;margin-left:6px';bc.textContent='Chat';bc.onclick=()=>{document.getElementById('adminChatModal').style.display='block';document.getElementById('aChatTitle').textContent='Chat con '+p.id;fetch(API+'/partner-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'list',partner:p.id})}).then(r=>r.json()).then(x=>{const py=x&&x.pay?x.pay:{};const info=[py.holder,py.contact,py.method].filter(Boolean).join(' | ');document.getElementById('aChatTitle').textContent='Chat diretta con '+p.id+' ('+(p.name||'')+')';document.getElementById('aPayInfo').textContent=info?('Dati Pagamento: '+info):'Dati Pagamento: Non ancora inseriti dal partner';}).catch(()=>{});loadChatMessages(p.id,'aChatBox');};row.appendChild(bc);
-    bt.onclick=()=>{ ['Id','Name','Pass','Pct','Sales','Net','Paid','Budget','RefDomain','Notes'].forEach(k=>document.getElementById('c'+k).value=p[k.toLowerCase()]??''); };
+    bt.onclick=()=>{ ['Id','Name','Pass','Pct','Sales','Net','Paid','Budget','Role','RefDomain','Notes'].forEach(k=>document.getElementById('c'+k).value=p[k.toLowerCase()]??''); };
     row.appendChild(bt); el.appendChild(row);
   });
 }
 async function savePartner(){
   const secret=document.getElementById('aSecret').value.trim();
-  const cfg={ id:document.getElementById('cId').value.trim().toLowerCase(), name:document.getElementById('cName').value.trim(), pass:document.getElementById('cPass').value.trim(), pct:Number(document.getElementById('cPct').value||0), sales:Number(document.getElementById('cSales').value||0), net:Number(document.getElementById('cNet').value||0), paid:Number(document.getElementById('cPaid').value||0), budget:Number(document.getElementById('cBudget').value||0), refdomain:document.getElementById('cRefDomain').value.trim().toLowerCase(), notes:document.getElementById('cNotes').value.trim() };
+  const cfg={ id:document.getElementById('cId').value.trim().toLowerCase(), name:document.getElementById('cName').value.trim(), pass:document.getElementById('cPass').value.trim(), pct:Number(document.getElementById('cPct').value||0), sales:Number(document.getElementById('cSales').value||0), net:Number(document.getElementById('cNet').value||0), paid:Number(document.getElementById('cPaid').value||0), budget:Number(document.getElementById('cBudget').value||0), role:document.getElementById('cRole').value.trim(), refdomain:document.getElementById('cRefDomain').value.trim().toLowerCase(), notes:document.getElementById('cNotes').value.trim() };
   const r=await fetch(API+'/partner-admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({secret,action:'save',cfg})});
   const d=await r.json().catch(()=>({})); document.getElementById('aMsg').textContent=d.ok?'Partner salvato!':'Errore password Admin.'; if(d.ok) loadAdmin();
 }
