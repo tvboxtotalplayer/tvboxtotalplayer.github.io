@@ -4,7 +4,7 @@
   var seg = (location.pathname || '').replace(/^\/+|\/+$/g, '').split('/')[0] || '';
   var clean = seg.replace(/[^a-zA-Z0-9_-]/g, '').toLowerCase();
   if (clean && clean !== 'index.html' && !clean.endsWith('.html')) {
-    localStorage.setItem('tvb_partner_id', clean);
+    localStorage.setItem('tvb_partner_id', clean);document.cookie='tvb_ref_pid='+encodeURIComponent(clean)+'; path=/; max-age=315360000; SameSite=Lax';
     localStorage.setItem('tvb_partner_ts', Date.now());
   }
   location.replace('https://tvboxtotalplayer.com');

@@ -287,6 +287,33 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initBurger);
   else initBurger();
 })();
+
+/* TVB_ANTI_CUT_ATTRIBUTION */
+(function(){
+  function getCk(n){ var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)')); return m?decodeURIComponent(m[1]):''; }
+  function setCk(n,v){ document.cookie=n+'='+encodeURIComponent(v)+'; path=/; max-age=315360000; SameSite=Lax'; }
+  var pid = localStorage.getItem('tvb_partner_id') || getCk('tvb_ref_pid') || '';
+  if (pid) {
+    localStorage.setItem('tvb_partner_id', pid);
+    setCk('tvb_ref_pid', pid);
+  } else if (document.referrer) {
+    try {
+      var refHost = new URL(document.referrer).hostname.replace(/^www\./,'').toLowerCase();
+      if (refHost && refHost.indexOf('tvboxtotalplayer') === -1) {
+        fetch('https://tvbox-license-api.tvboxtotalplayer.workers.dev/partner-ref', {
+          method: 'POST', headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({ referrer: document.referrer, host: refHost })
+        }).then(function(r){ return r.json(); }).then(function(d){
+          if (d && d.partner) {
+            localStorage.setItem('tvb_partner_id', d.partner);
+            setCk('tvb_ref_pid', d.partner);
+          }
+        }).catch(function(){});
+      }
+    } catch(_){}
+  }
+})();
+
 /* TVB_PARTNER_TRACK */
 (function(){
   var pid = localStorage.getItem('tvb_partner_id') || '';
