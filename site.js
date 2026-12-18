@@ -312,3 +312,16 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addRib); else addRib();
 })();
+
+(function(){
+  function addFootContact(){
+    var ft = document.querySelector('footer.site-foot .wrap');
+    if(!ft || document.getElementById('tvbFootContact')) return;
+    var p = document.createElement('div');
+    p.id = 'tvbFootContact';
+    p.style.cssText = 'margin-top:10px;font-size:12.5px;color:#94A3B8;text-align:center';
+    p.innerHTML = 'Contatti ufficiali: <a href="mailto:support@tvboxtotalplayer.com" style="color:#E2B15B">support@tvboxtotalplayer.com</a> &bull; <a href="recensioni.html" style="color:#38BDF8;font-weight:700">Recensioni &amp; Supporto 24h</a> &bull; <a href="privacy.html" style="color:#cbd5e1">Privacy &amp; Cookie Policy</a> &bull; <a href="terms.html" style="color:#cbd5e1">Termini di Servizio</a>';
+    ft.appendChild(p);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', addFootContact); else addFootContact();
+})();

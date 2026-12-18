@@ -43,14 +43,21 @@
 </div>
 </div></div></div>
 <div id="paneA" style="display:none">
-  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
-    <h2 style="margin:0;color:#fff;font-size:19px">&#x2699;&#xFE0F; Pannello Admin &mdash; Gestione Partner, Percentuali &amp; Chat</h2>
-    <div style="display:flex;gap:8px;align-items:center">
-      <input id="aSecret" class="p-in" type="password" placeholder="Password Admin" style="margin:0;width:210px" onkeydown="if(event.key==='Enter')loadAdmin()">
-      <button class="btn-gold" style="padding:8px 14px" onclick="loadAdmin()">Carica Partner</button>
-      <span id="aMsg" style="color:#38BDF8;font-size:12.5px;font-weight:700"></span>
-    </div>
+  <div id="adminLoginBox" style="max-width:440px;margin:20px auto;padding:20px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(226,177,91,.35);text-align:center">
+    <h2 style="margin:0 0 8px;color:#fff;font-size:20px">&#x1F510; Accesso Amministratore</h2>
+    <p style="margin:0 0 14px;color:#94A3B8;font-size:13px">Inserisci la Password Admin per sbloccare la gestione partner, le percentuali e la chat.</p>
+    <input id="aSecret" class="p-in" type="password" placeholder="Password Admin" onkeydown="if(event.key==='Enter')loadAdmin()">
+    <button class="btn-gold" style="width:100%;padding:10px" onclick="loadAdmin()">Sblocca Pannello Admin</button>
+    <div id="aLoginErr" style="color:#f87171;font-size:13px;margin-top:8px"></div>
   </div>
+  <div id="adminDashBox" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+      <h2 style="margin:0;color:#fff;font-size:19px">&#x2699;&#xFE0F; Gestione Partner, Percentuali &amp; Chat</h2>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span id="aMsg" style="color:#38BDF8;font-size:13px;font-weight:700"></span>
+        <button class="p-tab" style="padding:6px 12px;font-size:12px" onclick="loadAdmin()">&#x1F504; Aggiorna Dati</button>
+      </div>
+    </div>
   <div style="display:grid;grid-template-columns:1.25fr 0.95fr;gap:16px;align-items:stretch">
     <div style="display:flex;flex-direction:column;gap:10px">
       <div style="padding:12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1)">
@@ -80,7 +87,7 @@
       </div>
     </div>
   </div>
-</div>
+</div></div>
 </div></main><footer class="site-foot"><div class="wrap"></div></footer><script src="site.js?v=20261216d">
 let activeChatPartner = '';
 async function savePartnerPayData(){
@@ -169,7 +176,7 @@ function renderPeriod(n,btn){
 async function loadAdmin(){
   const secret=document.getElementById('aSecret').value.trim();
   const r=await fetch(API+'/partner-admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({secret,action:'list'})});
-  const d=await r.json().catch(()=>({})); if(!d.ok){ document.getElementById('aMsg').textContent='Password Admin errata.'; return; }
+  const d=await r.json().catch(()=>({})); if(!d.ok){ document.getElementById('aLoginErr').textContent='Password Admin errata.'; return; } document.getElementById('adminLoginBox').style.display='none'; document.getElementById('adminDashBox').style.display='block';
   document.getElementById('aMsg').textContent='Partner: '+d.partners.length; let tv=0,tb=0,ts=0,tn=0,tp=0; d.partners.forEach(x=>{tv+=Number(x.totalVisits||0);tb+=Number(x.totalViews||0);ts+=Number(x.sales||0);tn+=Number(x.net||0);tp+=Number(x.paid||0);}); document.getElementById('atV').textContent=tv; document.getElementById('atB').textContent=tb; document.getElementById('atS').textContent=ts; document.getElementById('atN').textContent=tn.toFixed(2).replace('.',',')+' €'; document.getElementById('atP').textContent=tp.toFixed(2).replace('.',',')+' €'; const el=document.getElementById('aList'); el.innerHTML='';
   d.partners.forEach(p=>{ const row=document.createElement('div'); row.style.cssText='padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px';
     const hitGoal=(Number(p.budget||0)>0 && Number(p.net||0)>=Number(p.budget||0));row.innerHTML='<div style="flex:1;min-width:220px"><strong>/'+p.id+'</strong> ('+(p.name||'')+') &bull; <span style="color:#E2B15B">Quota: '+(p.pct||0)+'%</span>'+(hitGoal?' <span style="background:#16A34A;color:#fff;padding:1px 6px;border-radius:5px;font-size:11px;font-weight:800">SOGLIA OK</span>':'')+'<div style="font-size:12px;color:#94A3B8;margin-top:3px">Visite: <b style="color:#fff">'+(p.totalVisits||0)+'</b> &bull; Banner: <b style="color:#38BDF8">'+(p.totalViews||0)+'</b> &bull; Vendite PRO: <b style="color:#4ADE80">'+(p.sales||0)+'</b> &bull; Netto: <b style="color:#F6D992">'+Number(p.net||0).toFixed(2)+'€</b>'+(Number(p.budget||0)>0?' / Budget '+Number(p.budget).toFixed(2)+'€':'')+'</div></div>';

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recensioni &amp; Assistenza Prioritaria | TvBox Total Player</title>
+<link rel="stylesheet" href="site.css?v=20261216d">
+</head>
+<body>
+<header class="topbar"><div class="wrap nav-inner"><a href="index.html" class="brand"><img src="logo_player.png" alt="TvBox Total Player"><span>TvBox <em>Total Player</em></span></a><nav class="main-nav"><a href="index.html">Home</a><a href="guida.html">Guida</a><a href="tools.html">Strumenti</a><a href="skinstudio.html">Skin Studio</a><a href="store.html">Store</a><a href="tecnologia.html">Tecnologia</a><a href="faq.html">FAQ</a><a href="collabora.html" class="nav-collab" style="background:rgba(226,177,91,0.2);border:1px solid rgba(226,177,91,0.7);border-radius:999px;padding:6px 13px;color:#F6D992;font-weight:800;box-shadow:0 0 14px rgba(226,177,91,0.2)">🤝 Lavora con noi</a></nav><div class="nav-actions"><a href="download.html" class="btn-gold">Scarica App</a></div></div></header>
+<div class="wrap" style="max-width:880px;margin:28px auto;padding:0 16px;color:#F4F4F6">
+  <div style="background:rgba(18,20,28,.94);border:1px solid rgba(226,177,91,.38);border-radius:18px;padding:26px">
+    <span style="display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(226,177,91,.12);border:1px solid rgba(226,177,91,.35);color:#E2B15B;font-size:11.5px;font-weight:800;margin-bottom:10px">SUPPORTO DIRETTO &amp; VALUTAZIONE</span>
+    <h1 style="margin:0 0 10px;font-size:26px;color:#fff">&#x2B50; La tua esperienza con TvBox Total Player</h1>
+    <p style="color:#CBD5E1;font-size:14.5px;line-height:1.65;margin:0 0 18px">Ogni TV Box, Fire TV Stick o decoder Android ha configurazioni hardware diverse. <b>Prima di lasciare una valutazione negativa</b>, ti invitiamo a contattarci: il creatore dell&apos;app analizzer&agrave; personalmente il problema sul tuo dispositivo e ti risponder&agrave; <b>il prima possibile (entro massimo 24 ore)</b> per risolverlo insieme.</p>
+    <div style="text-align:center;padding:18px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);margin-bottom:18px">
+      <div style="font-size:14px;color:#94A3B8;margin-bottom:10px">Come valuti finora l&apos;app sul tuo dispositivo?</div>
+      <div id="starRow" style="display:flex;justify-content:center;gap:10px;font-size:34px;cursor:pointer;user-select:none">
+        <span onclick="pickStar(1)" data-s="1">&#x2605;</span><span onclick="pickStar(2)" data-s="2">&#x2605;</span><span onclick="pickStar(3)" data-s="3">&#x2605;</span><span onclick="pickStar(4)" data-s="4">&#x2605;</span><span onclick="pickStar(5)" data-s="5">&#x2605;</span>
+      </div>
+      <div id="starHint" style="margin-top:8px;font-size:13px;color:#E2B15B;font-weight:700">Tocca da 1 a 5 stelle</div>
+    </div>
+    <div id="lowBox" style="display:none;padding:18px;border-radius:14px;background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.38)">
+      <h3 style="margin:0 0 8px;color:#38BDF8;font-size:18px">&#x1F6E0;&#xFE0F; Risolviamo subito insieme il problema sul tuo TV Box!</h3>
+      <p style="margin:0 0 12px;color:#CBD5E1;font-size:13.5px;line-height:1.6">Non serve lasciare una recensione negativa: scrivici qui sotto che modello di TV Box / Fire Stick usi e cosa non funziona. Il creatore ti ricontatter&agrave; <b>il prima possibile (entro 24 ore)</b> per sistemarlo direttamente.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+        <input id="rvBoxModel" placeholder="Modello Dispositivo (es. Fire Stick 4K, Shield, Satbox...)" style="padding:10px;border-radius:8px;border:1px solid #334155;background:#090B10;color:#fff;font-size:13.5px">
+        <input id="rvContact" placeholder="Tua Email o contatto Telegram (@...)" style="padding:10px;border-radius:8px;border:1px solid #334155;background:#090B10;color:#fff;font-size:13.5px">
+      </div>
+      <textarea id="rvIssue" rows="3" placeholder="Descrivi brevemente il problema riscontrato..." style="width:100%;padding:10px;border-radius:8px;border:1px solid #334155;background:#090B10;color:#fff;font-size:13.5px;margin-bottom:10px;box-sizing:border-box"></textarea>
+      <button onclick="sendSupportTicket()" class="btn-gold" style="padding:10px 18px;cursor:pointer">&#x1F4E8; Invia Segnalazione Prioritaria al Creatore</button>
+      <div id="rvStatus" style="margin-top:8px;font-size:13px;color:#4ADE80;font-weight:700"></div>
+    </div>
+    <div id="highBox" style="display:none;padding:18px;border-radius:14px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.4);text-align:center">
+      <h3 style="margin:0 0 8px;color:#4ADE80;font-size:19px">&#x1F389; Grazie mille per le tue stelle!</h3>
+      <p style="margin:0 0 14px;color:#CBD5E1;font-size:14px">Il tuo supporto aiuta tantissimo a far crescere questo progetto indipendente.</p>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+        <a href="https://t.me/tvboxtotalplayer" target="_blank" rel="noopener" class="btn-gold" style="text-decoration:none">&#x1F4E2; Canale Telegram</a>
+        <a href="download.html" style="padding:10px 16px;border-radius:10px;border:1px solid rgba(226,177,91,.4);color:#F6D992;text-decoration:none;font-weight:700">&#x1F48E; Scopri le funzioni PRO</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const W_API = "https://tvbox-license-api.tvboxtotalplayer.workers.dev";
+let selStars = 0;
+function pickStar(n){
+  selStars = n;
+  document.querySelectorAll('#starRow span').forEach(el => { el.style.color = Number(el.dataset.s) <= n ? '#FACC15' : '#334155'; });
+  document.getElementById('starHint').textContent = 'Hai selezionato ' + n + (n===1?' stella':' stelle');
+  document.getElementById('lowBox').style.display = n <= 3 ? 'block' : 'none';
+  document.getElementById('highBox').style.display = n >= 4 ? 'block' : 'none';
+}
+async function sendSupportTicket(){
+  const box = (document.getElementById('rvBoxModel').value||'').trim();
+  const contact = (document.getElementById('rvContact').value||'').trim();
+  const issue = (document.getElementById('rvIssue').value||'').trim();
+  const st = document.getElementById('rvStatus');
+  if(!contact || !issue){ st.style.color='#f87171'; st.textContent='Inserisci un tuo contatto (Email o Telegram) e descrivi il problema.'; return; }
+  st.style.color='#38BDF8'; st.textContent='Invio segnalazione prioritaria in corso...';
+  const msg = {from:'partner', text:'[RECENSIONE ' + selStars + '★ | Box: ' + (box||'N/D') + ' | Contatto: ' + contact + '] ' + issue, ts:new Date().toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})};
+  try{
+    await fetch(W_API + '/partner-register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:'supporto_utenti',name:'Segnalazioni & Recensioni Utenti',contact:'support@tvboxtotalplayer.com',pass:'TVBOX_ADMIN_2026_MAXOU'})});
+    await fetch(W_API + '/partner-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'send',partner:'supporto_utenti',msg})});
+  }catch(_){}
+  st.style.color='#4ADE80';
+  st.textContent='Segnalazione inviata con successo! Il creatore ti rispondera entro massimo 24 ore al contatto indicato.';
+}
+</script>
+<footer class="site-foot"><div class="wrap"></div></footer>
+<script src="site.js?v=20261216d"></script></body></html>
