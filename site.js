@@ -325,3 +325,19 @@
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', addFootContact); else addFootContact();
 })();
+
+
+(function(){
+  if(document.getElementById('tvbMobileRespCss')) return;
+  var st = document.createElement('style');
+  st.id = 'tvbMobileRespCss';
+  st.textContent = '@media(max-width:860px){' +
+    'html,body{overflow-x:hidden!important;max-width:100vw!important}' +
+    '.wrap,.p-box,.tool-box,.sk-shell{padding-left:12px!important;padding-right:12px!important;box-sizing:border-box!important}' +
+    '[style*="grid-template-columns"]{grid-template-columns:1fr!important}' +
+    '.kpi-grid,#aTotBar{grid-template-columns:repeat(2,1fr)!important}' +
+    'input,select,textarea,button{font-size:16px!important;max-width:100%!important;box-sizing:border-box!important}' +
+    'table{display:block;overflow-x:auto;width:100%}' +
+    '}';
+  document.head.appendChild(st);
+})();
