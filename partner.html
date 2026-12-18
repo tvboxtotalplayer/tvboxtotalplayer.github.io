@@ -17,7 +17,8 @@
 <label style="display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:#cbd5e1;margin-bottom:10px;cursor:pointer"><input type="checkbox" id="rAccept" style="margin-top:3px"><span>Dichiaro di aver letto e accettato il <a href="collabora.html#regolamento-affiliazione" target="_blank" style="color:#E2B15B">Regolamento Partner</a> (inclusa la revoca immediata in caso di violazione, fermo restando il pagamento del maturato valido fino alla revoca).</span></label><button class="btn-gold" style="background:linear-gradient(180deg,#38BDF8,#0284C7);color:#fff" onclick="doPartnerRegister()">Attiva il mio Link &amp; Entra</button>
 <p id="rErr" style="color:#f87171;font-size:13px;margin-top:8px"></p>
 </div>
-<div id="dashP" style="display:none"><div style="display:grid;grid-template-columns:1.25fr 0.95fr;gap:16px;align-items:stretch"><div style="display:flex;flex-direction:column;justify-content:space-between"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><h2 id="dTitle" style="margin:0;color:#fff"></h2><span id="dPct" style="color:#E2B15B;font-size:13px;font-weight:700"></span></div><div style="display:flex;gap:6px"><button class="p-tab active" onclick="renderPeriod(1,this)">Oggi</button><button class="p-tab" onclick="renderPeriod(7,this)">7 Giorni</button><button class="p-tab" onclick="renderPeriod(30,this)">30 Giorni</button></div></div>
+<div id="dashP" style="display:none"><div id="aTotBar" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:8px"><div class="kpi"><small>Visite Totali</small><strong id="atV">0</strong></div><div class="kpi"><small>Banner Sviluppati</small><strong id="atB">0</strong></div><div class="kpi"><small>Vendite PRO</small><strong id="atS">0</strong></div><div class="kpi"><small>Netto Maturato</small><strong id="atN">0,00 €</strong></div><div class="kpi"><small>Già Liquidato</small><strong id="atP">0,00 €</strong></div></div>
+  <div style="display:grid;grid-template-columns:1.25fr 0.95fr;gap:16px;align-items:stretch"><div style="display:flex;flex-direction:column;justify-content:space-between"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><h2 id="dTitle" style="margin:0;color:#fff"></h2><span id="dPct" style="color:#E2B15B;font-size:13px;font-weight:700"></span></div><div style="display:flex;gap:6px"><button class="p-tab active" onclick="renderPeriod(1,this)">Oggi</button><button class="p-tab" onclick="renderPeriod(7,this)">7 Giorni</button><button class="p-tab" onclick="renderPeriod(30,this)">30 Giorni</button></div></div>
 <div style="margin:14px 0;padding:12px;border-radius:10px;background:rgba(226,177,91,.08);border:1px solid rgba(226,177,91,.3);display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="font-size:13px;color:#cbd5e1">🔗 Link Personale:</span><code id="dLink" style="color:#F6D992;font-size:13px;word-break:break-all"></code><button class="btn-gold" style="padding:6px 12px;font-size:12px" onclick="navigator.clipboard.writeText(document.getElementById('dLink').textContent);this.textContent='Copiato ✓'">Copia Link</button></div>
 <div class="kpi-grid"><div class="kpi"><small>Visite Uniche</small><strong id="kVisits">0</strong></div><div class="kpi"><small>Visualizzazioni Banner</small><strong id="kViews">0</strong></div><div class="kpi"><small>Vendite PRO</small><strong id="kSales">0</strong></div><div class="kpi"><small>Maturato Netto</small><strong id="kNet">0,00 &euro;</strong></div><div class="kpi"><small>Gi&agrave; Liquidato</small><strong id="kPaid">0,00 &euro;</strong></div></div>
 <div style="padding:12px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);font-size:13px;color:#cbd5e1"><strong>📋 Note &amp; Pagamenti:</strong> <span id="dNotes"></span><div style="color:#94a3b8;font-size:12px;margin-top:6px">* Percentuali calcolate al netto di spese operative, commissioni store e oneri fiscali.</div></div>
@@ -41,19 +42,45 @@
   </div>
 </div>
 </div></div></div>
-<div id="paneA" style="display:none"><h2 style="margin:0 0 10px;color:#fff">Pannello Admin — Gestione Partner</h2><div class="row-2"><input id="aSecret" class="p-in" type="password" placeholder="Password Admin"><button class="btn-gold" onclick="loadAdmin()">Carica Partner</button></div><hr style="border-color:rgba(255,255,255,.08);margin:14px 0"><div class="row-2"><input id="cId" class="p-in" placeholder="Username / ID (es. marco)"><input id="cName" class="p-in" placeholder="Nome / Canale"><input id="cPass" class="p-in" placeholder="Password Partner"><input id="cPct" class="p-in" type="number" placeholder="Percentuale % (20, 25, 30)"><input id="cSales" class="p-in" type="number" placeholder="Vendite PRO"><input id="cNet" class="p-in" type="number" step="0.01" placeholder="Maturato Netto (€)"><input id="cPaid" class="p-in" type="number" step="0.01" placeholder="Già Pagato (€)"><input id="cNotes" class="p-in" placeholder="Note / Storico Pagamenti"></div><button class="btn-gold" onclick="savePartner()">💾 Salva Partner</button><p id="aMsg" style="color:#38BDF8;font-size:13px;margin-top:8px"></p>
-<div id="adminChatModal" style="display:none;margin-top:16px;padding:16px;border-radius:12px;background:#0B101D;border:1px solid #38BDF8">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-    <strong id="aChatTitle" style="color:#38BDF8">Chat con Partner</strong>
-    <button class="p-tab" style="padding:4px 10px;font-size:12px" onclick="document.getElementById('adminChatModal').style.display='none'">Chiudi</button>
+<div id="paneA" style="display:none">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+    <h2 style="margin:0;color:#fff;font-size:19px">&#x2699;&#xFE0F; Pannello Admin &mdash; Gestione Partner, Percentuali &amp; Chat</h2>
+    <div style="display:flex;gap:8px;align-items:center">
+      <input id="aSecret" class="p-in" type="password" placeholder="Password Admin" style="margin:0;width:210px" onkeydown="if(event.key==='Enter')loadAdmin()">
+      <button class="btn-gold" style="padding:8px 14px" onclick="loadAdmin()">Carica Partner</button>
+      <span id="aMsg" style="color:#38BDF8;font-size:12.5px;font-weight:700"></span>
+    </div>
   </div>
-  <div id="aChatBox" style="max-height:200px;overflow-y:auto;background:#070A12;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px;font-size:13px"></div>
-  <div style="display:flex;gap:8px">
-    <input id="aChatIn" class="p-in" style="margin:0;flex:1" placeholder="Rispondi al partner..." onkeydown="if(event.key==='Enter')sendPartnerMsg('admin')">
-    <button class="btn-gold" onclick="sendPartnerMsg('admin')">Rispondi</button>
+  <div style="display:grid;grid-template-columns:1.25fr 0.95fr;gap:16px;align-items:stretch">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="padding:12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1)">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px">
+          <input id="cId" class="p-in" placeholder="Link ID (es. vk)">
+          <input id="cName" class="p-in" placeholder="Nome / Canale">
+          <input id="cPass" class="p-in" placeholder="Password">
+          <input id="cPct" class="p-in" type="number" placeholder="Quota % (es. 25)">
+          <input id="cSales" class="p-in" type="number" placeholder="Vendite PRO">
+          <input id="cNet" class="p-in" type="number" step="0.01" placeholder="Maturato Netto €">
+          <input id="cPaid" class="p-in" type="number" step="0.01" placeholder="Già Pagato €">
+          <input id="cBudget" class="p-in" type="number" step="0.01" placeholder="Soglia / Budget € (es. 50)"><input id="cNotes" class="p-in" style="grid-column:span 4" placeholder="Note / Storico Pagamenti">
+        </div>
+        <button class="btn-gold" style="padding:8px 16px;font-size:13px" onclick="savePartner()">&#x1F4BE; Salva Partner &amp; Percentuale</button>
+      </div>
+      <div id="aList" style="max-height:270px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding-right:4px"></div>
+    </div>
+    <div id="adminChatModal" style="padding:14px;border-radius:12px;background:#0B101D;border:1px solid #38BDF8;display:flex;flex-direction:column;height:100%">
+      <div style="margin-bottom:8px">
+        <strong id="aChatTitle" style="color:#38BDF8;font-size:14px">Seleziona &ldquo;Chat&rdquo; su un Partner per leggere e rispondere</strong>
+        <div id="aPayInfo" style="font-size:12px;color:#4ADE80;margin-top:3px"></div>
+      </div>
+      <div id="aChatBox" style="flex:1;min-height:260px;max-height:340px;overflow-y:auto;background:#070A12;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px;font-size:13px"><span style="color:#64748b">Clicca su &ldquo;Chat&rdquo; accanto a un partner nella lista a sinistra.</span></div>
+      <div style="display:flex;gap:8px">
+        <input id="aChatIn" class="p-in" style="margin:0;flex:1" placeholder="Scrivi risposta al partner..." onkeydown="if(event.key==='Enter')sendPartnerMsg('admin')">
+        <button class="btn-gold" onclick="sendPartnerMsg('admin')">Rispondi</button>
+      </div>
+    </div>
   </div>
 </div>
-<div id="aList" style="margin-top:14px;display:flex;flex-direction:column;gap:8px"></div></div>
 </div></main><footer class="site-foot"><div class="wrap"></div></footer><script src="site.js?v=20261216d">
 let activeChatPartner = '';
 async function savePartnerPayData(){
@@ -143,17 +170,17 @@ async function loadAdmin(){
   const secret=document.getElementById('aSecret').value.trim();
   const r=await fetch(API+'/partner-admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({secret,action:'list'})});
   const d=await r.json().catch(()=>({})); if(!d.ok){ document.getElementById('aMsg').textContent='Password Admin errata.'; return; }
-  document.getElementById('aMsg').textContent='Partner caricati: '+d.partners.length; const el=document.getElementById('aList'); el.innerHTML='';
+  document.getElementById('aMsg').textContent='Partner: '+d.partners.length; let tv=0,tb=0,ts=0,tn=0,tp=0; d.partners.forEach(x=>{tv+=Number(x.totalVisits||0);tb+=Number(x.totalViews||0);ts+=Number(x.sales||0);tn+=Number(x.net||0);tp+=Number(x.paid||0);}); document.getElementById('atV').textContent=tv; document.getElementById('atB').textContent=tb; document.getElementById('atS').textContent=ts; document.getElementById('atN').textContent=tn.toFixed(2).replace('.',',')+' €'; document.getElementById('atP').textContent=tp.toFixed(2).replace('.',',')+' €'; const el=document.getElementById('aList'); el.innerHTML='';
   d.partners.forEach(p=>{ const row=document.createElement('div'); row.style.cssText='padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px';
-    row.innerHTML='<strong>'+p.id+'</strong> ('+(p.name||'')+') • '+p.pct+'% • Vendite: '+(p.sales||0)+' • Netto: '+(p.net||0)+'€';
-    const bt=document.createElement('button'); bt.className='btn-gold'; bt.style.cssText='padding:5px 10px;font-size:12px'; bt.textContent='Modifica';const bc=document.createElement('button');bc.className='p-tab';bc.style.cssText='padding:5px 10px;font-size:12px;margin-left:6px';bc.textContent='Chat';bc.onclick=()=>{document.getElementById('adminChatModal').style.display='block';document.getElementById('aChatTitle').textContent='Chat con '+p.id;fetch(API+'/partner-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'list',partner:p.id})}).then(r=>r.json()).then(x=>{const py=x&&x.pay?x.pay:{};const info=[py.holder,py.contact,py.method].filter(Boolean).join(' | ');document.getElementById('aChatTitle').textContent='Chat con '+p.id+(info?' — Pagamento: '+info:' — Pagamento non ancora inserito');}).catch(()=>{});loadChatMessages(p.id,'aChatBox');};row.appendChild(bc);
-    bt.onclick=()=>{ ['Id','Name','Pass','Pct','Sales','Net','Paid','Notes'].forEach(k=>document.getElementById('c'+k).value=p[k.toLowerCase()]??''); };
+    const hitGoal=(Number(p.budget||0)>0 && Number(p.net||0)>=Number(p.budget||0));row.innerHTML='<div style="flex:1;min-width:220px"><strong>/'+p.id+'</strong> ('+(p.name||'')+') &bull; <span style="color:#E2B15B">Quota: '+(p.pct||0)+'%</span>'+(hitGoal?' <span style="background:#16A34A;color:#fff;padding:1px 6px;border-radius:5px;font-size:11px;font-weight:800">SOGLIA OK</span>':'')+'<div style="font-size:12px;color:#94A3B8;margin-top:3px">Visite: <b style="color:#fff">'+(p.totalVisits||0)+'</b> &bull; Banner: <b style="color:#38BDF8">'+(p.totalViews||0)+'</b> &bull; Vendite PRO: <b style="color:#4ADE80">'+(p.sales||0)+'</b> &bull; Netto: <b style="color:#F6D992">'+Number(p.net||0).toFixed(2)+'€</b>'+(Number(p.budget||0)>0?' / Budget '+Number(p.budget).toFixed(2)+'€':'')+'</div></div>';
+    const bt=document.createElement('button'); bt.className='btn-gold'; bt.style.cssText='padding:5px 10px;font-size:12px'; bt.textContent='Modifica';const bc=document.createElement('button');bc.className='p-tab';bc.style.cssText='padding:5px 10px;font-size:12px;margin-left:6px';bc.textContent='Chat';bc.onclick=()=>{document.getElementById('adminChatModal').style.display='block';document.getElementById('aChatTitle').textContent='Chat con '+p.id;fetch(API+'/partner-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'list',partner:p.id})}).then(r=>r.json()).then(x=>{const py=x&&x.pay?x.pay:{};const info=[py.holder,py.contact,py.method].filter(Boolean).join(' | ');document.getElementById('aChatTitle').textContent='Chat diretta con '+p.id+' ('+(p.name||'')+')';document.getElementById('aPayInfo').textContent=info?('Dati Pagamento: '+info):'Dati Pagamento: Non ancora inseriti dal partner';}).catch(()=>{});loadChatMessages(p.id,'aChatBox');};row.appendChild(bc);
+    bt.onclick=()=>{ ['Id','Name','Pass','Pct','Sales','Net','Paid','Budget','Notes'].forEach(k=>document.getElementById('c'+k).value=p[k.toLowerCase()]??''); };
     row.appendChild(bt); el.appendChild(row);
   });
 }
 async function savePartner(){
   const secret=document.getElementById('aSecret').value.trim();
-  const cfg={ id:document.getElementById('cId').value.trim().toLowerCase(), name:document.getElementById('cName').value.trim(), pass:document.getElementById('cPass').value.trim(), pct:Number(document.getElementById('cPct').value||0), sales:Number(document.getElementById('cSales').value||0), net:Number(document.getElementById('cNet').value||0), paid:Number(document.getElementById('cPaid').value||0), notes:document.getElementById('cNotes').value.trim() };
+  const cfg={ id:document.getElementById('cId').value.trim().toLowerCase(), name:document.getElementById('cName').value.trim(), pass:document.getElementById('cPass').value.trim(), pct:Number(document.getElementById('cPct').value||0), sales:Number(document.getElementById('cSales').value||0), net:Number(document.getElementById('cNet').value||0), paid:Number(document.getElementById('cPaid').value||0), budget:Number(document.getElementById('cBudget').value||0), notes:document.getElementById('cNotes').value.trim() };
   const r=await fetch(API+'/partner-admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({secret,action:'save',cfg})});
   const d=await r.json().catch(()=>({})); document.getElementById('aMsg').textContent=d.ok?'Partner salvato!':'Errore password Admin.'; if(d.ok) loadAdmin();
 }
