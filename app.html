@@ -921,4 +921,37 @@ window.openWebPlugin = function(id){
 document.addEventListener('DOMContentLoaded', applyWebPluginsUi);
 setTimeout(applyWebPluginsUi, 200);
 </script>
-<div id="skFinalModal" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,.92);z-index:9999;align-items:center;justify-content:center;padding:16px"><div style="width:100%;max-width:760px;max-height:92vh;overflow-y:auto;background:#0B1324;border:2px solid #22D3EE;border-radius:16px;padding:12px 14px;box-shadow:0 24px 60px rgba(0,0,0,.8)"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap"><b style="font-size:15px;color:#67E8F9" id="skModTitle">👁️ Anteprima Definitiva TV (16:9)</b><div class="row"><button class="chip on" id="modTabEpg" onclick="renderSkinFinalModal('epg')">📺 Vista Guida EPG</button><button class="chip" id="modTabOsd" onclick="renderSkinFinalModal('osd')">⚡ Vista Zapping Live</button><button class="btn bd" style="padding:5px 10px" onclick="document.getElementById('skFinalModal').style.display='none'">✕ Chiudi</button></div></div><div id="skModScreen" style="width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:3px solid #38BDF8;position:relative"></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px;flex-wrap:wrap"><div id="skModSpecs" style="font-size:13px;color:#CBD5E1"></div><div class="row"><button class="btn bc" onclick="document.getElementById('skFinalModal').style.display='none'">✏️ Modifica Ancora</button><button class="btn bc" onclick="downloadWebSkinTtp()">⬇️ Scarica .TTP</button><button class="btn bs" onclick="document.getElementById('skFinalModal').style.display='none';pushWebSkinToBox()">🚀 Conferma &amp; Invia al TV Box</button></div></div></div></div><script>setInterval(()=>{const a=document.querySelector(".vw.act");const isSt=a&&["tab-skinstudio","tab-editor","tab-macinfo","tab-addons","tab-lists"].includes(a.id);const pro=!!(window.ST&&ST.isPro);document.body.classList.toggle("studio-mode",!!(isSt&&!pro));if(isSt&&!pro&&window.innerWidth>=1380){["adBannerTop","adBannerBottom"].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display="none";});}},600);</script><script src="./pro-pwa-gate.js?v=20261216"></script></body></html>
+<div id="skFinalModal" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,.92);z-index:9999;align-items:center;justify-content:center;padding:16px"><div style="width:100%;max-width:760px;max-height:92vh;overflow-y:auto;background:#0B1324;border:2px solid #22D3EE;border-radius:16px;padding:12px 14px;box-shadow:0 24px 60px rgba(0,0,0,.8)"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap"><b style="font-size:15px;color:#67E8F9" id="skModTitle">👁️ Anteprima Definitiva TV (16:9)</b><div class="row"><button class="chip on" id="modTabEpg" onclick="renderSkinFinalModal('epg')">📺 Vista Guida EPG</button><button class="chip" id="modTabOsd" onclick="renderSkinFinalModal('osd')">⚡ Vista Zapping Live</button><button class="btn bd" style="padding:5px 10px" onclick="document.getElementById('skFinalModal').style.display='none'">✕ Chiudi</button></div></div><div id="skModScreen" style="width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:3px solid #38BDF8;position:relative"></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px;flex-wrap:wrap"><div id="skModSpecs" style="font-size:13px;color:#CBD5E1"></div><div class="row"><button class="btn bc" onclick="document.getElementById('skFinalModal').style.display='none'">✏️ Modifica Ancora</button><button class="btn bc" onclick="downloadWebSkinTtp()">⬇️ Scarica .TTP</button><button class="btn bs" onclick="document.getElementById('skFinalModal').style.display='none';pushWebSkinToBox()">🚀 Conferma &amp; Invia al TV Box</button></div></div></div></div><script>setInterval(()=>{const a=document.querySelector(".vw.act");const isSt=a&&["tab-skinstudio","tab-editor","tab-macinfo","tab-addons","tab-lists"].includes(a.id);const pro=!!(window.ST&&ST.isPro);document.body.classList.toggle("studio-mode",!!(isSt&&!pro));if(isSt&&!pro&&window.innerWidth>=1380){["adBannerTop","adBannerBottom"].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display="none";});}},600);</script><script src="./pro-pwa-gate.js?v=20261216"></script>
+<div id="tvbSlotMgrBox" style="max-width:720px;margin:18px auto;padding:16px;border-radius:14px;background:#0D1322;border:1px solid rgba(56,189,248,.4);color:#E2E8F0;font-family:inherit">
+  <div style="font-weight:800;color:#38BDF8;font-size:15px;margin-bottom:6px">&#x1F511; Gestione Slot Licenza PRO (Max 3 Dispositivi &mdash; Sposta su nuovo TV Box)</div>
+  <p style="margin:0 0 10px;font-size:13px;color:#94A3B8">Hai cambiato TV Box o il vecchio dispositivo non si accende pi&ugrave;? Inserisci qui il tuo codice licenza PRO per vedere gli slot occupati e liberarne uno da remoto.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <input id="smKeyIn" placeholder="TVBPRO-XXXX-XXXX-XXXX" style="flex:1;min-width:210px;padding:9px 12px;border-radius:8px;border:1px solid #334155;background:#070A12;color:#fff;font-size:14px;text-transform:uppercase">
+    <button onclick="checkProSlots()" style="padding:9px 16px;border-radius:8px;border:none;background:linear-gradient(180deg,#E2B15B,#C5923A);color:#111;font-weight:800;cursor:pointer">Verifica Slot</button>
+  </div>
+  <div id="smList" style="margin-top:10px;font-size:13px"></div>
+</div>
+<script>
+const SM_API = "https://tvbox-license-api.tvboxtotalplayer.workers.dev";
+async function checkProSlots(){
+  const k = (document.getElementById('smKeyIn').value||'').trim().toUpperCase();
+  const box = document.getElementById('smList');
+  if(!k){ box.innerHTML='<span style="color:#f87171">Inserisci un codice licenza PRO valido.</span>'; return; }
+  box.innerHTML='<span style="color:#38BDF8">Controllo slot in corso...</span>';
+  try{
+    const r = await fetch(SM_API+'/devices',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:k})});
+    const d = await r.json();
+    if(!d.ok){ box.innerHTML='<span style="color:#f87171">'+(d.err||'Codice non trovato')+'</span>'; return; }
+    const devs = d.devices || [];
+    if(!devs.length){ box.innerHTML='<span style="color:#4ADE80">0 / '+(d.max||3)+' slot occupati: tutti gli slot sono liberi!</span>'; return; }
+    box.innerHTML = '<div style="margin-bottom:6px;color:#F6D992">Slot occupati: <b>'+devs.length+' / '+(d.max||3)+'</b></div>' + devs.map((id,i)=>'<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);margin-bottom:6px"><span>Slot '+(i+1)+': <code>'+id+'</code></span><button onclick="releaseRemoteSlot(\''+k+'\',\''+id+'\')" style="padding:5px 10px;border-radius:6px;border:1px solid #ef4444;background:rgba(239,68,68,.15);color:#f87171;font-weight:700;cursor:pointer">Libera Slot</button></div>').join('');
+  }catch(_){ box.innerHTML='<span style="color:#f87171">Errore di connessione al server licenze.</span>'; }
+}
+async function releaseRemoteSlot(k, devId){
+  if(!confirm('Vuoi scollegare il dispositivo '+devId+' e liberare questo slot?')) return;
+  await fetch(SM_API+'/release',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:k,deviceId:devId})});
+  checkProSlots();
+}
+</script>
+
+</body></html>
