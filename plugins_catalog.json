@@ -1,1 +1,178 @@
-[]
+[
+  {
+    "id": "plg_01_canali_italia_dtt",
+    "cat": "TV Live & News",
+    "icon": "📺",
+    "name": "[IT] Canali TV & DTT",
+    "desc": "Canali nazionali e regionali italiani in chiaro",
+    "url": "https://tvboxtotalplayer.com01_Canali_Italia_DTT.ttp"
+  },
+  {
+    "id": "plg_02_cineteca_classici_pubblico_dominio",
+    "cat": "Cinema & VOD",
+    "icon": "🎬",
+    "name": "[INT] Cineteca Classici HD",
+    "desc": "Catalogo ufficiale pubblico dominio JSON in chiaro",
+    "url": "https://tvboxtotalplayer.com02_Cineteca_Classici_Pubblico_Dominio.ttp"
+  },
+  {
+    "id": "plg_02_news_internazionali_live",
+    "cat": "TV Live & News",
+    "icon": "📺",
+    "name": "[INT] News Internazionali Live",
+    "desc": "Canali all-news internazionali ufficiali in chiaro",
+    "url": "https://tvboxtotalplayer.com02_News_Internazionali_Live.ttp"
+  },
+  {
+    "id": "plg_02_radio_jukebox_italia",
+    "cat": "Radio & Musica",
+    "icon": "🎵",
+    "name": "[IT] Radio & Jukebox FM",
+    "desc": "Stazioni radio nazionali e web radio musicali",
+    "url": "https://tvboxtotalplayer.com02_Radio_Jukebox_Italia.ttp"
+  },
+  {
+    "id": "plg_03_documentari_spazio_natura_archivio",
+    "cat": "Documentari & Kids",
+    "icon": "🌍",
+    "name": "[INT] Documentari Spazio & NASA",
+    "desc": "Catalogo ufficiale pubblico dominio JSON in chiaro",
+    "url": "https://tvboxtotalplayer.com03_Documentari_Spazio_Natura_Archivio.ttp"
+  },
+  {
+    "id": "plg_03_news_meteo_24h",
+    "cat": "TV Live & News",
+    "icon": "📺",
+    "name": "[IT] News & Meteo 24H",
+    "desc": "Telegiornali, canali all-news e aggiornamenti meteo 24/7",
+    "url": "https://tvboxtotalplayer.com03_News_Meteo_24H.ttp"
+  },
+  {
+    "id": "plg_04_cineteca_tmdb_cinema",
+    "cat": "Cinema & VOD",
+    "icon": "🎬",
+    "name": "[IT] Cineteca TMDB & Cinema",
+    "desc": "Catalogo Film e Serie TMDB con ricerca automatica nelle tue liste",
+    "url": "https://tvboxtotalplayer.com04_Cineteca_TMDB_Cinema.ttp"
+  },
+  {
+    "id": "plg_06_eventi_sportivi_live",
+    "cat": "Sport & Motori",
+    "icon": "⚽",
+    "name": "[IT] Eventi Sportivi Live",
+    "desc": "Palinsesto partite ed eventi sportivi con canali dalle tue liste",
+    "url": "https://tvboxtotalplayer.com06_Eventi_Sportivi_Live.ttp"
+  },
+  {
+    "id": "plg_08_mediacenter_locale_usb_nas",
+    "cat": "Essenziali IPTV",
+    "icon": "⭐",
+    "name": "[IT] Media Center Locale, USB & NAS",
+    "desc": "Esplora file locali, USB, schede SD e server di rete HTTP/NAS universali",
+    "url": "https://tvboxtotalplayer.com08_MediaCenter_Locale_USB_NAS.ttp"
+  },
+  {
+    "id": "plg_09_dns_sicuri_e_vpn_guard",
+    "cat": "Essenziali IPTV",
+    "icon": "⭐",
+    "name": "[IT] DNS Sicuri & VPN Guard",
+    "desc": "Scegli DNS legali veloci (1.1.1.1, Google, Quad9, AdGuard), inserisci i tuoi DNS privati e controlla la VPN",
+    "url": "https://tvboxtotalplayer.com09_DNS_Sicuri_e_VPN_Guard.ttp"
+  },
+  {
+    "id": "plg_10_podcast_audiolibri_radiotalk",
+    "cat": "Radio & Musica",
+    "icon": "🎵",
+    "name": "[IT] Podcast, Audiolibri & Radio Talk",
+    "desc": "Radio talk nazionali, podcast culturali e audiolibri gratuiti per TV, Box, Mobile e PC",
+    "url": "https://tvboxtotalplayer.com10_Podcast_Audiolibri_RadioTalk.ttp"
+  },
+  {
+    "id": "plg_11_webcam_live_italia_mondo",
+    "cat": "Webcam & Viaggi",
+    "icon": "📹",
+    "name": "[IT/WORLD] Webcam Live & Panorami 24H",
+    "desc": "Webcam in diretta da citta italiane, mare, montagne, stazioni sciistiche e spazio per TV e Mobile",
+    "url": "https://tvboxtotalplayer.com11_Webcam_Live_Italia_Mondo.ttp"
+  },
+  {
+    "id": "plg_12_giochi_arcade_e_utility_tv",
+    "cat": "Giochi & Lifestyle",
+    "icon": "🎮",
+    "name": "[MULTI] Giochi Arcade & Utility Schermo TV",
+    "desc": "Giochi leggeri per telecomando, gamepad, touch e PC + test calibrazione colori/audio TV",
+    "url": "https://tvboxtotalplayer.com12_Giochi_Arcade_e_Utility_TV.ttp"
+  },
+  {
+    "id": "plg_13_relax_ambient_camino_4k",
+    "cat": "Radio & Musica",
+    "icon": "🎵",
+    "name": "[RELAX] Camino 4K, Natura & Musica Chill",
+    "desc": "Camini 4K, pioggia rilassante, acquari, panorami naturali e radio Lo-Fi per il salotto",
+    "url": "https://tvboxtotalplayer.com13_Relax_Ambient_Camino_4K.ttp"
+  },
+  {
+    "id": "plg_14_fitness_yoga_casa_tv",
+    "cat": "Giochi & Lifestyle",
+    "icon": "🎮",
+    "name": "[FIT] Fitness, Yoga & Stretching in Casa",
+    "desc": "Allenamenti a corpo libero, yoga e stretching davanti alla TV senza attrezzi",
+    "url": "https://tvboxtotalplayer.com14_Fitness_Yoga_Casa_TV.ttp"
+  },
+  {
+    "id": "plg_15_cucina_ricette_chef_tv",
+    "cat": "Giochi & Lifestyle",
+    "icon": "🎮",
+    "name": "[FOOD] Cucina Italiana & Ricette TV",
+    "desc": "Ricette della tradizione italiana, primi piatti, pizza fatta in casa e pasticceria",
+    "url": "https://tvboxtotalplayer.com15_Cucina_Ricette_Chef_TV.ttp"
+  },
+  {
+    "id": "plg_16_bambini_cartoni_educativi",
+    "cat": "Documentari & Kids",
+    "icon": "🌍",
+    "name": "[KIDS] Bambini, Fiabe & Cartoni Educativi",
+    "desc": "Cartoni animati sicuri, canzoncine, fiabe e programmi educativi per bambini",
+    "url": "https://tvboxtotalplayer.com16_Bambini_Cartoni_Educativi.ttp"
+  },
+  {
+    "id": "plg_17_cartoni_animati_classici_tv",
+    "cat": "Documentari & Kids",
+    "icon": "🌍",
+    "name": "[KIDS] Cartoni Animati Classici (HD)",
+    "desc": "Collezione di cartoni animati classici: Popeye, Superman, Betty Boop, Looney Tunes e fiabe",
+    "url": "https://tvboxtotalplayer.com17_Cartoni_Animati_Classici_TV.ttp"
+  },
+  {
+    "id": "plg_18_concerti_live_e_musica_archivio",
+    "cat": "Radio & Musica",
+    "icon": "🎵",
+    "name": "[MUSIC] Concerti Live & Musica d'Archivio",
+    "desc": "Esibizioni musicali dal vivo, jazz, swing, musica classica e radio streaming",
+    "url": "https://tvboxtotalplayer.com18_Concerti_Live_e_Musica_Archivio.ttp"
+  },
+  {
+    "id": "plg_19_scienza_natura_e_storia_doc",
+    "cat": "Documentari & Kids",
+    "icon": "🌍",
+    "name": "[DOC] Scienza, Natura & Storia",
+    "desc": "Documentari su natura, animali, scoperte scientifiche, storia e tecnologia",
+    "url": "https://tvboxtotalplayer.com19_Scienza_Natura_e_Storia_Doc.ttp"
+  },
+  {
+    "id": "plg_20_sport_storici_e_motori_epoca",
+    "cat": "Sport & Motori",
+    "icon": "⚽",
+    "name": "[SPORT] Motori d'Epoca & Sport Storici",
+    "desc": "Corse automobilistiche storiche, Formula 1 d epoca, aviazione e grandi eventi sportivi",
+    "url": "https://tvboxtotalplayer.com20_Sport_Storici_e_Motori_Epoca.ttp"
+  },
+  {
+    "id": "plg_21_web_channel_video_extractor",
+    "cat": "Essenziali IPTV",
+    "icon": "⭐",
+    "name": "[WEB] Estrattore Canali HTML & Video (Stile Veezie)",
+    "desc": "Aggiungi i tuoi indirizzi web/canali personali ed estrai automaticamente i flussi video dalla pagina HTML senza pubblicita",
+    "url": "https://tvboxtotalplayer.com21_Web_Channel_Video_Extractor.ttp"
+  }
+]

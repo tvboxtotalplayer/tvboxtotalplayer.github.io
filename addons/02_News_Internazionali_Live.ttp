@@ -1,0 +1,28 @@
+{
+    "ttp":  1,
+    "id":  "official.news.live",
+    "name":  "[INT] News Internazionali Live",
+    "author":  "TvBox Official",
+    "version":  "1.0.0",
+    "description":  "Canali all-news internazionali ufficiali in chiaro",
+    "items":  [
+                  {
+                      "group":  "World News",
+                      "url":  "https://france24.com",
+                      "name":  "France 24 English (Live)",
+                      "logo":  "https://wikimedia.org"
+                  },
+                  {
+                      "group":  "World News",
+                      "url":  "https://akamaized.net",
+                      "name":  "DW News English (Live)",
+                      "logo":  "https://wikimedia.org"
+                  },
+                  {
+                      "group":  "World News",
+                      "url":  "https://getaj.net",
+                      "name":  "Al Jazeera English (Live)",
+                      "logo":  "https://wikimedia.org"
+                  }
+              ]
+}
