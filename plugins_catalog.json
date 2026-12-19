@@ -16,14 +16,6 @@
     "url": "https://tvboxtotalplayer.com02_Cineteca_Classici_Pubblico_Dominio.ttp"
   },
   {
-    "id": "plg_02_news_internazionali_live",
-    "cat": "TV Live & News",
-    "icon": "📺",
-    "name": "[INT] News Internazionali Live",
-    "desc": "Canali all-news internazionali ufficiali in chiaro",
-    "url": "https://tvboxtotalplayer.com02_News_Internazionali_Live.ttp"
-  },
-  {
     "id": "plg_02_radio_jukebox_italia",
     "cat": "Radio & Musica",
     "icon": "🎵",
@@ -56,12 +48,36 @@
     "url": "https://tvboxtotalplayer.com04_Cineteca_TMDB_Cinema.ttp"
   },
   {
+    "id": "plg_06_diretta_gol_multi_match",
+    "cat": "Sport & Motori",
+    "icon": "⚽",
+    "name": "* ⚽ Diretta Gol & Multi-Match Switcher",
+    "desc": "Ideale per le serate di Champions League, Serie A o eventi simultanei: seleziona da 2 a 6 partite direttamente dalle tue liste IPTV e crea una barra di commutazione rapida per passare istantaneamente da un campo all'altro (o in finestra PiP) con un solo clic del telecomando.",
+    "url": "https://tvboxtotalplayer.com06_Diretta_Gol_Multi_Match.ttp"
+  },
+  {
     "id": "plg_06_eventi_sportivi_live",
     "cat": "Sport & Motori",
     "icon": "⚽",
     "name": "[IT] Eventi Sportivi Live",
     "desc": "Palinsesto partite ed eventi sportivi con canali dalle tue liste",
     "url": "https://tvboxtotalplayer.com06_Eventi_Sportivi_Live.ttp"
+  },
+  {
+    "id": "plg_07_radar_novita_vod",
+    "cat": "Cinema & VOD",
+    "icon": "🎬",
+    "name": "* 🎬 Radar Novità & Ultime Uscite VOD",
+    "desc": "Risolve il problema delle liste IPTV con decine di migliaia di film e serie TV: confronta l'intero catalogo on-demand caricato nel player ed estrae in evidenza solo gli ultimi titoli aggiunti, completi di locandina HD, anno, trama e genere.",
+    "url": "https://tvboxtotalplayer.com07_Radar_Novita_VOD.ttp"
+  },
+  {
+    "id": "plg_08_auto_riparatore_canali",
+    "cat": "Essenziali IPTV",
+    "icon": "⭐",
+    "name": "* 🩺 Auto-Riparatore Canali & Backup Link",
+    "desc": "Protezione intelligente contro blocchi e buffering durante dirette importanti: se il flusso video di un canale va in errore o si blocca, cerca automaticamente nelle altre liste o categorie caricate un canale con lo stesso nome e propone il passaggio immediato al link funzionante.",
+    "url": "https://tvboxtotalplayer.com08_Auto_Riparatore_Canali.ttp"
   },
   {
     "id": "plg_08_mediacenter_locale_usb_nas",
@@ -80,12 +96,36 @@
     "url": "https://tvboxtotalplayer.com09_DNS_Sicuri_e_VPN_Guard.ttp"
   },
   {
+    "id": "plg_09_zapping_mosaico_live",
+    "cat": "TV Live & News",
+    "icon": "📺",
+    "name": "* 📺 Zapping Mosaico & Griglia Preferiti",
+    "desc": "Crea una griglia visiva compatta dei tuoi 6 o 9 canali TV preferiti con logo HD, titolo del programma attualmente in onda e barra di avanzamento oraria, permettendoti di controllare tutti i tuoi canali chiave in un colpo d'occhio e sintonizzarti al volo.",
+    "url": "https://tvboxtotalplayer.com09_Zapping_Mosaico_Live.ttp"
+  },
+  {
     "id": "plg_10_podcast_audiolibri_radiotalk",
     "cat": "Radio & Musica",
     "icon": "🎵",
     "name": "[IT] Podcast, Audiolibri & Radio Talk",
     "desc": "Radio talk nazionali, podcast culturali e audiolibri gratuiti per TV, Box, Mobile e PC",
     "url": "https://tvboxtotalplayer.com10_Podcast_Audiolibri_RadioTalk.ttp"
+  },
+  {
+    "id": "plg_10_promemoria_partite_epg",
+    "cat": "Sport & Motori",
+    "icon": "⚽",
+    "name": "* 🗓️ Promemoria Partite & Programmi EPG",
+    "desc": "Non perdere mai più l'inizio di una partita, di un Gran Premio o di un film: imposta un promemoria su qualsiasi evento futuro dalla Guida EPG o dal calendario Sport e ricevi un avviso discreto a schermo 2 minuti prima dell'inizio con il pulsante 'Guarda Ora'.",
+    "url": "https://tvboxtotalplayer.com10_Promemoria_Partite_EPG.ttp"
+  },
+  {
+    "id": "plg_11_sottotitoli_audio_smart",
+    "cat": "Cinema & VOD",
+    "icon": "🎬",
+    "name": "* 🌐 Sottotitoli Smart & Audio Preferito",
+    "desc": "Pensato per gli appassionati di cinema e serie TV multi-lingua: memorizza le tue preferenze di traccia audio (es. Italiano oppure Lingua Originale) e sottotitoli, applicandole automaticamente all'avvio di ogni film o episodio senza doverle reimpostare ogni volta.",
+    "url": "https://tvboxtotalplayer.com11_Sottotitoli_Audio_Smart.ttp"
   },
   {
     "id": "plg_11_webcam_live_italia_mondo",
@@ -104,6 +144,14 @@
     "url": "https://tvboxtotalplayer.com12_Giochi_Arcade_e_Utility_TV.ttp"
   },
   {
+    "id": "plg_12_pulizia_categorie_auto",
+    "cat": "Essenziali IPTV",
+    "icon": "⭐",
+    "name": "* 🧹 Pulizia Categorie Automatica (.M3U)",
+    "desc": "Mantiene le tue liste IPTV sempre ordinate e veloci anche dopo gli aggiornamenti automatici del provider: applica regole personalizzate per nascondere intere nazioni o gruppi superflui (es. lasciando visibili solo Italia, Sport, Cinema e Documentari).",
+    "url": "https://tvboxtotalplayer.com12_Pulizia_Categorie_Auto.ttp"
+  },
+  {
     "id": "plg_13_relax_ambient_camino_4k",
     "cat": "Radio & Musica",
     "icon": "🎵",
@@ -112,12 +160,36 @@
     "url": "https://tvboxtotalplayer.com13_Relax_Ambient_Camino_4K.ttp"
   },
   {
+    "id": "plg_13_rimappatura_tasti_telecomando",
+    "cat": "Essenziali IPTV",
+    "icon": "⭐",
+    "name": "* 🎛️ Rimappatura Tasti Telecomando",
+    "desc": "Pensato per TV Box generici, box satellitari/DTT ibridi e telecomandi universali con tasti extra (Rosso, Verde, Giallo, Blu, Info, Guide, Fav, Audio, Subtitle): permette di associare qualsiasi tasto fisico del telecomando (escluse frecce direzionali e OK) ad azioni rapide del player.",
+    "url": "https://tvboxtotalplayer.com13_Rimappatura_Tasti_Telecomando.ttp"
+  },
+  {
     "id": "plg_14_fitness_yoga_casa_tv",
     "cat": "Giochi & Lifestyle",
     "icon": "🎮",
     "name": "[FIT] Fitness, Yoga & Stretching in Casa",
     "desc": "Allenamenti a corpo libero, yoga e stretching davanti alla TV senza attrezzi",
     "url": "https://tvboxtotalplayer.com14_Fitness_Yoga_Casa_TV.ttp"
+  },
+  {
+    "id": "plg_14_fusione_multi_lista_anti_doppioni",
+    "cat": "Essenziali IPTV",
+    "icon": "⭐",
+    "name": "* 🔀 Fusione Multi-Lista & Anti-Doppioni",
+    "desc": "Unisce piu liste IPTV (M3U, Xtream, Stalker MAC) in un unico elenco ordinato, raggruppa automaticamente i canali omonimi eliminando i doppioni e permette di commutare tra Fonte 1, Fonte 2 o Fonte 3 direttamente durante la visione.",
+    "url": "https://tvboxtotalplayer.com14_Fusione_Multi_Lista_Anti_Doppioni.ttp"
+  },
+  {
+    "id": "plg_15_analizzatore_qualita_fps_bitrate",
+    "cat": "Essenziali IPTV",
+    "icon": "⭐",
+    "name": "* 📊 Analizzatore Qualita Reale (FPS & Bitrate)",
+    "desc": "Smonta i falsi tag 4K/FHD delle liste IPTV leggendo i parametri reali del flusso video: risoluzione effettiva, fotogrammi al secondo (25fps vs 50/60fps fluidi per lo sport), codec H.264/HEVC, audio EAC3/AAC e stabilita del buffer.",
+    "url": "https://tvboxtotalplayer.com15_Analizzatore_Qualita_FPS_Bitrate.ttp"
   },
   {
     "id": "plg_15_cucina_ricette_chef_tv",
@@ -136,6 +208,14 @@
     "url": "https://tvboxtotalplayer.com16_Bambini_Cartoni_Educativi.ttp"
   },
   {
+    "id": "plg_16_profili_famiglia_controllo_parentale",
+    "cat": "TV Live & News",
+    "icon": "📺",
+    "name": "* 👨‍👩‍👧‍👦 Profili Famiglia & Controllo Parentale PIN",
+    "desc": "Crea profili su misura per ogni membro della famiglia: Profilo Casa/Nonni con i soli canali italiani essenziali a caratteri grandi, Profilo Bambini con cartoni e documentari, e Profilo Completo protetto da PIN.",
+    "url": "https://tvboxtotalplayer.com16_Profili_Famiglia_Controllo_Parentale.ttp"
+  },
+  {
     "id": "plg_17_cartoni_animati_classici_tv",
     "cat": "Documentari & Kids",
     "icon": "🌍",
@@ -144,12 +224,36 @@
     "url": "https://tvboxtotalplayer.com17_Cartoni_Animati_Classici_TV.ttp"
   },
   {
+    "id": "plg_17_catchup_replay_visivo_timeshift",
+    "cat": "TV Live & News",
+    "icon": "📺",
+    "name": "* ⏪ Catch-Up Replay & Riparti dall Inizio",
+    "desc": "Valorizza i canali Xtream e Stalker dotati di archivio Replay: evidenzia con il badge Catch-Up i canali abilitati, mostra la timeline dei programmi trasmessi negli ultimi giorni e fa ripartire dall inizio un programma gia iniziato.",
+    "url": "https://tvboxtotalplayer.com17_CatchUp_Replay_Visivo_Timeshift.ttp"
+  },
+  {
+    "id": "plg_18_avvio_rapido_decoder_sleep_timer",
+    "cat": "Essenziali IPTV",
+    "icon": "⭐",
+    "name": "* 🕒 Avvio Rapido Decoder & Sleep Timer",
+    "desc": "Trasforma il TV Box in un decoder tradizionale immediato: all accensione apre direttamente l ultimo canale visto a schermo intero e include uno Sleep Timer programmabile (30, 60, 90 o 120 minuti) per lo spegnimento automatico.",
+    "url": "https://tvboxtotalplayer.com18_Avvio_Rapido_Decoder_Sleep_Timer.ttp"
+  },
+  {
     "id": "plg_18_concerti_live_e_musica_archivio",
     "cat": "Radio & Musica",
     "icon": "🎵",
     "name": "[MUSIC] Concerti Live & Musica d'Archivio",
     "desc": "Esibizioni musicali dal vivo, jazz, swing, musica classica e radio streaming",
     "url": "https://tvboxtotalplayer.com18_Concerti_Live_e_Musica_Archivio.ttp"
+  },
+  {
+    "id": "plg_19_monitor_server_scadenza_liste",
+    "cat": "Essenziali IPTV",
+    "icon": "⭐",
+    "name": "* 📡 Monitor Stato Server & Avviso Scadenze",
+    "desc": "Controlla periodicamente la raggiungibilita dei portali M3U, Xtream e Stalker MAC inseriti nel player, mostrando un avviso discreto sulla TV quando una lista si avvicina alla scadenza o se un server e temporaneamente offline.",
+    "url": "https://tvboxtotalplayer.com19_Monitor_Server_Scadenza_Liste.ttp"
   },
   {
     "id": "plg_19_scienza_natura_e_storia_doc",
@@ -174,5 +278,13 @@
     "name": "[WEB] Estrattore Canali HTML & Video (Stile Veezie)",
     "desc": "Aggiungi i tuoi indirizzi web/canali personali ed estrai automaticamente i flussi video dalla pagina HTML senza pubblicita",
     "url": "https://tvboxtotalplayer.com21_Web_Channel_Video_Extractor.ttp"
+  },
+  {
+    "id": "plg_02_news_internazionali_live",
+    "cat": "TV Live & News",
+    "icon": "📺",
+    "name": "[INT] News Internazionali Live",
+    "desc": "Canali all-news internazionali ufficiali in chiaro",
+    "url": "https://tvboxtotalplayer.com02_News_Internazionali_Live.ttp"
   }
 ]
