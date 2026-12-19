@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="it" translate="no"><head><meta name="google" content="notranslate"><meta charset="UTF-8">
+<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0F294A">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -54,12 +54,6 @@ input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--bd)
   input,select,textarea{font-size:16px!important;padding:11px!important}
   .btn{padding:11px 14px!important;font-size:13.5px!important}
 }
-
-html,body{height:auto!important;min-height:100vh!important;overflow-y:auto!important;overflow-x:hidden!important;color-scheme:dark!important}
-.main,.cnt,.vw{height:auto!important;max-height:none!important;overflow:visible!important}
-body{padding-bottom:96px!important}
-
-body.mode-easy .adv-field{display:none!important}
 </style><style>@media(min-width:1380px){body.studio-mode .app{display:grid!important;grid-template-columns:168px 230px minmax(0,1fr) 168px!important}#sideAdLeft,#sideAdRight{display:flex!important}}#sideAdLeft,#sideAdRight{display:none;flex-direction:column;align-items:center;justify-content:center;background:#070D1F;border:1px dashed rgba(34,211,238,.3);color:#64748B;font-size:11px;text-align:center;padding:8px;min-height:600px}</style><style id="tvbAppMobCss">@media(max-width:820px){html,body{overflow-x:hidden!important}[style*="grid-template-columns"]{grid-template-columns:1fr!important}input,select,textarea{font-size:16px!important;max-width:100%!important}}</style>
 </head>
 <body>
@@ -76,41 +70,16 @@ body.mode-easy .adv-field{display:none!important}
   <div class="st"><div><span id="dot" class="dot"></span><b id="cLbl">Preview Offline</b></div><div style="color:var(--sub);margin-top:4px" id="cSub">Seleziona un dispositivo in alto</div></div>
 </aside>
 <main class="main">
-  <header class="top" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:8px 14px">
-    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-      <div style="display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);padding:4px 10px;border-radius:10px">
-        <img src="logo_player.png" alt="" style="width:24px;height:24px;border-radius:6px" onerror="this.style.display='none'">
-        <div style="line-height:1.1"><b style="font-size:12.5px;display:block">TvBox Total Player</b><span style="font-size:9.5px;color:var(--ac);font-weight:800">PRO WEB CONSOLE</span></div>
-      </div>
-      <span style="font-size:12px;font-weight:800;color:var(--ac)">&#x1F4FA; TV Box:</span>
-      <select id="devSelect" style="width:auto;min-width:185px;max-width:240px;padding:5px 9px;font-size:12.5px;font-weight:800;border:1.5px solid var(--ac);background:var(--c2);color:var(--tx);border-radius:9px" onchange="selDev(this.value)"></select>
-      <div id="devBar" style="display:none"></div>
-      <button type="button" class="btn bs" style="padding:5px 10px;font-size:12px;border-radius:9px" onclick="openQuickAddBox()">&#x2795; Aggiungi</button>
-    </div>
-    <div style="display:flex;align-items:center;gap:6px">
-      <span style="font-size:12px;font-weight:800;color:var(--ac)">&#x1F9ED; Sezione:</span>
-      <select id="topNavSel" style="width:auto;min-width:210px;padding:5px 9px;font-size:12.5px;font-weight:800;border:1.5px solid var(--ac);background:var(--c2);color:var(--tx);border-radius:9px" onchange="navFromTop(this.value)">
-        <option value="dash">&#x1F4FA; Dashboard &amp; Telecomando</option>
-        <option value="iptvhub">&#x1F4CB; Liste, MAC &amp; Portali</option>
-        <option value="editor">&#x270F;&#xFE0F; Editor Canali &amp; Categorie</option>
-        <option value="wiseplay">&#x26A1; Wiseplay &amp; AceStream</option>
-        <option value="downloader">&#x2B07;&#xFE0F; Total Downloader</option>
-        <option value="cleaner">&#x1F9F9; Server Cleaner &amp; Verifica</option>
-        <option value="addons">&#x1F9E9; Catalogo Plugin TV</option>
-        <option value="themes">&#x1F3A8; Temi &amp; Sfondo TV</option>
-        <option value="epg">&#x1F4BE; Backup &amp; Guida EPG</option>
-        <option value="devs">&#x1F4F1; I miei TV Box</option>
+  <header class="top">
+    <div id="devBar" class="devbar"></div><div class="row" style="gap:6px"><span style="font-size:13px;font-weight:800;color:var(--ac)">🧭 Sezione:</span><select id="topNavSel" style="width:auto;min-width:210px;padding:6px 10px;font-size:12.5px;font-weight:800;border:1.5px solid var(--ac);background:var(--c2);color:var(--tx);border-radius:9px" onchange="navFromTop(this.value)"><option value="dash">&#x1F4FA; Dashboard &amp; Live</option><option value="iptvhub">🧰 Strumenti IPTV</option><option value="addons">&#x1F9E9; Addon &amp; Moduli</option><option value="devs">&#x1F4F1; Dispositivi &amp; Coda</option><option value="skinstudio" hidden disabled style="display:none">🎭 Skin Studio &amp; Creator</option><option value="themes">&#x1F3A8; Temi &amp; Sfondo TV</option><option value="epg">&#x1F4BE; Backup &amp; Guida EPG</option></select></div>
+    <div class="row">
+      <select id="thSel" style="width:auto;padding:5px 9px;font-size:13px;font-weight:700" onchange="setTheme(this.value)">
+        <option value="">🌊 Blu Zaffiro</option>
+        <option value="th-gray">🪨 Grigio Ardesia</option>
+        <option value="th-light">â„ Ghiaccio Chiaro</option>
+        <option value="th-dark">🌑 Notte Profonda</option>
       </select>
-    </div>
-    <div style="display:flex;align-items:center;gap:6px">
-      <select id="thSel" style="width:auto;padding:5px 8px;font-size:12px;font-weight:700" onchange="setTheme(this.value)">
-        <option value="">&#x1F30A; Blu Zaffiro</option>
-        <option value="emerald">&#x1F332; Smeraldo</option>
-        <option value="crimson">&#x1F525; Rubino</option>
-        <option value="gold">&#x2728; Oro Nero</option>
-        <option value="purple">&#x1F52E; Ametista</option>
-        <option value="light">&#x2600;&#xFE0F; Chiaro</option>
-      </select>
+      <button id="pwaBtn" class="btn bs" style="display:none;padding:6px 11px;font-size:13px" onclick="installPwa()">📲 Installa App</button><button class="btn bc" style="padding:5px 9px;font-size:11px" onclick="toast('PC: Menu ⋮ → App → Installa | iPad/Tel: Condividi → Schermata Home')">🪟 Stacca Finestra</button>
     </div>
   </header>
   <div class="cnt"><div id="guestBanner" style="display:none;margin:0 auto 12px;max-width:1380px;padding:10px 14px;border-radius:10px;background:rgba(34,197,94,.14);border:1px solid #22C55E;color:#86EFAC;font-size:12.5px;font-weight:600">🤝 <b>Modalità Ospite Attiva (Solo Liste &amp; EPG):</b> su questo TV Box puoi aggiungere liste, gestire categorie ed EPG. Telecomando, cancellazione liste, temi e backup sono protetti.</div>
@@ -150,44 +119,25 @@ body.mode-easy .adv-field{display:none!important}
         <div class="cd"><h3><span>📺 Zapping Rapido Canali (LAN Diretta)</span></h3><div class="row" style="margin-bottom:8px;align-items:center"><span style="font-size:13px;color:var(--sub);white-space:nowrap">🏷️ Nome Lista:</span><input id="pickPlName" placeholder="Nome lista sul Player" style="flex:1;padding:6px 9px;font-size:12.5px" oninput="if(typeof miName!=='undefined')miName.value=this.value"></div><div class="row" style="margin-bottom:8px"><input id="qCh" placeholder="Cerca canale..." style="flex:2" oninput="rCh()"><select id="catSel" style="flex:1" onchange="rCh()"><option value="">Tutte le categorie</option></select></div><div id="chList" style="max-height:210px;overflow-y:auto"><div style="color:var(--sub);font-size:12px">I canali appariranno qui quando sei sulla rete LAN della TV.</div></div></div>
     </section>
     <section id="tab-addons" class="vw">
-  <div class="cd" style="margin-bottom:14px;border:1.5px solid var(--ac)">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-      <h3 style="margin:0;color:var(--ac)"><span>🧩 Catalogo Plugin per il tuo TV Box</span></h3>
-      <span style="font-size:12px;color:var(--sub)">Scegli un plugin e premilo per installarlo subito sulla TV</span>
-    </div>
-    <div id="plgCatBar" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
-      <button type="button" class="btn bp pcat" data-c="ALL" onclick="filterPlgCat('ALL',this)">🌟 Tutti</button>
-      <button type="button" class="btn bc pcat" data-c="TV Live & News" onclick="filterPlgCat('TV Live & News',this)">📺 TV &amp; News</button>
-      <button type="button" class="btn bc pcat" data-c="Cinema & VOD" onclick="filterPlgCat('Cinema & VOD',this)">🎬 Cinema &amp; VOD</button>
-      <button type="button" class="btn bc pcat" data-c="Sport & Motori" onclick="filterPlgCat('Sport & Motori',this)">⚽ Sport &amp; Motori</button>
-      <button type="button" class="btn bc pcat" data-c="Radio & Musica" onclick="filterPlgCat('Radio & Musica',this)">📻 Radio &amp; Musica</button>
-      <button type="button" class="btn bc pcat" data-c="Essenziali IPTV" onclick="filterPlgCat('Essenziali IPTV',this)">⭐ Essenziali IPTV</button>
-      <button type="button" class="btn bc pcat" data-c="Documentari & Kids" onclick="filterPlgCat('Documentari & Kids',this)">🌍 Doc &amp; Kids</button>
-      <button type="button" class="btn bc pcat" data-c="Webcam & Viaggi" onclick="filterPlgCat('Webcam & Viaggi',this)">📹 Webcam</button>
-      <button type="button" class="btn bc pcat" data-c="Giochi & Lifestyle" onclick="filterPlgCat('Giochi & Lifestyle',this)">🎮 Lifestyle</button>
-    </div>
-    <div id="pluginStoreGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px"></div>
+<div class="cd" style="margin-bottom:14px;border:1.5px solid var(--ac)"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px"><h3 style="margin:0;color:var(--ac)"><span>&#x1F9E9; Catalogo Plugin per il tuo TV Box</span></h3><span style="font-size:12px;color:var(--sub)">Scegli un plugin e premilo per installarlo direttamente sulla TV</span></div><div id="plgCatBar" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"><button type="button" class="btn bp pcat" onclick="filterPlgCat('ALL',this)">&#x1F31F; Tutti</button><button type="button" class="btn bc pcat" onclick="filterPlgCat('TV Live & News',this)">&#x1F4FA; TV &amp; News</button><button type="button" class="btn bc pcat" onclick="filterPlgCat('Cinema & VOD',this)">&#x1F3AC; Cinema &amp; VOD</button><button type="button" class="btn bc pcat" onclick="filterPlgCat('Sport & Motori',this)">&#x26BD; Sport &amp; Motori</button><button type="button" class="btn bc pcat" onclick="filterPlgCat('Radio & Musica',this)">&#x1F4FB; Radio &amp; Musica</button><button type="button" class="btn bc pcat" onclick="filterPlgCat('Essenziali IPTV',this)">&#x2B50; Essenziali IPTV</button><button type="button" class="btn bc pcat" onclick="filterPlgCat('Documentari & Kids',this)">&#x1F30D; Doc &amp; Kids</button><button type="button" class="btn bc pcat" onclick="filterPlgCat('Webcam & Viaggi',this)">&#x1F4F9; Webcam</button><button type="button" class="btn bc pcat" onclick="filterPlgCat('Giochi & Lifestyle',this)">&#x1F3AE; Lifestyle</button></div><div id="pluginStoreGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:12px"></div></div><div class="cd" style="margin-bottom:14px;border:1.5px solid #22D3EE"><h3 style="color:#67E8F9"><span>🛒 Store Plugin Ufficiali (Moduli Web App Attivabili)</span><a href="https://tvboxtotalplayer.github.io/store.html" onclick="return openTotalStore(this)" target="_blank" class="btn bp" style="padding:5px 10px;font-size:11px;text-decoration:none;background:linear-gradient(90deg,#22D3EE,#10B981);color:#042F2E;font-weight:900">🌐 Apri Store Addon (.ttp)</a></h3><div id="pluginStoreGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px"></div></div><div class="g2"><div class="cd"><h3 style="color:#A78BFA"><span>🧩 Installa Addon / Plugin (.ttp)</span><span class="bg">Mondo Separato</span></h3><label>Nome Addon (opzionale)</label><input id="ttpName" placeholder="Es. Cineteca / RaiPlay"><label>URL Plugin (.ttp / Pastebin / GitHub Raw)</label><input id="ttpUrl" placeholder="https://.../cineteca.ttp"><input type="file" id="ttpFileIn" accept=".ttp,.json" style="display:none" onchange="upTtpFile(this.files)"><div id="ttpStatusBanner" style="display:none;margin-top:10px;padding:9px 12px;border-radius:8px;background:rgba(167,139,250,0.16);border:1px solid #A78BFA;color:#E9D5FF;font-size:12px;font-weight:bold"></div><div class="row" style="margin-top:10px"><button class="btn bp" style="flex:1.5;background:#A78BFA;color:#081122" onclick="sendTtpUrl()">🚀 Invia al Player TV</button><button class="btn bc" style="flex:1" onclick="ttpFileIn.click()">📂 Carica File .ttp</button></div></div><div class="cd"><h3 style="color:#38BDF8"><span>📺 Addon Player TV</span></h3><div id="ttpListTv" style="margin-bottom:10px"></div><h3 style="color:#F59E0B"><span>🌐 Moduli Web App Console</span></h3><div id="ttpListWeb"></div></div><div class="cd" style="margin-top:14px;border:1.5px solid #A78BFA"><h3 style="color:#DDD6FE"><span>&#128736; Crea &amp; Carica Addon (.ttp) &mdash; No-Code Builder</span></h3>  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:8px">
+    <select id="ttpCountry" style="padding:8px;border-radius:8px;background:var(--bg);color:#fff;border:1px solid #334155">
+      <option value="IT">🇮🇹 Italia</option><option value="INT">🌍 Internazionale</option><option value="US">🇺🇸 USA</option><option value="UK">🇬🇧 UK</option><option value="DE">🇩🇪 Germania</option><option value="ES">🇪🇸 Spagna</option><option value="FR">🇫🇷 Francia</option>
+    </select>
+    <select id="ttpCat" style="padding:8px;border-radius:8px;background:var(--bg);color:#fff;border:1px solid #334155">
+      <option value="Cinema">🎬 Cinema / Cineteca</option><option value="Musica">🎵 Musica / Radio</option><option value="News">📰 News</option><option value="Meteo">⛅ Meteo</option><option value="Sport">⚽ Sport</option><option value="Server LAN">🏠 Server LAN / NAS</option>
+    </select>
+    <input id="ttpName" placeholder="Nome Plugin (es. Radio Italia)" style="padding:8px;border-radius:8px;background:var(--bg);color:#fff;border:1px solid #334155">
+    <select id="ttpFmt" style="padding:8px;border-radius:8px;background:var(--bg);color:#fff;border:1px solid #334155">
+      <option value="enc">🔐 Pacchetto Liste Protette (TTPENC1 - Anti Blocco Note)</option><option value="gz">🔒 Addon Offuscato (TTPGZ)</option><option value="raw">📄 JSON in Chiaro</option>
+    </select>
   </div>
-  <div class="g2">
-    <div class="cd">
-      <h3 style="color:#38BDF8"><span>📺 Plugin Attivi sul TV Box</span></h3>
-      <div id="ttpListTv" style="margin-bottom:10px"></div>
-      <div id="ttpListWeb" style="display:none"></div>
-    </div>
-    <div class="cd">
-      <h3 style="color:#A78BFA"><span>📂 Installazione Manuale (Opzionale)</span></h3>
-      <p style="font-size:12px;color:var(--sub);margin:0 0 8px">Hai ricevuto un file plugin oppure un indirizzo diretto? Caricalo da qui:</p>
-      <input id="ttpName" placeholder="Nome del plugin (es. Cineteca)">
-      <input id="ttpUrl" placeholder="Incolla indirizzo plugin (https://...)" style="margin-top:6px">
-      <input type="file" id="ttpFileIn" accept=".ttp,.gsi,.json" style="display:none" onchange="upTtpFile(this.files)">
-      <div id="ttpStatusBanner" style="display:none;margin-top:8px;padding:8px 10px;border-radius:8px;background:rgba(167,139,250,0.16);border:1px solid #A78BFA;color:#E9D5FF;font-size:12px;font-weight:bold"></div>
-      <div class="row" style="margin-top:10px">
-        <button type="button" class="btn bp" style="flex:1.4" onclick="sendTtpUrl()">📲 Invia al TV Box</button>
-        <button type="button" class="btn bc" style="flex:1" onclick="ttpFileIn.click()">📂 Scegli File</button>
-      </div>
-    </div>
+  <input id="ttpUrl" placeholder="Link M3U / Pastebin / Server LAN (es. http://192.168.1)" style="width:100%;box-sizing:border-box;padding:8px;border-radius:8px;background:var(--bg);color:#fff;border:1px solid #334155;margin-bottom:8px">
+  <textarea id="ttpLines" rows="5" placeholder="Incolla testo ANCHE SPORCO con link M3U, Portali Stalker, MAC, SN, DeviceID, Xtream o Wiseplay" style="width:100%;box-sizing:border-box;padding:8px;border-radius:8px;background:var(--bg);color:#fff;border:1px solid #334155;margin-bottom:10px"></textarea>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn bp" style="flex:1;min-width:200px" onclick="buildAndSendTtp(true)">🚀 Crea e Invia Subito alla TV</button>
+    <button class="btn bs" style="flex:1;min-width:170px" onclick="buildAndSendTtp(false)">⬇ Scarica .ttp Protetto</button><input type="file" id="ttpInspectIn" accept=".ttp,.txt" style="display:none" onchange="inspectTtpFile(this)"><button class="btn bc" style="flex:0.9;min-width:150px" onclick="document.getElementById('ttpInspectIn').click()">🔍 Leggi / Modifica .ttp</button>
   </div>
-</section><section id="tab-wiseplay" class="vw"><div class="g2"><div class="cd"><h3 style="color:#38BDF8"><span>⚡ Wiseplay &amp; AceStream Hub</span><span class="bg">Isolato dalla Live TV</span></h3><label>Nome Lista Wiseplay / Flusso</label><input id="wpName" placeholder="Es. NeroZone / Sport W3U / AceStream"><label>URL Lista (.w3u / Pastebin / JSON / bit.ly / acestream://)</label><input id="wpUrl" placeholder="https://.../lista.w3u oppure acestream://..."><input type="file" id="wpFileIn" accept=".w3u,.wise,.json,.txt" style="display:none" onchange="upWpFile(this.files)"><div class="row" style="margin-top:10px"><button class="btn bp" style="flex:2;background:#38BDF8;color:#081122" onclick="inspectWpRoots()">&#128269; 1. Leggi Radici</button><button class="btn bc" style="flex:1.1" onclick="sendWiseplay()">&#9889; Invia Tutto</button><button class="btn bc" style="flex:0.9" onclick="wpFileIn.click()">&#128194; File</button></div><div id="wpRootsBox" style="display:none;margin-top:12px;padding:10px;background:var(--bg);border:1px solid var(--ac);border-radius:10px"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b style="font-size:12px;color:var(--ac)" id="wpRootsTitle">Radici</b><div class="row" style="gap:4px"><button class="btn bc" style="padding:3px 7px;font-size:10.5px" onclick="toggleWpRoots(true)">Tutte</button><button class="btn bc" style="padding:3px 7px;font-size:10.5px" onclick="toggleWpRoots(false)">Nessuna</button></div></div><div id="wpRootsList" style="max-height:190px;overflow-y:auto"></div><button class="btn bs" style="margin-top:8px;width:100%" onclick="sendSelectedWpRoots()">&#128640; 2. Invia Solo Radici Selezionate</button></div></div><div class="cd"><h3 style="color:#38BDF8"><span>📂 Liste Wiseplay &amp; AceStream Inviate</span></h3><div id="wpList"></div></div></div></section>
+  <div id="ttpMsg" style="margin-top:8px;font-size:12px;color:#fbbf24"></div></div></div></section><section id="tab-wiseplay" class="vw"><div class="g2"><div class="cd"><h3 style="color:#38BDF8"><span>⚡ Wiseplay &amp; AceStream Hub</span><span class="bg">Isolato dalla Live TV</span></h3><label>Nome Lista Wiseplay / Flusso</label><input id="wpName" placeholder="Es. NeroZone / Sport W3U / AceStream"><label>URL Lista (.w3u / Pastebin / JSON / bit.ly / acestream://)</label><input id="wpUrl" placeholder="https://.../lista.w3u oppure acestream://..."><input type="file" id="wpFileIn" accept=".w3u,.wise,.json,.txt" style="display:none" onchange="upWpFile(this.files)"><div class="row" style="margin-top:10px"><button class="btn bp" style="flex:2;background:#38BDF8;color:#081122" onclick="inspectWpRoots()">&#128269; 1. Leggi Radici</button><button class="btn bc" style="flex:1.1" onclick="sendWiseplay()">&#9889; Invia Tutto</button><button class="btn bc" style="flex:0.9" onclick="wpFileIn.click()">&#128194; File</button></div><div id="wpRootsBox" style="display:none;margin-top:12px;padding:10px;background:var(--bg);border:1px solid var(--ac);border-radius:10px"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b style="font-size:12px;color:var(--ac)" id="wpRootsTitle">Radici</b><div class="row" style="gap:4px"><button class="btn bc" style="padding:3px 7px;font-size:10.5px" onclick="toggleWpRoots(true)">Tutte</button><button class="btn bc" style="padding:3px 7px;font-size:10.5px" onclick="toggleWpRoots(false)">Nessuna</button></div></div><div id="wpRootsList" style="max-height:190px;overflow-y:auto"></div><button class="btn bs" style="margin-top:8px;width:100%" onclick="sendSelectedWpRoots()">&#128640; 2. Invia Solo Radici Selezionate</button></div></div><div class="cd"><h3 style="color:#38BDF8"><span>📂 Liste Wiseplay &amp; AceStream Inviate</span></h3><div id="wpList"></div></div></div></section>
     <div id="iptvSubBar" style="display:none;grid-column:1/-1;background:var(--pan);border:1.5px solid var(--ac);border-radius:11px;padding:8px 12px;margin-bottom:4px;flex-wrap:wrap;gap:6px;align-items:center"><b style="color:var(--ac);font-size:12.5px;margin-right:6px">🧰 Strumenti IPTV:</b><button type="button" class="btn bp isb" data-t="lists" style="padding:5px 11px;font-size:12px" onclick="openIptvTool('lists')">📋 Liste &amp; MAC</button><button type="button" class="btn bc isb" data-t="macinfo" style="padding:5px 11px;font-size:12px" onclick="openIptvTool('macinfo')">🔎 Verifica M3U / MAC</button><button type="button" class="btn bc isb" style="padding:5px 11px;font-size:12px;border-color:#22D3EE;color:#67E8F9" onclick="if(typeof tab==='function')tab('addons',null);setTimeout(()=>{const el=document.getElementById('ttpName');if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.focus();}},120)">🔐 Generatore .TTP</button><button type="button" id="btnSubEditor" class="btn bc isb" data-t="editor" style="display:none;padding:5px 11px;font-size:12px" onclick="openIptvTool('editor')">🎛️ Editor Canali</button><button type="button" id="btnSubWiseplay" class="btn bc isb" data-t="wiseplay" style="display:none;padding:5px 11px;font-size:12px" onclick="openIptvTool('wiseplay')">⚡ Wiseplay &amp; AceStream</button><button type="button" id="btnSubDownloader" class="btn bc isb" data-t="downloader" style="display:none;padding:5px 11px;font-size:12px" onclick="openIptvTool('downloader')">📥 Total Downloader</button><button type="button" id="btnSubCleaner" class="btn bc isb" data-t="cleaner" style="display:none;padding:5px 11px;font-size:12px;border-color:#A855F7;color:#D8B4FE" onclick="switchMiMode(1)">🧹 Server Cleaner .CTP</button><button type="button" id="btnSubControl" class="btn bc isb" data-t="control" style="display:none;padding:5px 11px;font-size:12px" onclick="openIptvTool('control')">📱 TvBox Control</button></div><section id="tab-downloader" class="vw"><div class="g2"><div class="cd"><h3 style="color:#22C55E"><span>📥 Total Downloader — Codici &amp; Link</span><span class="bg">Plugin Attivo</span></h3><label>Inserisci Codice Numerico (es. 1001) oppure Link Breve / Diretto</label><input id="dlCodeInput" placeholder="Es. 1001 oppure bit.ly/... o https://..."><div id="dlStatus" style="display:none;margin-top:10px;padding:10px;border-radius:8px;background:rgba(34,197,94,.16);border:1px solid #22C55E;color:#BBF7D0;font-size:12px;font-weight:bold"></div><div class="row" style="margin-top:10px"><button class="btn bs" style="flex:1" onclick="runWebDownloader()">🚀 Scarica e Invia alla TV</button></div></div><div class="cd"><h3 style="color:#22C55E"><span>ℹ️ Formati Supportati</span></h3><div style="font-size:12px;color:var(--sub);line-height:1.5">• <b>Codici Numerici</b> collegati al tuo indice JSON<br>• <b>Link Brevi</b> (bit.ly, cutt.ly, tinyurl, pastebin, rentry)<br>• <b>Plugin (.ttp)</b>, <b>Liste (.m3u / .w3u)</b> ed <b>EPG (.xml)</b><br>• File eseguibili (.apk) bloccati per sicurezza Play Store.</div></div></div></section><section id="tab-control" class="vw"><div class="g2"><div class="cd"><h3 style="color:#14B8A6"><span>🎛️ TvBox Total Control — Telemetria &amp; Sistema</span><button class="btn bs" style="padding:4px 9px;font-size:11px" onclick="loadDeviceControl()">🔄 Aggiorna</button></h3><div id="ctrlInfo" style="font-size:12px;line-height:1.7;color:var(--tx);background:rgba(20,184,166,.1);border:1px solid rgba(20,184,166,.35);border-radius:10px;padding:10px">⏳ Caricamento dati TV Box...</div><div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="btn bp" style="font-size:11px" onclick="sendDevCtrl('openSettings',{section:'wifi'})">📶 Wi-Fi / Rete</button><button class="btn bp" style="font-size:11px" onclick="sendDevCtrl('openSettings',{section:'display'})">🖥️ Display</button><button class="btn bp" style="font-size:11px" onclick="sendDevCtrl('openSettings',{section:'apps'})">📦 Gestione App</button><button class="btn bp" style="font-size:11px" onclick="sendDevCtrl('openSettings',{section:'developer'})">🛠️ Opzioni Sviluppatore</button><button class="btn bw" style="font-size:11px" onclick="sendDevCtrl('clearCache',{})">🧹 Svuota Cache</button></div></div><div class="cd"><h3 style="color:#14B8A6"><span>🚀 App Launcher &amp; Appunti TV</span></h3><label>Avvia qualsiasi App installata sul TV Box</label><div class="row"><select id="ctrlAppSel" style="flex:1"></select><button class="btn bs" onclick="const p=document.getElementById('ctrlAppSel').value;if(p)sendDevCtrl('launchApp',{package:p})">▶️ Avvia su TV</button></div><label style="margin-top:10px">Invia Testo / URL negli Appunti Android della TV</label><div class="row"><input id="ctrlClipIn" placeholder="Scrivi testo o link da copiare sulla TV..."><button class="btn bp" onclick="const t=document.getElementById('ctrlClipIn').value;if(t)sendDevCtrl('setClipboard',{text:t})">📋 Copia su TV</button></div><div id="ctrlStatus" style="display:none;margin-top:10px;padding:8px;border-radius:8px;background:rgba(20,184,166,.16);border:1px solid #14B8A6;color:#99F6E4;font-size:12px;font-weight:bold"></div></div></div></section><section id="tab-lists" class="vw">
       <div class="g2">
         <div class="cd">
@@ -200,9 +150,9 @@ body.mode-easy .adv-field{display:none!important}
               <div id="ocrStat" style="font-size:11px;color:var(--wn);margin-top:4px;display:none"></div>
             </div>
             <div class="row" style="margin-bottom:6px"><button id="tStalker" class="btn bp" onclick="plT('stalker')">Stalker MAC</button><button id="tXtream" class="btn bc" onclick="plT('xtream')">Xtream</button><button id="tM3u" class="btn bc" onclick="plT('m3u')">M3U URL</button><button class="btn bc" onclick="fileIn.click()">📂 File .m3u</button><input type="file" id="fileIn" accept="*/*" style="display:none" onchange="upFile(this.files)"></div>
-            <div class="row"><input id="plName" placeholder="Nome Lista / Portale" style="flex:1"><select id="plVpn" class="adv-field" style="flex:1"><option value="any">🌐 VPN: Qualsiasi</option><option value="off">🚫 No VPN (Consigliato DTT)</option><option value="required">🛡️ Richiede VPN (Consigliato MAC)</option></select></div>
+            <div class="row"><input id="plName" placeholder="Nome Lista / Portale" style="flex:1"><select id="plVpn" style="flex:1"><option value="any">🌐 VPN: Qualsiasi</option><option value="off">🚫 No VPN (Consigliato DTT)</option><option value="required">🛡️ Richiede VPN (Consigliato MAC)</option></select></div>
             <label>URL Server / Lista M3U</label><input id="plUrl" placeholder="http://server.com oppure http://.../lista.m3u">
-            <div id="bStalker"><label>Indirizzo MAC</label><input id="plMac" placeholder="00:1A:79:XX:XX:XX"><div id="stalkerAdvFields" class="row adv-field"><input id="plSn" placeholder="Serial (opz.)" style="flex:1"><input id="plDev1" placeholder="Device ID 1 (opz.)" style="flex:1"><input id="plDev2" placeholder="Device ID 2 (opz.)" style="flex:1"></div></div>
+            <div id="bStalker"><label>Indirizzo MAC</label><input id="plMac" placeholder="00:1A:79:XX:XX:XX"><div class="row"><input id="plSn" placeholder="Serial (opz.)" style="flex:1"><input id="plDev1" placeholder="Device ID 1 (opz.)" style="flex:1"><input id="plDev2" placeholder="Device ID 2 (opz.)" style="flex:1"></div></div>
             <div id="bXtream" style="display:none"><div class="row" style="margin-top:6px"><input id="plUser" placeholder="Username" style="flex:1"><input id="plPass" type="password" placeholder="Password" style="flex:1"></div></div>
             <button class="btn bp" style="margin-top:10px;width:100%" onclick="previewPlCats()">🔍 1. Scarica &amp; Leggi Categorie</button>
           </div>
@@ -560,148 +510,7 @@ function edAddManualChannel(){const nm=(edAddName?.value||'').trim(),gr=(edAddGr
 async function edSendCustomM3uToBox(){if(!ED_CHANNELS.length)return toast('Nessun canale da inviare!');const lines=['#EXTM3U'];for(const c of ED_CHANNELS){if(c.url)lines.push('#EXTINF:-1 tvg-logo="'+(c.logo||'')+'" group-title="'+(c.group||'Generale')+'",'+c.name+'\n'+c.url);}await dispatchAction('/api/upload_m3u','upload_m3u',{name:edPlName.value.trim()||'Lista Custom',content:lines.join('\n'),hiddenCats:[]},'🚀 Lista personalizzata inviata al TV Box!');}
 async function runMacCheck(){const rawU=miUrl.value.trim(),mac=miMac.value.trim().toUpperCase(),us=miUser.value.trim(),pw=miPass.value.trim();if(!rawU)return toast('Inserisci URL M3U o Host + MAC!');const url=(/^https?:\/\//i.test(rawU)?rawU:'http:/'+'/'+rawU);const d=curDev();if(d.mode!=='lan')return toast('Collega prima la TV Box in LAN!');miOut.innerHTML='<div style="color:var(--ac);font-weight:bold">⏳ Analisi approfondita M3U / Portale in corso...</div>';try{const r=await fetch('http:/'+'/'+d.ip+'/api/check_mac',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url,mac,username:us,password:pw,sn:miSn.value.trim(),deviceId:miD1.value.trim(),deviceId2:miD2.value.trim()})});const j=await r.json();if(!r.ok||j.status==='error')throw new Error(j.err||'Sorgente non raggiungibile');const ok=/attivo|active/i.test(j.accountStatus||'');window._lastMacCats=j.categories||[];window._lastMacReport=`Tipo: ${(j.detectedType||'').toUpperCase()}\nURL: ${url}${mac?'\nMAC: '+mac:''}\nStato: ${j.accountStatus}\nScadenza: ${j.expiry}\nMax Connessioni: ${j.maxConnections}\nCanali Live: ${j.channelsCount} | Film: ${j.moviesCount} | Serie TV: ${j.seriesCount}\nCategorie: ${(j.categories||[]).length}`;miOut.innerHTML=`<div class="it"><span>Tipo / Endpoint</span><b>${(j.detectedType||'').toUpperCase()} • ${j.endpoint||'-'}</b></div><div class="it"><span>Stato Account</span><b style="color:${ok?'var(--ok)':'var(--wn)'}">${j.accountStatus}</b></div><div class="it"><span>Scadenza</span><b style="color:var(--ac)">${j.expiry}</b></div><div class="it"><span>Connessioni Max</span><b>${j.maxConnections}</b></div><div class="it"><span>Canali Live / Categorie</span><b>${j.channelsCount} canali • ${(j.categories||[]).length} cat.</b></div><div class="it"><span>Film / Serie TV</span><b>${j.moviesCount} film • ${j.seriesCount} serie</b></div><div style="margin-top:8px;max-height:130px;overflow-y:auto;font-size:13px;color:var(--sub);background:var(--bg);padding:8px;border-radius:8px">${(j.categories||[]).join(' • ')||''+(j.tariff&&j.tariff!=='-'?j.tariff:'Nessun bouquet/categoria disponibile')+''}</div>`;}catch(e){miOut.innerHTML=`<div style="color:var(--no);font-weight:bold">❌ ${e.message}</div>`}}
 
-function navFromTop(v){if(!v)return;if(v==="iptvhub"){openIptvTool("lists");return;}if(v.indexOf("http")===0){var a=document.querySelector(".sb a.nb");if(a)a.click();else window.open(v,"_blank");return;}if(typeof tab==="function")tab(v,null);if(v==="skinstudio"&&typeof loadWebSkins==="function")loadWebSkins();}function syncTopNav(){return;var sel=document.getElementById("topNavSel");if(!sel)return;var bs=Array.from(document.querySelectorAll(".sb .nb")).filter(function(e){return e.style.display!=="none";});var cur="",op=[];for(var i=0;i<bs.length;i++){var e=bs[i],oc=e.getAttribute("onclick")||"",v="";var p=oc.indexOf("tab(");if(p>=0){var s=oc.substring(p+5);var q=s.indexOf(String.fromCharCode(39));if(q<0)q=s.indexOf("\"");if(q>0)v=s.substring(0,q);}else if(e.tagName==="A")v=e.href||"https://tvboxtotalplayer.github.io";if(!v)continue;if(e.classList.contains("act"))cur=v;var l=(e.querySelector("span")?e.querySelector("span").innerText:e.innerText).trim();op.push("<option value=\""+v+"\">"+l+"</option>");}var h=op.join("");if(sel.innerHTML!==h)sel.innerHTML=h;if(cur&&sel.value!==cur)sel.value=cur;}function openSkStep(idx,btn){document.querySelectorAll(".skp").forEach(function(el,k){el.style.display=k===idx?"block":"none";});document.querySelectorAll(".skt").forEach(function(b){b.classList.remove("on");});if(btn)btn.classList.add("on");}var EPG_8=[["threeColumns","1. Default Timeline","3 colonne"],["logoWall","2. Sky Q Wall","Card 16:9"],["netflix","3. Netflix Poster","Locandine"],["magazine","4. TV Magazine","Rivista HD"],["glassOverlay","5. Glass Trasparente","Vetro live"],["cyberGrid","6. Cyber Neon","Bordi neon"],["zappingPro","7. Zapping XL","Numeri grandi"],["splitPrime","8. Prime Palinsesto","Split orario"]];var OSD_8=[["kodiBottomBar","1. Cinema Gradient","Barra sfumata"],["pillolaNeon","2. Pillola Neon","Capsula fluttuante"],["skyQBanner","3. Sky Q Banner","Fascia blu"],["cyberHud","4. Cyber HUD","Telemetria tech"],["minimalGlass","5. Minimal Glass","Vetro sottile"],["netflixCard","6. Netflix Card","Scheda HD"],["decoderClassic","7. Decoder Sat","Stile classico"],["splitTwin","8. Split Twin","Ora & Dopo"],["pureTransparent","9. Trasparente Pure","Zero riquadri e lineette"]];function setSkStyle(id,val){document.getElementById(id).value=val;renderSkinStyleCards();renderWebSkinPreview();}function renderSkinStyleCards(){var rc=document.getElementById("recentStyleCards"),rv=(document.getElementById("skRecentStyle")?.value)||"horizontal_tivimate";if(rc)rc.innerHTML=[["horizontal_tivimate","\uD83D\uDD52 Striscia Orizzontale TiviMate","Barra bassa orizzontale con card e [REC] [PiP]"],["list_1col","\uD83D\uDCCB Elenco Verticale Compatto","Lista classica verticale a colonna singola"],["grid_2col","\uD83D\uDD32 Griglia 2 Colonne","Pannello centrale a doppia colonna"]].map(function(x){var on=rv===x[0];return `<div onclick="setSkStyle(\x27skRecentStyle\x27,\x27${x[0]}\x27)" style="cursor:pointer;padding:10px;border-radius:12px;border:2px solid ${on?"var(--acc)":"var(--bdr)"};background:${on?"rgba(56,189,248,.14)":"var(--card)"}"><div style="font-weight:900;font-size:12px;color:${on?"var(--acc)":"#fff"}">${on?"\u2705 ":""}${x[1]}</div><div style="font-size:11px;color:var(--sub);margin-top:3px">${x[2]}</div></div>`;}).join("");var ec=document.getElementById("epgStyleCards"),oc=document.getElementById("osdStyleCards"),ev=document.getElementById("skEpgStyle").value||"threeColumns",ov=document.getElementById("skOsdStyle").value||"kodiBottomBar";if(ec)ec.innerHTML=EPG_8.map(function(x){var on=ev===x[0];return "<div data-sid=\"skEpgStyle\" data-sval=\""+x[0]+"\" onclick=\"setSkStyle(this.dataset.sid,this.dataset.sval)\" style=\"cursor:pointer;padding:13px;border-radius:12px;background:"+(on?"rgba(34,211,238,.18)":"var(--bg)")+";border:"+(on?"2px solid #22D3EE":"1px solid var(--bd)")+"\"><b style=\"font-size:13px;color:"+(on?"#67E8F9":"var(--tx)")+"\">"+x[1]+"</b><div style=\"font-size:11.5px;color:var(--sub)\">"+x[2]+"</div></div>";}).join("");if(oc)oc.innerHTML=OSD_8.map(function(x){var on=ov===x[0];return "<div data-sid=\"skOsdStyle\" data-sval=\""+x[0]+"\" onclick=\"setSkStyle(this.dataset.sid,this.dataset.sval)\" style=\"cursor:pointer;padding:13px;border-radius:12px;background:"+(on?"rgba(192,132,252,.18)":"var(--bg)")+";border:"+(on?"2px solid #C084FC":"1px solid var(--bd)")+"\"><b style=\"font-size:13px;color:"+(on?"#E9D5FF":"var(--tx)")+"\">"+x[1]+"</b><div style=\"font-size:11.5px;color:var(--sub)\">"+x[2]+"</div></div>";}).join("");}function applyFullPreset(nm,bg,pn,ac,cu,epg,osd){document.getElementById("skName").value=nm;document.getElementById("skColBg").value=bg;document.getElementById("skColPanel").value=pn;document.getElementById("skColAcc").value=ac;document.getElementById("skColCur").value=cu;document.getElementById("skEpgStyle").value=epg;document.getElementById("skOsdStyle").value=osd;renderSkinStyleCards();renderWebSkinPreview();toast("Preset "+nm+" caricato!");}function openSkinFinalModal(){document.getElementById("skFinalModal").style.display="flex";renderSkinFinalModal("epg");}function renderSkinFinalModal(mode){document.getElementById("modTabEpg").classList.toggle("on",mode==="epg");document.getElementById("modTabOsd").classList.toggle("on",mode==="osd");var sk=buildWebSkinJson(),sc=document.getElementById("skModScreen"),bg=sk.palette.bg,pn=sk.palette.panel,ac=sk.palette.accent,cu=sk.palette.cursorColor,rad=sk.geometry.borderRadius,epg=sk.layout.epgStyle,osd=sk.layout.osdStyle;document.getElementById("skModTitle").innerText="Anteprima Definitiva: "+sk.name;document.getElementById("skModSpecs").innerHTML="EPG: <b style=\"color:#67E8F9\">"+epg+"</b> | OSD: <b style=\"color:#C084FC\">"+osd+"</b> | Cursore: <b style=\"color:"+cu+"\">"+sk.layout.cursorStyle+"</b>";var osdBar="<div style=\"background:"+pn+";border-top:2.5px solid "+ac+";border-radius:"+(osd==="pillolaNeon"?"999px":rad+"px")+";padding:10px 14px;display:flex;justify-content:space-between;align-items:center\"><div><span style=\"background:"+cu+";color:#050811;font-weight:900;padding:2px 7px;border-radius:5px;margin-right:7px\">1</span><b>Rai 1 HD</b><div style=\"font-size:11px;color:#CBD5E1\">20:30 - 21:30 Cinque Minuti</div></div><b style=\"color:"+ac+"\">1080p 50fps</b></div>";if(mode==="osd"){sc.innerHTML="<div style=\"width:100%;height:100%;background:radial-gradient(circle,#1E293B,#020617);display:flex;flex-direction:column;justify-content:space-between;padding:16px\"><span style=\"background:#EF4444;color:#fff;font-weight:900;font-size:11.5px;padding:3px 8px;border-radius:5px;width:fit-content\">LIVE FULLSCREEN</span>"+osdBar+"</div>";return;}sc.style.background=bg;sc.innerHTML="<div style=\"width:100%;height:100%;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px\"><div style=\"display:flex;justify-content:space-between\"><b style=\"color:"+ac+"\">"+sk.name+" ("+epg+")</b><span style=\"color:"+cu+"\">20:55</span></div><div style=\"flex:1;display:grid;grid-template-columns:1fr 2fr 1.2fr;gap:8px\"><div style=\"background:"+pn+";border-radius:"+rad+"px;padding:8px;font-size:11px\"><b style=\"color:"+ac+"\">GRUPPI</b><div style=\"margin-top:6px;padding:4px;border:2px solid "+cu+";border-radius:6px\">Nazionali</div></div><div style=\"display:flex;flex-direction:column;gap:5px\"><div style=\"background:"+pn+";padding:7px;border-radius:"+rad+"px;border:2px solid "+cu+"\">1 Rai 1 HD - Cinque Minuti</div><div style=\"background:"+pn+";padding:7px;border-radius:"+rad+"px\">2 Canale 5 HD - Striscia</div></div><div style=\"background:"+pn+";border-radius:"+rad+"px;padding:8px;display:grid;place-items:center;font-size:11.5px;color:"+ac+"\">VIDEO PiP LIVE</div></div>"+osdBar+"</div>";}setInterval(syncTopNav,1200);setTimeout(function(){syncTopNav();renderSkinStyleCards();renderWebSkinPreview();},250);
-function openQuickAddBox(){qbName.value='';qbIp.value='';qbMac.value='';qbPin.value='';qbMode('lan');quickBoxModal.style.display='flex';}
-let qbCurMode='lan';
-function qbMode(m){qbCurMode=m;qbLanPane.style.display=m==='lan'?'block':'none';qbRemPane.style.display=m==='cloud'?'block':'none';qbTabLan.className=m==='lan'?'btn bp':'btn bc';qbTabRem.className=m==='cloud'?'btn bp':'btn bc';}
-function saveQuickBox(){
-  const n=(qbName.value||'').trim()||('TV Box '+(getDevs().length+1));
-  if(qbCurMode==='lan'){
-    const raw=(qbIp.value||'').trim();if(!raw)return toast('Inserisci IP della TV oppure usa Cerca nel Wi-Fi');
-    const ip=raw.includes(':')?raw:(raw+':8898');
-    const a=getDevs(),id='d_'+Date.now();a.push({id,name:n,mode:'lan',ip,mac:'',pin:''});setDevs(a);selDev(id);
-  } else {
-    const mac=(qbMac.value||'').trim().toUpperCase(),pin=(qbPin.value||'').trim();
-    if(!mac||!pin)return toast('Inserisci MAC e PIN letti sulla TV');
-    const a=getDevs(),id='d_'+Date.now();a.push({id,name:n,mode:'cloud',ip:'',mac,pin});setDevs(a);selDev(id);
-  }
-  quickBoxModal.style.display='none';toast('✅ Nuovo TV Box salvato e collegato!');
-}
-
-async function runVisualLanScan(){
-  const box=document.getElementById('qbScanRes');
-  box.style.display='block';
-  box.innerHTML='⏳ <b>Ricerca TV Box nel Wi-Fi in corso...</b> (attendi 3 secondi)';
-  const found=[];
-  const curIp=(curDev().ip||'192.168.1.1').split(':')[0];
-  const base=curIp.split('.').slice(0,3).join('.')||'192.168.1';
-  const batch=[];
-  for(let i=2;i<=254;i++){
-    const ip=base+'.'+i+':8898';
-    batch.push(fetch('http://'+ip+'/api/ping',{signal:AbortSignal.timeout(1400)}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ok)found.push({ip,name:j.device||'TV Box ('+base+'.'+i+')'});}).catch(()=>{}));
-  }
-  await Promise.allSettled(batch);
-  if(!found.length){
-    box.style.borderColor='#F59E0B';
-    box.innerHTML='⚠️ Nessun nuovo TV Box trovato automaticamente. Scrivi l&apos;IP letto sulla TV qui sotto.';
-    return;
-  }
-  box.style.borderColor='#22C55E';
-  box.innerHTML='<div style="font-weight:900;color:#86EFAC;margin-bottom:6px">✅ Trovati '+found.length+' TV Box nella tua rete:</div>'+found.map(f=>'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px;background:rgba(0,0,0,.3);border-radius:8px;margin-top:4px"><span>📺 <b>'+f.name+'</b><br><small style="color:#CBD5E1">'+f.ip+'</small></span><button type="button" class="btn bs" style="padding:6px 10px;font-size:12px" onclick="qbIp.value=\''+f.ip+'\';saveQuickBox()">➕ Aggiungi</button></div>').join('');
-}
-function setUiLevel(lv){
-  localStorage.setItem('tvb_ui_level',lv);sessionStorage.setItem('tvb_ui_manual','1');
-  ['lvlEasy','lvlMed','lvlExp'].forEach((id,i)=>{const el=document.getElementById(id);if(el){const act=(i===0&&lv==='easy')||(i===1&&lv==='med')||(i===2&&lv==='exp');el.style.background=act?'var(--ac)':'transparent';el.style.color=act?'#07101E':'var(--tx)';}});
-  const sel=document.getElementById('topNavSel');
-  if(sel){
-    Array.from(sel.options).forEach(o=>{
-      const v=o.value;
-      if(lv==='easy') o.hidden=!['iptvhub','addons','devs'].includes(v);
-      else if(lv==='med') o.hidden=!['dash','iptvhub','addons','devs','themes','epg','https://github.io'].includes(v);
-      else o.hidden=(v==='skinstudio'&&!ST.is_pro);
-    });
-  }
-  document.querySelectorAll('.sb .nb').forEach(b=>{
-    const oc=b.getAttribute('onclick')||'';
-    const isEasyTab=oc.includes("'lists'")||oc.includes("'addons'")||oc.includes("'devs'");
-    const isMedTab=isEasyTab||oc.includes("'dash'")||oc.includes("'themes'")||oc.includes("'epg'");
-    if(lv==='easy') b.style.display=isEasyTab?'flex':'none';
-    else if(lv==='med') b.style.display=isMedTab?'flex':'none';
-    else b.style.display='flex';
-  });
-  if(lv==='easy'){
-    const act=document.querySelector('.vw.act');
-    if(!act||(act.id!=='tab-lists'&&act.id!=='tab-addons'&&act.id!=='tab-devs')){
-      const lb=document.querySelector(".sb .nb[onclick*=\"'lists'\"]");if(lb)tab('lists',lb);
-      if(sel)sel.value='iptvhub';
-    }
-  }
-}
-
-function _oldSetUiLevel(lv){
-  localStorage.setItem('tvb_ui_level',lv);
-  ['lvlEasy','lvlMed','lvlExp'].forEach((id,i)=>{const el=document.getElementById(id);if(el){const act=(i===0&&lv==='easy')||(i===1&&lv==='med')||(i===2&&lv==='exp');el.style.background=act?'var(--ac)':'transparent';el.style.color=act?'#07101E':'var(--tx)';}});
-  const advOnly=['nb-wiseplay','nb-skinstudio','nb-macinfo','nb-editor','addonBuilderCard'];
-  const medPlus=['nb-epg'];
-  advOnly.forEach(id=>{const el=document.getElementById(id);if(el)el.style.display=(lv==='exp')?'flex':'none';});
-  medPlus.forEach(id=>{const el=document.getElementById(id);if(el)el.style.display=(lv==='easy')?'none':'flex';});
-  document.querySelectorAll('.sb .nb').forEach(b=>{const oc=b.getAttribute('onclick')||'';if(oc.includes("'themes'"))b.style.display=(lv==='easy')?'none':'flex';});
-  if(lv==='easy'){const act=document.querySelector('.vw.act');if(act&&(act.id==='tab-themes'||act.id==='tab-epg'||act.id==='tab-editor'||act.id==='tab-macinfo'||act.id==='tab-skinstudio')){const lb=document.querySelector(".sb .nb[onclick*=\"'lists'\"]");if(lb)tab('lists',lb);}}
-}
-(function(){})();
-
-
-const DEFAULT_PLG_CAT=[];
-let PLG_CATALOG=DEFAULT_PLG_CAT.slice(), CUR_PLG_CAT='ALL';
-async function loadPlgCatalog(){
-  try{
-    const r=await fetch('https://github.io',{cache:'no-store'});
-    if(r.ok){const j=await r.json();if(Array.isArray(j)&&j.length)PLG_CATALOG=j;}
-  }catch(_){}
-  renderPlgGrid();
-}
-function filterPlgCat(c,btn){
-  CUR_PLG_CAT=c;
-  document.querySelectorAll('.pcat').forEach(b=>b.className=(b===btn?'btn bp pcat':'btn bc pcat'));
-  renderPlgGrid();
-}
-function renderPlgGrid(){
-  const g=document.getElementById('pluginStoreGrid');if(!g)return;
-  const list=CUR_PLG_CAT==='ALL'?PLG_CATALOG:PLG_CATALOG.filter(x=>x.cat===CUR_PLG_CAT);
-  const inst=(ST.addons||[]).map(a=>(a.name||'').toLowerCase());
-  g.innerHTML=list.map(p=>{
-    const isInst=inst.some(n=>n.includes(p.name.split(' ')[0].toLowerCase()));
-    return '<div style="background:var(--bg);border:1.5px solid '+(isInst?'#22C55E':'var(--bd)')+';border-radius:12px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:10px">'+
-      '<div><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px"><b style="font-size:14.5px;color:var(--tx)">'+p.icon+' '+esc(p.name)+'</b><span style="font-size:10.5px;padding:2px 7px;border-radius:99px;background:rgba(56,189,248,.16);color:#7DD3FC;font-weight:800">'+esc(p.cat)+'</span></div>'+
-      '<div style="font-size:12.5px;color:var(--sub);line-height:1.45">'+esc(p.desc)+'</div></div>'+
-      '<button type="button" class="btn '+(isInst?'bc':'bs')+'" style="width:100%;padding:10px;font-size:13px;font-weight:900" onclick="installCatalogPlg(\''+p.id+'\')">'+(isInst?'✅ Gi&agrave; Attivo (Reinstalla)':'📲 Installa direttamente sul TV Box')+'</button>'+
-    '</div>';
-  }).join('');
-}
-async function installCatalogPlg(id){
-  const p=PLG_CATALOG.find(x=>x.id===id);if(!p)return;
-  await dispatchAction('/api/add_addon','add_addon',{name:p.name,url:p.url},'📲 '+p.name+' inviato al TV Box!');
-  setTimeout(refresh,1200);
-}
-(function(){setTimeout(loadPlgCatalog,150);})();
-
-/* unlock_7_tools */
-(function(){
-  setTimeout(()=>{
-    ['btnSubEditor','btnSubWiseplay','btnSubDownloader','btnSubCleaner','btnSubControl'].forEach(id=>{
-      const el=document.getElementById(id);if(el)el.style.display='inline-flex';
-    });
-    ['nb-wiseplay','nb-macinfo','nb-editor','nb-epg'].forEach(id=>{
-      const el=document.getElementById(id);if(el)el.style.display='flex';
-    });
-  },100);
-})();
-
-
-function syncDevDropdown(){
-  const ds=document.getElementById('devSelect');if(!ds)return;
-  let a=getDevs();
-  if(!a||!a.length){
-    const defIp=location.host||(ST&&ST.ip?ST.ip+':8898':'192.168.1.1:8898');
-    a=[{id:'lan_cur',name:'TV Box Connesso',mode:'lan',ip:defIp,mac:(ST&&ST.mac)||'',pin:(ST&&ST.pin)||''}];
-    setDevs(a);
-  }
-  const cur=(curDev()&&curDev().id)||a[0].id;
-  ds.innerHTML=a.map(d=>'<option value="'+d.id+'"'+(d.id===cur?' selected':'')+'>'+(d.mode==='cloud'?'☁️ ':'📺 ')+esc(d.name)+(d.ip?' ('+d.ip.split(':')[0]+')':'')+'</option>').join('');
-}
-
-(function(){setTimeout(syncDevDropdown,60);})();
-</script><div id="catPickModal" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,.82);z-index:9999;align-items:center;justify-content:center;padding:16px">
+function navFromTop(v){if(!v)return;if(v==="iptvhub"){openIptvTool("lists");return;}if(v.indexOf("http")===0){var a=document.querySelector(".sb a.nb");if(a)a.click();else window.open(v,"_blank");return;}if(typeof tab==="function")tab(v,null);if(v==="skinstudio"&&typeof loadWebSkins==="function")loadWebSkins();}function syncTopNav(){return;var sel=document.getElementById("topNavSel");if(!sel)return;var bs=Array.from(document.querySelectorAll(".sb .nb")).filter(function(e){return e.style.display!=="none";});var cur="",op=[];for(var i=0;i<bs.length;i++){var e=bs[i],oc=e.getAttribute("onclick")||"",v="";var p=oc.indexOf("tab(");if(p>=0){var s=oc.substring(p+5);var q=s.indexOf(String.fromCharCode(39));if(q<0)q=s.indexOf("\"");if(q>0)v=s.substring(0,q);}else if(e.tagName==="A")v=e.href||"https://tvboxtotalplayer.github.io";if(!v)continue;if(e.classList.contains("act"))cur=v;var l=(e.querySelector("span")?e.querySelector("span").innerText:e.innerText).trim();op.push("<option value=\""+v+"\">"+l+"</option>");}var h=op.join("");if(sel.innerHTML!==h)sel.innerHTML=h;if(cur&&sel.value!==cur)sel.value=cur;}function openSkStep(idx,btn){document.querySelectorAll(".skp").forEach(function(el,k){el.style.display=k===idx?"block":"none";});document.querySelectorAll(".skt").forEach(function(b){b.classList.remove("on");});if(btn)btn.classList.add("on");}var EPG_8=[["threeColumns","1. Default Timeline","3 colonne"],["logoWall","2. Sky Q Wall","Card 16:9"],["netflix","3. Netflix Poster","Locandine"],["magazine","4. TV Magazine","Rivista HD"],["glassOverlay","5. Glass Trasparente","Vetro live"],["cyberGrid","6. Cyber Neon","Bordi neon"],["zappingPro","7. Zapping XL","Numeri grandi"],["splitPrime","8. Prime Palinsesto","Split orario"]];var OSD_8=[["kodiBottomBar","1. Cinema Gradient","Barra sfumata"],["pillolaNeon","2. Pillola Neon","Capsula fluttuante"],["skyQBanner","3. Sky Q Banner","Fascia blu"],["cyberHud","4. Cyber HUD","Telemetria tech"],["minimalGlass","5. Minimal Glass","Vetro sottile"],["netflixCard","6. Netflix Card","Scheda HD"],["decoderClassic","7. Decoder Sat","Stile classico"],["splitTwin","8. Split Twin","Ora & Dopo"],["pureTransparent","9. Trasparente Pure","Zero riquadri e lineette"]];function setSkStyle(id,val){document.getElementById(id).value=val;renderSkinStyleCards();renderWebSkinPreview();}function renderSkinStyleCards(){var rc=document.getElementById("recentStyleCards"),rv=(document.getElementById("skRecentStyle")?.value)||"horizontal_tivimate";if(rc)rc.innerHTML=[["horizontal_tivimate","\uD83D\uDD52 Striscia Orizzontale TiviMate","Barra bassa orizzontale con card e [REC] [PiP]"],["list_1col","\uD83D\uDCCB Elenco Verticale Compatto","Lista classica verticale a colonna singola"],["grid_2col","\uD83D\uDD32 Griglia 2 Colonne","Pannello centrale a doppia colonna"]].map(function(x){var on=rv===x[0];return `<div onclick="setSkStyle(\x27skRecentStyle\x27,\x27${x[0]}\x27)" style="cursor:pointer;padding:10px;border-radius:12px;border:2px solid ${on?"var(--acc)":"var(--bdr)"};background:${on?"rgba(56,189,248,.14)":"var(--card)"}"><div style="font-weight:900;font-size:12px;color:${on?"var(--acc)":"#fff"}">${on?"\u2705 ":""}${x[1]}</div><div style="font-size:11px;color:var(--sub);margin-top:3px">${x[2]}</div></div>`;}).join("");var ec=document.getElementById("epgStyleCards"),oc=document.getElementById("osdStyleCards"),ev=document.getElementById("skEpgStyle").value||"threeColumns",ov=document.getElementById("skOsdStyle").value||"kodiBottomBar";if(ec)ec.innerHTML=EPG_8.map(function(x){var on=ev===x[0];return "<div data-sid=\"skEpgStyle\" data-sval=\""+x[0]+"\" onclick=\"setSkStyle(this.dataset.sid,this.dataset.sval)\" style=\"cursor:pointer;padding:13px;border-radius:12px;background:"+(on?"rgba(34,211,238,.18)":"var(--bg)")+";border:"+(on?"2px solid #22D3EE":"1px solid var(--bd)")+"\"><b style=\"font-size:13px;color:"+(on?"#67E8F9":"var(--tx)")+"\">"+x[1]+"</b><div style=\"font-size:11.5px;color:var(--sub)\">"+x[2]+"</div></div>";}).join("");if(oc)oc.innerHTML=OSD_8.map(function(x){var on=ov===x[0];return "<div data-sid=\"skOsdStyle\" data-sval=\""+x[0]+"\" onclick=\"setSkStyle(this.dataset.sid,this.dataset.sval)\" style=\"cursor:pointer;padding:13px;border-radius:12px;background:"+(on?"rgba(192,132,252,.18)":"var(--bg)")+";border:"+(on?"2px solid #C084FC":"1px solid var(--bd)")+"\"><b style=\"font-size:13px;color:"+(on?"#E9D5FF":"var(--tx)")+"\">"+x[1]+"</b><div style=\"font-size:11.5px;color:var(--sub)\">"+x[2]+"</div></div>";}).join("");}function applyFullPreset(nm,bg,pn,ac,cu,epg,osd){document.getElementById("skName").value=nm;document.getElementById("skColBg").value=bg;document.getElementById("skColPanel").value=pn;document.getElementById("skColAcc").value=ac;document.getElementById("skColCur").value=cu;document.getElementById("skEpgStyle").value=epg;document.getElementById("skOsdStyle").value=osd;renderSkinStyleCards();renderWebSkinPreview();toast("Preset "+nm+" caricato!");}function openSkinFinalModal(){document.getElementById("skFinalModal").style.display="flex";renderSkinFinalModal("epg");}function renderSkinFinalModal(mode){document.getElementById("modTabEpg").classList.toggle("on",mode==="epg");document.getElementById("modTabOsd").classList.toggle("on",mode==="osd");var sk=buildWebSkinJson(),sc=document.getElementById("skModScreen"),bg=sk.palette.bg,pn=sk.palette.panel,ac=sk.palette.accent,cu=sk.palette.cursorColor,rad=sk.geometry.borderRadius,epg=sk.layout.epgStyle,osd=sk.layout.osdStyle;document.getElementById("skModTitle").innerText="Anteprima Definitiva: "+sk.name;document.getElementById("skModSpecs").innerHTML="EPG: <b style=\"color:#67E8F9\">"+epg+"</b> | OSD: <b style=\"color:#C084FC\">"+osd+"</b> | Cursore: <b style=\"color:"+cu+"\">"+sk.layout.cursorStyle+"</b>";var osdBar="<div style=\"background:"+pn+";border-top:2.5px solid "+ac+";border-radius:"+(osd==="pillolaNeon"?"999px":rad+"px")+";padding:10px 14px;display:flex;justify-content:space-between;align-items:center\"><div><span style=\"background:"+cu+";color:#050811;font-weight:900;padding:2px 7px;border-radius:5px;margin-right:7px\">1</span><b>Rai 1 HD</b><div style=\"font-size:11px;color:#CBD5E1\">20:30 - 21:30 Cinque Minuti</div></div><b style=\"color:"+ac+"\">1080p 50fps</b></div>";if(mode==="osd"){sc.innerHTML="<div style=\"width:100%;height:100%;background:radial-gradient(circle,#1E293B,#020617);display:flex;flex-direction:column;justify-content:space-between;padding:16px\"><span style=\"background:#EF4444;color:#fff;font-weight:900;font-size:11.5px;padding:3px 8px;border-radius:5px;width:fit-content\">LIVE FULLSCREEN</span>"+osdBar+"</div>";return;}sc.style.background=bg;sc.innerHTML="<div style=\"width:100%;height:100%;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px\"><div style=\"display:flex;justify-content:space-between\"><b style=\"color:"+ac+"\">"+sk.name+" ("+epg+")</b><span style=\"color:"+cu+"\">20:55</span></div><div style=\"flex:1;display:grid;grid-template-columns:1fr 2fr 1.2fr;gap:8px\"><div style=\"background:"+pn+";border-radius:"+rad+"px;padding:8px;font-size:11px\"><b style=\"color:"+ac+"\">GRUPPI</b><div style=\"margin-top:6px;padding:4px;border:2px solid "+cu+";border-radius:6px\">Nazionali</div></div><div style=\"display:flex;flex-direction:column;gap:5px\"><div style=\"background:"+pn+";padding:7px;border-radius:"+rad+"px;border:2px solid "+cu+"\">1 Rai 1 HD - Cinque Minuti</div><div style=\"background:"+pn+";padding:7px;border-radius:"+rad+"px\">2 Canale 5 HD - Striscia</div></div><div style=\"background:"+pn+";border-radius:"+rad+"px;padding:8px;display:grid;place-items:center;font-size:11.5px;color:"+ac+"\">VIDEO PiP LIVE</div></div>"+osdBar+"</div>";}setInterval(syncTopNav,1200);setTimeout(function(){syncTopNav();renderSkinStyleCards();renderWebSkinPreview();},250);</script><div id="catPickModal" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,.82);z-index:9999;align-items:center;justify-content:center;padding:16px">
   <div class="cd" style="max-width:680px;width:100%;max-height:88vh;display:flex;flex-direction:column;border:1.5px solid var(--ac);box-shadow:0 20px 50px rgba(0,0,0,.7)">
     <h3><span>🗂️ Scegli Categorie da Inviare al Player</span><button class="btn bd" style="padding:4px 9px;font-size:11px" onclick="catPickModal.style.display='none'">✕</button></h3>
     <div class="row" style="margin-bottom:8px;align-items:center"><span style="font-size:13px;color:var(--sub);white-space:nowrap">🏷️ Nome Lista:</span><input id="pickPlName" placeholder="Nome lista sul Player" style="flex:1;padding:6px 9px;font-size:12.5px" oninput="if(typeof miName!=='undefined')miName.value=this.value"></div><div class="row" style="margin-bottom:8px">
@@ -742,8 +551,8 @@ async function sendRawTtpToTv(name,payload){
 }
 async function buildAndSendTtp(sendTv){
   const msg=document.getElementById('ttpMsg'),ct=document.getElementById('ttpCountry').value,cat=document.getElementById('ttpCat').value;
-  const rawName=(document.getElementById('ttpBuildName')?document.getElementById('ttpBuildName').value:document.getElementById('ttpName').value).trim()||(cat+' '+ct);
-  const fullName='['+ct+'] '+rawName,srcUrl=(document.getElementById('ttpBuildUrl')?document.getElementById('ttpBuildUrl').value:document.getElementById('ttpUrl').value).trim();
+  const rawName=document.getElementById('ttpName').value.trim()||(cat+' '+ct);
+  const fullName='['+ct+'] '+rawName,srcUrl=document.getElementById('ttpUrl').value.trim();
   const rows=document.getElementById('ttpLines').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
   const items=rows.map(l=>{const p=l.split('|').map(s=>s.trim());return{name:p[0]||rawName,url:p[1]||'',group:cat+' ('+ct+')',logo:p[2]||'',resolveRedirect:true};}).filter(x=>x.url);
   if(!srcUrl&&!items.length){msg.innerText='⚠️ Inserisci almeno un Link o una riga Titolo | Link.';return;}
@@ -921,7 +730,7 @@ window.renderEdChannels = function(){
   const vis = ED_CHANNELS.map((c, i) => ({...c, _i: i})).filter(c => (cf === 'ALL' || (c.group || 'Generale') === cf) && (!q || (c.name || '').toLowerCase().includes(q) || (c.group || '').toLowerCase().includes(q)));
   edChCount.innerText = vis.length + ' / ' + ED_CHANNELS.length + ' canali';
   window.edUpdateSelBadge();
-  edChList.innerHTML = vis.length vis.slice(0, 250).map(c => {
+  edChList.innerHTML = vis.length ? vis.slice(0, 250).map(c => {
     const ck = window.ED_SEL_SET.has(c._i) ? 'checked' : '';
     return '<div class="it" style="padding:6px 8px;gap:8px"><input type="checkbox" ' + ck + ' style="width:15px;height:15px;flex-shrink:0;cursor:pointer" onchange="if(this.checked)window.ED_SEL_SET.add(' + c._i + ');else window.ED_SEL_SET.delete(' + c._i + ');window.edUpdateSelBadge()"><div style="min-width:0;flex:1"><div style="font-size:12px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + (c.name || '') + '</div><div style="font-size:10.5px;color:var(--sub)">' + (c.group || 'Generale') + '</div></div><div class="row" style="gap:4px"><button type="button" class="btn bc" style="padding:3px 6px;font-size:11.5px" onclick="edCopyRealStream(' + c._i + ')">🔗</button><button type="button" class="btn bc" style="padding:3px 6px;font-size:11.5px" onclick="edMoveCh(' + c._i + ',-1)">▲</button><button type="button" class="btn bc" style="padding:3px 6px;font-size:11.5px" onclick="edMoveCh(' + c._i + ',1)">▼</button><button type="button" class="btn bd" style="padding:3px 6px;font-size:11.5px" onclick="window.ED_SEL_SET.delete(' + c._i + ');edDelCh(' + c._i + ')">✕</button></div></div>';
   }).join('') : '<div style="color:var(--sub);font-size:12px;padding:8px">Nessun canale presente.</div>';
@@ -967,7 +776,7 @@ window.edAddSelectedToMix = function(){
   toast('🎛️ Aggiunti ' + added + ' canali alla Lista Mista (Totale: ' + window.ED_MEM_CACHE[mix.id].length + ')!');
 };
 window.edDownloadM3u = async function(){
-  const idxs = [...window.ED_SEL_SET]; const target = idxs.length idxs.map(i => ED_CHANNELS[i]).filter(Boolean) : ED_CHANNELS;
+  const idxs = [...window.ED_SEL_SET]; const target = idxs.length ? idxs.map(i => ED_CHANNELS[i]).filter(Boolean) : ED_CHANNELS;
   if (!target.length) return toast('Nessun canale selezionato');
   const toResolve = target.filter(ch => !ch.url || !/^https?:\/\//i.test(ch.url) || ch.url.includes('localhost'));
   let individualCalls = 0;
@@ -1006,7 +815,7 @@ window.edDownloadM3u = async function(){
 <script>
 window.edDownloadM3u = async function(){
   const idxs = [...window.ED_SEL_SET];
-  const target = idxs.length idxs.map(i => ED_CHANNELS[i]).filter(Boolean) : ED_CHANNELS;
+  const target = idxs.length ? idxs.map(i => ED_CHANNELS[i]).filter(Boolean) : ED_CHANNELS;
   if (!target.length) return toast('Nessun canale selezionato');
   const toResolve = target.filter(ch => !ch.url || !/^https?:\/\//i.test(ch.url) || ch.url.includes('localhost'));
   let individualCalls = 0;
@@ -1091,7 +900,7 @@ const WEB_PLUGINS_DEF = [
   {id:'control', title:'🎛️ Total Control', desc:'Gestione avanzata dispositivo, cache e comandi remoti.'}
 ];
 
-window.openTotalStore = function(el){ const d = curDev(); const ip = (d && d.mode === 'lan' && d.ip) d.ip : (location.protocol === 'http:' location.host : ''); el.href = 'https://tvboxtotalplayer.github.io/store.html' + (ip ? ('?box=' + encodeURIComponent(ip)) : ''); return true; };
+window.openTotalStore = function(el){ const d = curDev(); const ip = (d && d.mode === 'lan' && d.ip) ? d.ip : (location.protocol === 'http:' ? location.host : ''); el.href = 'https://tvboxtotalplayer.github.io/store.html' + (ip ? ('?box=' + encodeURIComponent(ip)) : ''); return true; };
 window.getEnabledWebPlugins = function(){ try{ return JSON.parse(localStorage.getItem(devKey('tvbox_web_plugins'))||'[]'); }catch(_){ return []; } };
 window.applyWebPluginsUi = function(){
   const on = new Set(getEnabledWebPlugins());
@@ -1155,33 +964,14 @@ async function releaseRemoteSlot(k, devId){
   await fetch(SM_API+'/release',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:k,deviceId:devId})});
   checkProSlots();
 }
+
+const PLG_CATALOG=[];let CUR_PLG_CAT='ALL';
+function filterPlgCat(c,b){CUR_PLG_CAT=c;document.querySelectorAll('.pcat').forEach(x=>x.className=(x===b?'btn bp pcat':'btn bc pcat'));renderPlgGrid();}
+function renderPlgGrid(){const g=document.getElementById('pluginStoreGrid');if(!g)return;const list=CUR_PLG_CAT==='ALL'?PLG_CATALOG:PLG_CATALOG.filter(x=>x.cat===CUR_PLG_CAT);const inst=(typeof ST!=='undefined'&&Array.isArray(ST.addons)?ST.addons:[]).map(a=>(a.name||'').toLowerCase());g.innerHTML=list.map(p=>{const isInst=inst.some(n=>n.includes(p.name.split(' ')[0].toLowerCase()));return '<div style="background:var(--bg);border:1.5px solid '+(isInst?'#22C55E':'var(--bd)')+';border-radius:12px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:10px"><div><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px"><b style="font-size:14.5px;color:var(--tx)">'+p.icon+' '+esc(p.name)+'</b><span style="font-size:10.5px;padding:2px 7px;border-radius:99px;background:rgba(56,189,248,.16);color:#7DD3FC;font-weight:800">'+esc(p.cat)+'</span></div><div style="font-size:12.5px;color:var(--sub);line-height:1.45">'+esc(p.desc)+'</div></div><button type="button" class="btn '+(isInst?'bc':'bs')+'" style="width:100%;padding:10px;font-size:13px;font-weight:900" onclick="installCatalogPlg(\''+p.id+'\')">'+(isInst?'&#x2705; Gi&agrave; Attivo (Reinstalla)':'&#x1F4F2; Installa direttamente sul TV Box')+'</button></div>';}).join('');}
+async function installCatalogPlg(id){const p=PLG_CATALOG.find(x=>x.id===id);if(!p)return;await dispatchAction('/api/add_addon','add_addon',{name:p.name,url:p.url},'&#x1F4F2; '+p.name+' inviato al TV Box!');if(typeof refresh==='function')setTimeout(refresh,1000);}
+function syncDevDropdown(){const ds=document.getElementById('devSelect');if(!ds||typeof getDevs!=='function')return;let a=getDevs();if(!Array.isArray(a)||!a.length){const defIp=location.host||'192.168.1.86:8898';a=[{id:'lan_cur',name:'TV Box ('+defIp.split(':')[0]+')',mode:'lan',ip:defIp,mac:'',pin:''}];if(typeof setDevs==='function')setDevs(a);}const cur=(typeof curDev==='function'&&curDev()&&curDev().id)||a[0].id;ds.innerHTML=a.map((d,idx)=>{const ipTxt=d.ip?d.ip.split(':')[0]:(location.hostname||'LAN');const lbl=(d.name&&d.name.trim())?d.name.trim():('TV Box '+(idx+1)+' ('+ipTxt+')');return '<option value="'+d.id+'"'+(d.id===cur?' selected':'')+'>'+(d.mode==='cloud'?'☁️ ':'📺 ')+esc(lbl)+'</option>';}).join('');}
+function unlockAll7WebModules(){document.querySelectorAll('.sb .nb, #topNavSel option, #btnSubEditor, #btnSubWiseplay, #btnSubDownloader, #btnSubCleaner, #btnSubControl').forEach(el=>{if(el.tagName==='OPTION'){if(el.value!=='skinstudio'||(typeof ST!=='undefined'&&ST.is_pro))el.hidden=false;}else if(el.id&&el.id.startsWith('btnSub'))el.style.display='inline-flex';else el.style.display='flex';});const webBox=document.getElementById('ttpListWeb');if(webBox&&webBox.parentElement)webBox.parentElement.style.display='none';}
+setTimeout(()=>{syncDevDropdown();renderPlgGrid();unlockAll7WebModules();setInterval(()=>{syncDevDropdown();unlockAll7WebModules();},2500);},150);
 </script>
 
-<div id="quickBoxModal" style="display:none;position:fixed;inset:0;background:rgba(4,8,16,.88);z-index:9999;align-items:center;justify-content:center;padding:14px">
-  <div class="cd" style="max-width:440px;width:100%;border:2px solid var(--ac);box-shadow:0 20px 50px rgba(0,0,0,.7)">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-      <b style="font-size:16px;color:var(--ac)">&#x2795; Aggiungi un nuovo TV Box</b>
-      <button type="button" class="btn bd" style="padding:4px 9px" onclick="quickBoxModal.style.display='none'">&#x2715;</button>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
-      <button type="button" id="qbTabLan" class="btn bp" onclick="qbMode('lan')">&#x1F3E0; A Casa (Wi-Fi)</button>
-      <button type="button" id="qbTabRem" class="btn bc" onclick="qbMode('cloud')">&#x2601;&#xFE0F; Fuori Casa (PIN)</button>
-    </div>
-    <label>1. Dai un nome a questo TV Box</label>
-    <input id="qbName" placeholder="Es. Salotto / Camera / Casa Mare">
-    <div id="qbLanPane" style="margin-top:8px">
-      <button type="button" class="btn bp" style="width:100%;margin-bottom:8px" onclick="runVisualLanScan()">&#x1F50D; Cerca Automaticamente nel Wi-Fi</button>
-      <div id="qbScanRes" style="display:none;margin-bottom:8px;padding:10px;border-radius:10px;background:rgba(34,197,94,.14);border:1.5px solid #22C55E;font-size:12.5px"></div>
-      <label>Oppure scrivi l&apos;IP letto sulla TV (es. 192.168.1.50):</label>
-      <input id="qbIp" placeholder="192.168.1.50">
-    </div>
-    <div id="qbRemPane" style="display:none;margin-top:8px">
-      <label>Codice Dispositivo (MAC letto sulla TV)</label>
-      <input id="qbMac" placeholder="TB-AA:BB:CC:DD">
-      <label style="margin-top:6px">PIN a 6 cifre</label>
-      <input id="qbPin" placeholder="123456" maxlength="6">
-    </div>
-    <button type="button" class="btn bs" style="width:100%;margin-top:12px;padding:12px;font-size:14px" onclick="saveQuickBox()">&#x2705; Salva e Collega TV Box</button>
-  </div>
-</div>
 </body></html>
