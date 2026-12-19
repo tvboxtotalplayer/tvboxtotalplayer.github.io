@@ -5,7 +5,8 @@
     "icon": "📺",
     "name": "[IT] Canali TV & DTT",
     "desc": "Canali nazionali e regionali italiani in chiaro",
-    "url": "https://tvboxtotalplayer.com_Canali_Italia_DTT.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/01_Canali_Italia_DTT.ttp",
+    "file": "01_Canali_Italia_DTT.ttp"
   },
   {
     "id": "plg_02_cineteca_classici_pubblico_dominio",
@@ -13,7 +14,8 @@
     "icon": "🎬",
     "name": "[INT] Cineteca Classici HD",
     "desc": "Catalogo ufficiale pubblico dominio JSON in chiaro",
-    "url": "https://tvboxtotalplayer.com_Cineteca_Classici_Pubblico_Dominio.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/02_Cineteca_Classici_Pubblico_Dominio.ttp",
+    "file": "02_Cineteca_Classici_Pubblico_Dominio.ttp"
   },
   {
     "id": "plg_02_radio_jukebox_italia",
@@ -21,7 +23,8 @@
     "icon": "🎵",
     "name": "[IT] Radio & Jukebox FM",
     "desc": "Stazioni radio nazionali e web radio musicali",
-    "url": "https://tvboxtotalplayer.com_Radio_Jukebox_Italia.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/02_Radio_Jukebox_Italia.ttp",
+    "file": "02_Radio_Jukebox_Italia.ttp"
   },
   {
     "id": "plg_03_documentari_spazio_natura_archivio",
@@ -29,7 +32,8 @@
     "icon": "🌍",
     "name": "[INT] Documentari Spazio & NASA",
     "desc": "Catalogo ufficiale pubblico dominio JSON in chiaro",
-    "url": "https://tvboxtotalplayer.com3_Documentari_Spazio_Natura_Archivio.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/03_Documentari_Spazio_Natura_Archivio.ttp",
+    "file": "03_Documentari_Spazio_Natura_Archivio.ttp"
   },
   {
     "id": "plg_03_news_meteo_24h",
@@ -37,7 +41,8 @@
     "icon": "📺",
     "name": "[IT] News & Meteo 24H",
     "desc": "Telegiornali, canali all-news e aggiornamenti meteo 24/7",
-    "url": "https://tvboxtotalplayer.com3_News_Meteo_24H.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/03_News_Meteo_24H.ttp",
+    "file": "03_News_Meteo_24H.ttp"
   },
   {
     "id": "plg_04_cineteca_tmdb_cinema",
@@ -45,7 +50,8 @@
     "icon": "🎬",
     "name": "[IT] Cineteca TMDB & Cinema",
     "desc": "Catalogo Film e Serie TMDB con ricerca automatica nelle tue liste",
-    "url": "https://tvboxtotalplayer.com4_Cineteca_TMDB_Cinema.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/04_Cineteca_TMDB_Cinema.ttp",
+    "file": "04_Cineteca_TMDB_Cinema.ttp"
   },
   {
     "id": "plg_06_diretta_gol_multi_match",
@@ -53,7 +59,8 @@
     "icon": "⚽",
     "name": "* ⚽ Diretta Gol & Multi-Match Switcher",
     "desc": "Ideale per le serate di Champions League, Serie A o eventi simultanei: seleziona da 2 a 6 partite direttamente dalle tue liste IPTV e crea una barra di commutazione rapida per passare istantaneamente da un campo all'altro (o in finestra PiP) con un solo clic del telecomando.",
-    "url": "https://tvboxtotalplayer.com6_Diretta_Gol_Multi_Match.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/06_Diretta_Gol_Multi_Match.ttp",
+    "file": "06_Diretta_Gol_Multi_Match.ttp"
   },
   {
     "id": "plg_06_eventi_sportivi_live",
@@ -61,7 +68,8 @@
     "icon": "⚽",
     "name": "[IT] Eventi Sportivi Live",
     "desc": "Palinsesto partite ed eventi sportivi con canali dalle tue liste",
-    "url": "https://tvboxtotalplayer.com6_Eventi_Sportivi_Live.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/06_Eventi_Sportivi_Live.ttp",
+    "file": "06_Eventi_Sportivi_Live.ttp"
   },
   {
     "id": "plg_07_radar_novita_vod",
@@ -69,7 +77,8 @@
     "icon": "🎬",
     "name": "* 🎬 Radar Novità & Ultime Uscite VOD",
     "desc": "Risolve il problema delle liste IPTV con decine di migliaia di film e serie TV: confronta l'intero catalogo on-demand caricato nel player ed estrae in evidenza solo gli ultimi titoli aggiunti, completi di locandina HD, anno, trama e genere.",
-    "url": "https://tvboxtotalplayer.com7_Radar_Novita_VOD.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/07_Radar_Novita_VOD.ttp",
+    "file": "07_Radar_Novita_VOD.ttp"
   },
   {
     "id": "plg_08_auto_riparatore_canali",
@@ -77,7 +86,8 @@
     "icon": "⭐",
     "name": "* 🩺 Auto-Riparatore Canali & Backup Link",
     "desc": "Protezione intelligente contro blocchi e buffering durante dirette importanti: se il flusso video di un canale va in errore o si blocca, cerca automaticamente nelle altre liste o categorie caricate un canale con lo stesso nome e propone il passaggio immediato al link funzionante.",
-    "url": "https://tvboxtotalplayer.com8_Auto_Riparatore_Canali.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/08_Auto_Riparatore_Canali.ttp",
+    "file": "08_Auto_Riparatore_Canali.ttp"
   },
   {
     "id": "plg_08_mediacenter_locale_usb_nas",
@@ -85,7 +95,8 @@
     "icon": "⭐",
     "name": "[IT] Media Center Locale, USB & NAS",
     "desc": "Esplora file locali, USB, schede SD e server di rete HTTP/NAS universali",
-    "url": "https://tvboxtotalplayer.com8_MediaCenter_Locale_USB_NAS.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/08_MediaCenter_Locale_USB_NAS.ttp",
+    "file": "08_MediaCenter_Locale_USB_NAS.ttp"
   },
   {
     "id": "plg_09_dns_sicuri_e_vpn_guard",
@@ -93,7 +104,8 @@
     "icon": "⭐",
     "name": "[IT] DNS Sicuri & VPN Guard",
     "desc": "Scegli DNS legali veloci (1.1.1.1, Google, Quad9, AdGuard), inserisci i tuoi DNS privati e controlla la VPN",
-    "url": "https://tvboxtotalplayer.com9_DNS_Sicuri_e_VPN_Guard.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/09_DNS_Sicuri_e_VPN_Guard.ttp",
+    "file": "09_DNS_Sicuri_e_VPN_Guard.ttp"
   },
   {
     "id": "plg_09_zapping_mosaico_live",
@@ -101,7 +113,8 @@
     "icon": "📺",
     "name": "* 📺 Zapping Mosaico & Griglia Preferiti",
     "desc": "Crea una griglia visiva compatta dei tuoi 6 o 9 canali TV preferiti con logo HD, titolo del programma attualmente in onda e barra di avanzamento oraria, permettendoti di controllare tutti i tuoi canali chiave in un colpo d'occhio e sintonizzarti al volo.",
-    "url": "https://tvboxtotalplayer.com9_Zapping_Mosaico_Live.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/09_Zapping_Mosaico_Live.ttp",
+    "file": "09_Zapping_Mosaico_Live.ttp"
   },
   {
     "id": "plg_10_podcast_audiolibri_radiotalk",
@@ -109,7 +122,8 @@
     "icon": "🎵",
     "name": "[IT] Podcast, Audiolibri & Radio Talk",
     "desc": "Radio talk nazionali, podcast culturali e audiolibri gratuiti per TV, Box, Mobile e PC",
-    "url": "https://tvboxtotalplayer.com0_Podcast_Audiolibri_RadioTalk.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/10_Podcast_Audiolibri_RadioTalk.ttp",
+    "file": "10_Podcast_Audiolibri_RadioTalk.ttp"
   },
   {
     "id": "plg_10_promemoria_partite_epg",
@@ -117,7 +131,8 @@
     "icon": "⚽",
     "name": "* 🗓️ Promemoria Partite & Programmi EPG",
     "desc": "Non perdere mai più l'inizio di una partita, di un Gran Premio o di un film: imposta un promemoria su qualsiasi evento futuro dalla Guida EPG o dal calendario Sport e ricevi un avviso discreto a schermo 2 minuti prima dell'inizio con il pulsante 'Guarda Ora'.",
-    "url": "https://tvboxtotalplayer.com0_Promemoria_Partite_EPG.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/10_Promemoria_Partite_EPG.ttp",
+    "file": "10_Promemoria_Partite_EPG.ttp"
   },
   {
     "id": "plg_11_sottotitoli_audio_smart",
@@ -125,7 +140,8 @@
     "icon": "🎬",
     "name": "* 🌐 Sottotitoli Smart & Audio Preferito",
     "desc": "Pensato per gli appassionati di cinema e serie TV multi-lingua: memorizza le tue preferenze di traccia audio (es. Italiano oppure Lingua Originale) e sottotitoli, applicandole automaticamente all'avvio di ogni film o episodio senza doverle reimpostare ogni volta.",
-    "url": "https://tvboxtotalplayer.com1_Sottotitoli_Audio_Smart.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/11_Sottotitoli_Audio_Smart.ttp",
+    "file": "11_Sottotitoli_Audio_Smart.ttp"
   },
   {
     "id": "plg_11_webcam_live_italia_mondo",
@@ -133,7 +149,8 @@
     "icon": "📹",
     "name": "[IT/WORLD] Webcam Live & Panorami 24H",
     "desc": "Webcam in diretta da citta italiane, mare, montagne, stazioni sciistiche e spazio per TV e Mobile",
-    "url": "https://tvboxtotalplayer.com1_Webcam_Live_Italia_Mondo.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/11_Webcam_Live_Italia_Mondo.ttp",
+    "file": "11_Webcam_Live_Italia_Mondo.ttp"
   },
   {
     "id": "plg_12_giochi_arcade_e_utility_tv",
@@ -141,7 +158,8 @@
     "icon": "🎮",
     "name": "[MULTI] Giochi Arcade & Utility Schermo TV",
     "desc": "Giochi leggeri per telecomando, gamepad, touch e PC + test calibrazione colori/audio TV",
-    "url": "https://tvboxtotalplayer.com_Giochi_Arcade_e_Utility_TV.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/12_Giochi_Arcade_e_Utility_TV.ttp",
+    "file": "12_Giochi_Arcade_e_Utility_TV.ttp"
   },
   {
     "id": "plg_12_pulizia_categorie_auto",
@@ -149,7 +167,8 @@
     "icon": "⭐",
     "name": "* 🧹 Pulizia Categorie Automatica (.M3U)",
     "desc": "Mantiene le tue liste IPTV sempre ordinate e veloci anche dopo gli aggiornamenti automatici del provider: applica regole personalizzate per nascondere intere nazioni o gruppi superflui (es. lasciando visibili solo Italia, Sport, Cinema e Documentari).",
-    "url": "https://tvboxtotalplayer.com_Pulizia_Categorie_Auto.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/12_Pulizia_Categorie_Auto.ttp",
+    "file": "12_Pulizia_Categorie_Auto.ttp"
   },
   {
     "id": "plg_13_relax_ambient_camino_4k",
@@ -157,7 +176,8 @@
     "icon": "🎵",
     "name": "[RELAX] Camino 4K, Natura & Musica Chill",
     "desc": "Camini 4K, pioggia rilassante, acquari, panorami naturali e radio Lo-Fi per il salotto",
-    "url": "https://tvboxtotalplayer.com3_Relax_Ambient_Camino_4K.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/13_Relax_Ambient_Camino_4K.ttp",
+    "file": "13_Relax_Ambient_Camino_4K.ttp"
   },
   {
     "id": "plg_13_rimappatura_tasti_telecomando",
@@ -165,7 +185,8 @@
     "icon": "⭐",
     "name": "* 🎛️ Rimappatura Tasti Telecomando",
     "desc": "Pensato per TV Box generici, box satellitari/DTT ibridi e telecomandi universali con tasti extra (Rosso, Verde, Giallo, Blu, Info, Guide, Fav, Audio, Subtitle): permette di associare qualsiasi tasto fisico del telecomando (escluse frecce direzionali e OK) ad azioni rapide del player.",
-    "url": "https://tvboxtotalplayer.com3_Rimappatura_Tasti_Telecomando.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/13_Rimappatura_Tasti_Telecomando.ttp",
+    "file": "13_Rimappatura_Tasti_Telecomando.ttp"
   },
   {
     "id": "plg_14_fitness_yoga_casa_tv",
@@ -173,7 +194,8 @@
     "icon": "🎮",
     "name": "[FIT] Fitness, Yoga & Stretching in Casa",
     "desc": "Allenamenti a corpo libero, yoga e stretching davanti alla TV senza attrezzi",
-    "url": "https://tvboxtotalplayer.com4_Fitness_Yoga_Casa_TV.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/14_Fitness_Yoga_Casa_TV.ttp",
+    "file": "14_Fitness_Yoga_Casa_TV.ttp"
   },
   {
     "id": "plg_14_fusione_multi_lista_anti_doppioni",
@@ -181,7 +203,8 @@
     "icon": "⭐",
     "name": "* 🔀 Fusione Multi-Lista & Anti-Doppioni",
     "desc": "Unisce piu liste IPTV (M3U, Xtream, Stalker MAC) in un unico elenco ordinato, raggruppa automaticamente i canali omonimi eliminando i doppioni e permette di commutare tra Fonte 1, Fonte 2 o Fonte 3 direttamente durante la visione.",
-    "url": "https://tvboxtotalplayer.com4_Fusione_Multi_Lista_Anti_Doppioni.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/14_Fusione_Multi_Lista_Anti_Doppioni.ttp",
+    "file": "14_Fusione_Multi_Lista_Anti_Doppioni.ttp"
   },
   {
     "id": "plg_15_analizzatore_qualita_fps_bitrate",
@@ -189,7 +212,8 @@
     "icon": "⭐",
     "name": "* 📊 Analizzatore Qualita Reale (FPS & Bitrate)",
     "desc": "Smonta i falsi tag 4K/FHD delle liste IPTV leggendo i parametri reali del flusso video: risoluzione effettiva, fotogrammi al secondo (25fps vs 50/60fps fluidi per lo sport), codec H.264/HEVC, audio EAC3/AAC e stabilita del buffer.",
-    "url": "https://tvboxtotalplayer.com5_Analizzatore_Qualita_FPS_Bitrate.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/15_Analizzatore_Qualita_FPS_Bitrate.ttp",
+    "file": "15_Analizzatore_Qualita_FPS_Bitrate.ttp"
   },
   {
     "id": "plg_15_cucina_ricette_chef_tv",
@@ -197,7 +221,8 @@
     "icon": "🎮",
     "name": "[FOOD] Cucina Italiana & Ricette TV",
     "desc": "Ricette della tradizione italiana, primi piatti, pizza fatta in casa e pasticceria",
-    "url": "https://tvboxtotalplayer.com5_Cucina_Ricette_Chef_TV.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/15_Cucina_Ricette_Chef_TV.ttp",
+    "file": "15_Cucina_Ricette_Chef_TV.ttp"
   },
   {
     "id": "plg_16_bambini_cartoni_educativi",
@@ -205,7 +230,8 @@
     "icon": "🌍",
     "name": "[KIDS] Bambini, Fiabe & Cartoni Educativi",
     "desc": "Cartoni animati sicuri, canzoncine, fiabe e programmi educativi per bambini",
-    "url": "https://tvboxtotalplayer.com6_Bambini_Cartoni_Educativi.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/16_Bambini_Cartoni_Educativi.ttp",
+    "file": "16_Bambini_Cartoni_Educativi.ttp"
   },
   {
     "id": "plg_16_profili_famiglia_controllo_parentale",
@@ -213,7 +239,8 @@
     "icon": "📺",
     "name": "* 👨‍👩‍👧‍👦 Profili Famiglia & Controllo Parentale PIN",
     "desc": "Crea profili su misura per ogni membro della famiglia: Profilo Casa/Nonni con i soli canali italiani essenziali a caratteri grandi, Profilo Bambini con cartoni e documentari, e Profilo Completo protetto da PIN.",
-    "url": "https://tvboxtotalplayer.com6_Profili_Famiglia_Controllo_Parentale.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/16_Profili_Famiglia_Controllo_Parentale.ttp",
+    "file": "16_Profili_Famiglia_Controllo_Parentale.ttp"
   },
   {
     "id": "plg_17_cartoni_animati_classici_tv",
@@ -221,7 +248,8 @@
     "icon": "🌍",
     "name": "[KIDS] Cartoni Animati Classici (HD)",
     "desc": "Collezione di cartoni animati classici: Popeye, Superman, Betty Boop, Looney Tunes e fiabe",
-    "url": "https://tvboxtotalplayer.com7_Cartoni_Animati_Classici_TV.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/17_Cartoni_Animati_Classici_TV.ttp",
+    "file": "17_Cartoni_Animati_Classici_TV.ttp"
   },
   {
     "id": "plg_17_catchup_replay_visivo_timeshift",
@@ -229,7 +257,8 @@
     "icon": "📺",
     "name": "* ⏪ Catch-Up Replay & Riparti dall Inizio",
     "desc": "Valorizza i canali Xtream e Stalker dotati di archivio Replay: evidenzia con il badge Catch-Up i canali abilitati, mostra la timeline dei programmi trasmessi negli ultimi giorni e fa ripartire dall inizio un programma gia iniziato.",
-    "url": "https://tvboxtotalplayer.com7_CatchUp_Replay_Visivo_Timeshift.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/17_CatchUp_Replay_Visivo_Timeshift.ttp",
+    "file": "17_CatchUp_Replay_Visivo_Timeshift.ttp"
   },
   {
     "id": "plg_18_avvio_rapido_decoder_sleep_timer",
@@ -237,7 +266,8 @@
     "icon": "⭐",
     "name": "* 🕒 Avvio Rapido Decoder & Sleep Timer",
     "desc": "Trasforma il TV Box in un decoder tradizionale immediato: all accensione apre direttamente l ultimo canale visto a schermo intero e include uno Sleep Timer programmabile (30, 60, 90 o 120 minuti) per lo spegnimento automatico.",
-    "url": "https://tvboxtotalplayer.com8_Avvio_Rapido_Decoder_Sleep_Timer.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/18_Avvio_Rapido_Decoder_Sleep_Timer.ttp",
+    "file": "18_Avvio_Rapido_Decoder_Sleep_Timer.ttp"
   },
   {
     "id": "plg_18_concerti_live_e_musica_archivio",
@@ -245,7 +275,8 @@
     "icon": "🎵",
     "name": "[MUSIC] Concerti Live & Musica d'Archivio",
     "desc": "Esibizioni musicali dal vivo, jazz, swing, musica classica e radio streaming",
-    "url": "https://tvboxtotalplayer.com8_Concerti_Live_e_Musica_Archivio.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/18_Concerti_Live_e_Musica_Archivio.ttp",
+    "file": "18_Concerti_Live_e_Musica_Archivio.ttp"
   },
   {
     "id": "plg_19_monitor_server_scadenza_liste",
@@ -253,7 +284,8 @@
     "icon": "⭐",
     "name": "* 📡 Monitor Stato Server & Avviso Scadenze",
     "desc": "Controlla periodicamente la raggiungibilita dei portali M3U, Xtream e Stalker MAC inseriti nel player, mostrando un avviso discreto sulla TV quando una lista si avvicina alla scadenza o se un server e temporaneamente offline.",
-    "url": "https://tvboxtotalplayer.com9_Monitor_Server_Scadenza_Liste.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/19_Monitor_Server_Scadenza_Liste.ttp",
+    "file": "19_Monitor_Server_Scadenza_Liste.ttp"
   },
   {
     "id": "plg_19_scienza_natura_e_storia_doc",
@@ -261,7 +293,8 @@
     "icon": "🌍",
     "name": "[DOC] Scienza, Natura & Storia",
     "desc": "Documentari su natura, animali, scoperte scientifiche, storia e tecnologia",
-    "url": "https://tvboxtotalplayer.com9_Scienza_Natura_e_Storia_Doc.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/19_Scienza_Natura_e_Storia_Doc.ttp",
+    "file": "19_Scienza_Natura_e_Storia_Doc.ttp"
   },
   {
     "id": "plg_20_sport_storici_e_motori_epoca",
@@ -269,7 +302,8 @@
     "icon": "⚽",
     "name": "[SPORT] Motori d'Epoca & Sport Storici",
     "desc": "Corse automobilistiche storiche, Formula 1 d epoca, aviazione e grandi eventi sportivi",
-    "url": "https://tvboxtotalplayer.com0_Sport_Storici_e_Motori_Epoca.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/20_Sport_Storici_e_Motori_Epoca.ttp",
+    "file": "20_Sport_Storici_e_Motori_Epoca.ttp"
   },
   {
     "id": "plg_21_web_channel_video_extractor",
@@ -277,7 +311,8 @@
     "icon": "⭐",
     "name": "[WEB] Estrattore Canali HTML & Video (Stile Veezie)",
     "desc": "Aggiungi i tuoi indirizzi web/canali personali ed estrai automaticamente i flussi video dalla pagina HTML senza pubblicita",
-    "url": "https://tvboxtotalplayer.com1_Web_Channel_Video_Extractor.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/21_Web_Channel_Video_Extractor.ttp",
+    "file": "21_Web_Channel_Video_Extractor.ttp"
   },
   {
     "id": "plg_02_news_internazionali_live",
@@ -285,6 +320,7 @@
     "icon": "📺",
     "name": "[INT] News Internazionali Live",
     "desc": "Canali all-news internazionali ufficiali in chiaro",
-    "url": "https://tvboxtotalplayer.com_News_Internazionali_Live.ttp"
+    "url": "https://tvboxtotalplayer.com/addons/02_News_Internazionali_Live.ttp",
+    "file": "02_News_Internazionali_Live.ttp"
   }
 ]
