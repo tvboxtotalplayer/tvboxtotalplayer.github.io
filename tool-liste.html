@@ -8,20 +8,41 @@
     <h1>Inserisci &amp; Gestisci le Liste sul TV Box</h1>
     <p class="sub">Segui 3 semplici passaggi: 1) Scegli il tipo di lista o incolla il link qui sotto, 2) Scrivi l&apos;IP mostrato sulla tua TV, 3) Premi Invia Lista al TV Box.</p>
   </div>
+  <div class="tool-box" style="border:1.5px solid rgba(56,189,248,0.45);background:linear-gradient(145deg,#0B1528,#070E1A)">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+      <h2 style="font-size:18px;margin:0;color:#38BDF8">1. Collega il tuo TV Box (Rete Wi-Fi o Remoto)</h2>
+      <span id="tlConnBadge" style="font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(248,113,113,0.14);color:#FCA5A5;border:1px solid rgba(248,113,113,0.35)">🔴 Non ancora collegato</span>
+    </div>
+    <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px">Apri <b>TvBox Total Player</b> sulla TV (in alto vedi <b>IP:Porta</b>). Se hai più TV Box in casa, premi <b>Cerca in Rete</b> per sceglierli dal menu:</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
+      <input type="text" id="boxIp" placeholder="IP TV Box (es. 192.168.1.86:8898)" style="max-width:250px;background:#050B16;color:#F1F5F9;border:1.5px solid rgba(56,189,248,0.4)">
+      <select id="tlFoundBoxes" style="display:none;background:#050B16;color:#4ADE80;border:1.5px solid #22C55E;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700" onchange="if(this.value){document.getElementById('boxIp').value=this.value;connectToolBoxLan(false);}"></select>
+      <button type="button" class="btn-gold" onclick="connectToolBoxLan(false)">🔗 Connetti</button>
+      <button type="button" class="btn-ghost" onclick="autoScanToolBoxLan()">📡 Cerca in Rete</button>
+    </div>
+    <details style="font-size:12.5px;color:#94A3B8;margin-top:4px"><summary style="cursor:pointer;color:#38BDF8;font-weight:700">☁️ TV Box spento o fuori casa? Usa MAC + PIN (Invio Remoto)</summary>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <input type="text" id="tlRemMac" placeholder="MAC TV Box (es. AA:BB:CC:11:22:33)" style="max-width:220px;background:#050B16;color:#F1F5F9;border:1px solid rgba(56,189,248,0.3)">
+        <input type="text" id="tlRemPin" placeholder="PIN (4 cifre)" style="max-width:130px;background:#050B16;color:#F1F5F9;border:1px solid rgba(56,189,248,0.3)">
+        <button type="button" class="btn-ghost" onclick="sendExtractedCloud()">☁️ Invia in Remoto</button>
+      </div>
+    </details>
+  </div>
+
   <div class="tool-box">
-    <h2 style="font-size:18px;margin-bottom:8px;color:var(--gold)">1. Inserisci la tua Lista sulla TV (Facile in 3 Passaggi)</h2>
+    <h2 style="font-size:18px;margin-bottom:8px;color:var(--gold)">2. Inserisci la tua Lista sulla TV</h2>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
       <button type="button" class="btn-gold" id="tlTabAuto" onclick="tlSwitch('auto')">✨ Incolla Testo / Link</button>
       <button type="button" class="btn-ghost" id="tlTabM3u" onclick="tlSwitch('m3u')">🔗 Link M3U</button>
       <button type="button" class="btn-ghost" id="tlTabXt" onclick="tlSwitch('xt')">👤 Xtream (User/Pass)</button>
       <button type="button" class="btn-ghost" id="tlTabMac" onclick="tlSwitch('mac')">📺 Portale MAC</button>
     </div>
-    <div id="tlBoxM3u" style="display:none;margin-bottom:8px"><input id="tlM3uUrl" placeholder="Incolla qui il link http://.../lista.m3u" oninput="rawPlIn.value=this.value"></div>
-    <div id="tlBoxXt" style="display:none;margin-bottom:8px"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px"><input id="tlXtHost" placeholder="Server (es. http://tv.com:8080)" oninput="syncTlXt()"><input id="tlXtUser" placeholder="Username" oninput="syncTlXt()"><input id="tlXtPass" placeholder="Password" oninput="syncTlXt()"></div></div>
-    <div id="tlBoxMac" style="display:none;margin-bottom:8px"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px"><input id="tlMacUrl" placeholder="URL Portale (es. http://portale.com)" oninput="syncTlMac()"><input id="tlMacAddr" placeholder="Codice MAC (es. 00:1A:79:XX:XX:XX)" oninput="syncTlMac()"></div></div>
-    <textarea id="rawPlIn" rows="3" placeholder="Incolla qui link .m3u, credenziali Xtream oppure Portale + MAC (anche testo disordinato con scritte extra)..."></textarea>
+    <div id="tlBoxM3u" style="display:none;margin-bottom:8px"><input type="text" id="tlM3uUrl" style="width:100%;background:#070E1A;color:#F1F5F9;border:1px solid rgba(56,189,248,0.28);border-radius:10px;padding:11px 13px;font-size:13.5px;outline:none" placeholder="Incolla qui il link http://.../lista.m3u" oninput="rawPlIn.value=this.value"></div>
+    <div id="tlBoxXt" style="display:none;margin-bottom:8px"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px"><input type="text" id="tlXtHost" style="width:100%;background:#070E1A;color:#F1F5F9;border:1px solid rgba(56,189,248,0.28);border-radius:10px;padding:11px 13px;font-size:13.5px;outline:none" placeholder="Server (es. http://tv.com:8080)" oninput="syncTlXt()"><input type="text" id="tlXtUser" style="width:100%;background:#070E1A;color:#F1F5F9;border:1px solid rgba(56,189,248,0.28);border-radius:10px;padding:11px 13px;font-size:13.5px;outline:none" placeholder="Username" oninput="syncTlXt()"><input type="text" id="tlXtPass" style="width:100%;background:#070E1A;color:#F1F5F9;border:1px solid rgba(56,189,248,0.28);border-radius:10px;padding:11px 13px;font-size:13.5px;outline:none" placeholder="Password" oninput="syncTlXt()"></div></div>
+    <div id="tlBoxMac" style="display:none;margin-bottom:8px"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px"><input type="text" id="tlMacUrl" style="width:100%;background:#070E1A;color:#F1F5F9;border:1px solid rgba(56,189,248,0.28);border-radius:10px;padding:11px 13px;font-size:13.5px;outline:none" placeholder="URL Portale (es. http://portale.com)" oninput="syncTlMac()"><input type="text" id="tlMacAddr" style="width:100%;background:#070E1A;color:#F1F5F9;border:1px solid rgba(56,189,248,0.28);border-radius:10px;padding:11px 13px;font-size:13.5px;outline:none" placeholder="Codice MAC (es. 00:1A:79:XX:XX:XX)" oninput="syncTlMac()"></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0"><span style="font-size:12.5px;color:var(--muted)">Incolla qui link, credenziali o messaggio (anche disordinato):</span><label class="btn-ghost" style="padding:5px 11px;font-size:12px;cursor:pointer;margin:0">📷 Foto / Screenshot (OCR)<input type="file" accept="image/*" style="display:none" onchange="runToolListeOcr(this)"></label></div>
+    <textarea id="rawPlIn" rows="3" style="background:#070E1A;color:#F1F5F9;border:1px solid rgba(56,189,248,0.28)" placeholder="Incolla qui link .m3u, credenziali Xtream oppure Portale + MAC (anche testo disordinato con scritte extra)..."></textarea>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center">
-      <input type="text" id="boxIp" placeholder="IP TV Box LAN (es. 192.168.1.86:8898)" style="max-width:250px">
       <button type="button" class="btn-ghost" onclick="extractHiddenData()">Analizza &amp; Estrai Dati</button>
       <button type="button" class="btn-gold" onclick="sendExtractedToBox()">Invia Lista al TV Box</button>
     </div>
@@ -37,7 +58,7 @@
     </div>
   </div>
   <div class="tool-box">
-    <h2 style="font-size:18px;margin-bottom:8px;color:var(--gold)">2. Liste Presenti sul TV Box (Controlla, Attiva o Elimina)</h2>
+    <h2 style="font-size:18px;margin-bottom:8px;color:var(--gold)">3. Liste Presenti sul TV Box (Controlla, Attiva o Elimina)</h2>
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
       <button type="button" class="btn-gold" onclick="loadBoxPlaylists()">Leggi Liste dal TV Box</button>
       <button type="button" class="btn-ghost" id="btnSelAll" style="display:none" onclick="toggleAllPl()">Seleziona Tutte</button>
@@ -75,20 +96,78 @@ function syncTlMac(){const h=tlMacUrl.value.trim(),m=tlMacAddr.value.trim().toUp
 var _uIp = new URLSearchParams(location.search).get('ip'); if(_uIp){ localStorage.setItem('tvbox_saved_ip', _uIp); } document.getElementById('boxIp').value = _uIp || localStorage.getItem('tvbox_saved_ip') || '';
 var boxPlaylists = [], lastExtracted = null;
 function getBase(){ var ip=document.getElementById('boxIp').value.trim(); if(!ip){alert('Inserisci IP TV Box LAN (es. 192.168.1.86:8898)');return '';} localStorage.setItem('tvbox_saved_ip',ip); return ip.startsWith('http')?ip:'http://'+ip; }
+async function runToolListeOcr(el){
+  var file=el&&el.files&&el.files[0]; if(!file)return;
+  var st=document.getElementById('plStatus'); if(st) st.innerHTML='⏳ Lettura OCR screenshot in corso...';
+  try{
+    var b64=await new Promise(function(ok,no){var fr=new FileReader();fr.onload=function(){ok(fr.result)};fr.onerror=no;fr.readAsDataURL(file)});
+    var b=(typeof getBase==='function'?getBase():'');
+    var txt='';
+    if(b){
+      var r=await fetch(b+'/api/ocr',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:b64})});
+      var j=await r.json(); txt=(j&&j.text)||'';
+    } else {
+      var fd=new FormData(); fd.append('apikey','helloworld'); fd.append('language','ita'); fd.append('OCREngine','2'); fd.append('base64Image',b64);
+      var r2=await fetch('https://ocr.space',{method:'POST',body:fd});
+      var j2=await r2.json(); txt=(j2&&j2.ParsedResults&&j2.ParsedResults[0]&&j2.ParsedResults[0].ParsedText)||'';
+    }
+    if(!txt.trim()) throw 0;
+    document.getElementById('rawPlIn').value=txt.trim();
+    await extractHiddenData();
+    if(st) st.innerHTML='✅ Credenziali estratte dallo screenshot!';
+  }catch(_){
+    alert('Impossibile leggere immagine: verifica di aver inserito l\'IP del TV Box o incolla il testo.');
+  }finally{ if(el) el.value=''; }
+}
 async function extractHiddenData(){
-  var raw=document.getElementById('rawPlIn').value.trim(); if(!raw){alert('Incolla prima una lista M3U, Xtream o URL + MAC.');return null;}
+  var raw=(document.getElementById('rawPlIn').value||'').trim(); if(!raw){alert('Incolla prima una lista M3U, Xtream o URL + MAC.');return null;}
   if(/(\.w3u\b|\.wise\b|acestream:\/\/|wiseplay)/i.test(raw)){ alert('I formati Wiseplay (.w3u) e AceStream sono esclusivi della Versione PRO.'); return null; }
-  var uM=raw.match(/https?:\/\/[^\s"'<>]+/i), mM=raw.match(/([0-9A-Fa-f]{2}[:\-]){5}[0-9A-Fa-f]{2}/);
-  var url=uM?uM[0]:'', mac=mM?mM[0].toUpperCase().replace(/-/g,':'):'', user='', pass='', host=url, type='M3U Direct', ua='VLC/3.0.18 LibVLC';
-  if(url){ try{ var u=new URL(url); host=u.origin; user=u.searchParams.get('username')||''; pass=u.searchParams.get('password')||''; if(mac){type='Portale Stalker / MAC';ua='Model: MAG250; Link: WiFi';} else if(user&&pass){type='Xtream Codes API';ua='ExoPlayer / Xtream';} }catch(e){} }
-  var nm=(host.replace(/^https?:\/\//,'').split(':')[0]||'Lista_TV')+(mac?'_'+mac.slice(-5).replace(':',''):'');
-  lastExtracted={id:'pl_'+Date.now(),name:nm,type:mac?'stalker':(user?'xtream':'m3u'),url:mac?host:url,mac:mac,username:user,password:pass,userAgent:ua};
+  var clean=raw.replace(/[\u200B-\u200F\u202A-\u202E\u2060\uFEFF]/g,'').replace(/\u00A0/g,' ').replace(/[^\x20-\x7E\r\n]/g,' ').replace(/https?\s*:\s*\/\s*\//gi,'http://');
+  var mM=clean.match(/(?:^|[^0-9A-Fa-f])([0-9A-Fa-f]{2}(?:[:\-\s][0-9A-Fa-f]{2}){5})(?:$|[^0-9A-Fa-f])/);
+  var mac=mM?mM[1].trim().replace(/[\s-]+/g,':').toUpperCase():'';
+  var noMac=mM?clean.replace(mM[1],' '):clean;
+  var uM=noMac.match(/https?:\/\/[^\s"'<>\]\)]+/i);
+  var url=uM?uM[0].trim():'';
+  if(!url){
+    var hM=noMac.match(/(?:(?:host|url|portale|portal|server|link|indirizzo|dns)\s*[:=\-]?\s*)?((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,15}(?:\s*:\s*\d{2,5})?(?:\/[^\s"'<>\]\)]*)?|\b(?:\d{1,3}\.){3}\d{1,3}(?:\s*:\s*\d{2,5})?(?:\/[^\s"'<>\]\)]*)?)/i);
+    if(hM&&hM[1]) url='http://'+hM[1].replace(/\s+/g,'').trim();
+  }
+  url=url.replace(/[),.;]+$/,'').replace(/\/+$/,'');
+  var um=clean.match(/\b(?:user(?:name)?|usr|utente|login)\s*[:=\-]\s*([^\s\r\n"'<>]+)/i);
+  var pm=clean.match(/\b(?:pass(?:word)?|pwd|pw|chiave)\s*[:=\-]\s*([^\s\r\n"'<>]+)/i);
+  var snM=clean.match(/\b(?:sn|serial(?:\s*number)?|seriale)\s*[:=\-]?\s*([A-Z0-9]{6,32})\b/i);
+  var d1M=clean.match(/\b(?:device[_\s-]?id1?|id1|dev1)\s*[:=\-]?\s*([A-Fa-f0-9]{12,64})\b/i);
+  var user=um?um[1].trim():'', pass=pm?pm[1].trim():'', host=url, type='M3U Direct', ua='VLC/3.0.18 LibVLC';
+  if(url){
+    try{
+      var u=new URL(url); host=u.origin;
+      if(u.searchParams.get('username')) user=u.searchParams.get('username').trim();
+      if(u.searchParams.get('password')) pass=u.searchParams.get('password').trim();
+    }catch(e){}
+  }
+  if(mac){type='Portale Stalker / MAC';ua='Model: MAG250; Link: WiFi';}
+  else if(user&&pass){type='Xtream Codes API';ua='IPTVSmartersPro';}
+  var nm=(host.replace(/^https?:\/\//,'').split(':')[0]||'Lista_TV')+(mac?'_'+mac.slice(-5).replace(':',''):(user?'_'+user:''));
+  lastExtracted={id:'pl_'+Date.now(),name:nm,type:mac?'stalker':(user?'xtream':'m3u'),url:mac?host:(user?host:url),mac:mac,sn:snM?snM[1].trim():'',deviceId:d1M?d1M[1].trim():'',username:user,password:pass,userAgent:ua};
   document.getElementById('eType').textContent=type; document.getElementById('eHost').textContent=host||'-';
   document.getElementById('eCred').textContent=mac?('MAC: '+mac):(user?('User: '+user+' | Pass: '+pass):'Accesso Diretto');
   document.getElementById('eUa').textContent=ua; document.getElementById('eName').textContent=nm;
-  document.getElementById('eExp').textContent=user?'Verifica API...':'Pronta al caricamento';
+  document.getElementById('eExp').textContent=(user||mac)?'Verifica su TV Box...':'Pronta al caricamento';
   document.getElementById('extBox').style.display='block';
-  if(user&&pass&&host){ try{ var r=await fetch(host+'/player_api.php?username='+encodeURIComponent(user)+'&password='+encodeURIComponent(pass)); if(r.ok){ var j=await r.json(),ui=j.user_info||{}; var d=ui.exp_date?new Date(parseInt(ui.exp_date,10)*1000).toLocaleDateString('it-IT'):'Illimitata'; document.getElementById('eExp').textContent=(ui.status||'OK')+' • Scad: '+d+' • Conn: '+(ui.active_cons||0)+'/'+(ui.max_connections||1); } }catch(e){ document.getElementById('eExp').textContent='Server protetto CORS (verifica completa sul TV Box)'; } }
+  var b=(typeof getBase==='function'?getBase():'');
+  if(b){
+    try{
+      var rc=await fetch(b+'/api/check_mac',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:lastExtracted.url,mac:mac,username:user,password:pass,sn:lastExtracted.sn,deviceId:lastExtracted.deviceId})});
+      if(rc.ok){
+        var jc=await rc.json();
+        if(jc.status!=='error'){
+          document.getElementById('eExp').textContent=(jc.accountStatus||'Attivo')+' • Scad: '+(jc.expiry||'-')+' • Live: '+(jc.channelsCount||0)+' | VOD: '+(jc.moviesCount||0);
+          return lastExtracted;
+        }
+      }
+    }catch(_){}
+  }
+  if(user&&pass&&host){ try{ var r=await fetch(host+'/player_api.php?username='+encodeURIComponent(user)+'&password='+encodeURIComponent(pass)); if(r.ok){ var j=await r.json(),ui=j.user_info||{}; var d=ui.exp_date?new Date(parseInt(ui.exp_date,10)*1000).toLocaleDateString('it-IT'):'Illimitata'; document.getElementById('eExp').textContent=(ui.status||'OK')+' • Scad: '+d+' • Conn: '+(ui.active_cons||0)+'/'+(ui.max_connections||1); } }catch(e){ document.getElementById('eExp').textContent='Inserisci IP TV Box per verifica completa'; } }
   return lastExtracted;
 }
 async function sendExtractedToBox(){
@@ -123,4 +202,97 @@ async function deleteAllPl(){
   loadBoxPlaylists();
 }
 async function actPl(id){ var b=getBase(); if(!b) return; await fetch(b+'/api/activate_playlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:id})}); alert('Lista attivata sul TV Box!'); }
-</script><script src="site.js?v=20261216d"></script></body></html>
+</script><script src="site.js?v=20261216d"></script><script>
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    var inp=document.getElementById('boxIp'); if(!inp) return;
+    var bp=new URLSearchParams(location.search).get('box');
+    if(bp){ inp.value=bp.replace(/^https?:\/\//,'').trim(); }
+    else if(!inp.value){
+      var devs=JSON.parse(localStorage.getItem('tvbox_devs')||'[]');
+      var lan=devs.find(function(x){return x&&x.ip;});
+      if(lan) inp.value=lan.ip;
+    }
+    if(inp.value && typeof connectToolBoxLan==='function') connectToolBoxLan(true);
+  }catch(_){}
+});
+</script>
+<script>
+async function connectToolBoxLan(silent){
+  var inp=document.getElementById('boxIp'), badge=document.getElementById('tlConnBadge');
+  if(!inp) return false;
+  var raw=(inp.value||'').trim().replace(/^https?:\/\//i,'').replace(/\/.*$/,'');
+  if(!raw){ if(!silent) alert('Inserisci IP e Porta del TV Box (es. 192.168.1.86:8898)'); return false; }
+  if(raw.indexOf(':')===-1) raw+=':8898';
+  inp.value=raw;
+  if(badge){ badge.style.background='rgba(56,189,248,0.16)'; badge.style.color='#7DD3FC'; badge.textContent='⏳ Connessione...'; }
+  try{
+    var ctrl=new AbortController(); setTimeout(function(){ctrl.abort();},3500);
+    var r=await fetch('http://'+raw+'/api/state',{signal:ctrl.signal});
+    if(!r.ok) throw 0;
+    var st=await r.json();
+    try{
+      var a=JSON.parse(localStorage.getItem('tvbox_devs')||'[]').filter(function(x){return x&&x.ip!==raw;});
+      a.unshift({id:'d_lan_auto',name:(st.deviceName||'TV Box')+' ('+raw+')',mode:'lan',ip:raw,mac:st.mac||'',pin:st.pin||''});
+      localStorage.setItem('tvbox_devs',JSON.stringify(a));
+    }catch(_){}
+    if(badge){ badge.style.background='rgba(34,197,94,0.18)'; badge.style.color='#4ADE80'; badge.style.borderColor='rgba(34,197,94,0.4)'; badge.textContent='🟢 Connesso: '+(st.deviceName||'TV Box')+' ('+raw+')'; }
+    if(typeof loadBoxPlaylists==='function') loadBoxPlaylists();
+    return true;
+  }catch(_){
+    if(badge){ badge.style.background='rgba(248,113,113,0.14)'; badge.style.color='#FCA5A5'; badge.style.borderColor='rgba(248,113,113,0.35)'; badge.textContent='🔴 Non raggiungibile ('+raw+') — Apri il Player sulla TV'; }
+    if(!silent) alert('TV Box '+raw+' non raggiungibile. Apri TvBox Total Player sulla TV (o usa Invio Remoto MAC+PIN se è spento).');
+    return false;
+  }
+}
+async function autoScanToolBoxLan(){
+  var badge=document.getElementById('tlConnBadge'), inp=document.getElementById('boxIp'), sel=document.getElementById('tlFoundBoxes');
+  if(badge){ badge.style.background='rgba(56,189,248,0.16)'; badge.style.color='#7DD3FC'; badge.textContent='📡 Ricerca TV Box in corso...'; }
+  var nets=['192.168.1.','192.168.0.'], foundList=[];
+  if(inp && /^(\d+\.\d+\.\d+\.)/.test(inp.value.trim())){
+    var pfx=inp.value.trim().match(/^(\d+\.\d+\.\d+\.)/)[1];
+    if(nets.indexOf(pfx)===-1) nets.unshift(pfx);
+  }
+  for(var n=0;n<nets.length&&!foundList.length;n++){
+    for(var s=1;s<=254;s+=42){
+      var b=[];
+      for(var i=s;i<s+42&&i<=254;i++){
+        (function(ip){
+          b.push(new Promise(function(res){
+            var c=new AbortController(); setTimeout(function(){c.abort();},900);
+            fetch('http://'+ip+':8898/api/state',{signal:c.signal}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j)foundList.push({ip:ip+':8898',name:(j.deviceName||'TV Box')});res();}).catch(function(){res();});
+          }));
+        })(nets[n]+i);
+      }
+      await Promise.all(b);
+    }
+  }
+  if(foundList.length){
+    if(sel && foundList.length>1){
+      sel.innerHTML=foundList.map(function(d){return '<option value="'+d.ip+'">📺 '+d.name+' ('+d.ip+')</option>';}).join('');
+      sel.style.display='inline-block';
+    } else if(sel){ sel.style.display='none'; }
+    if(inp) inp.value=foundList[0].ip;
+    await connectToolBoxLan(false);
+  } else {
+    if(badge){ badge.style.background='rgba(248,113,113,0.14)'; badge.style.color='#FCA5A5'; badge.textContent='🔴 Nessun TV Box trovato'; }
+    alert('Nessun TV Box trovato in LAN. Assicurati che l\'app sia aperta sulla TV o usa Invio Remoto MAC+PIN.');
+  }
+}
+async function sendExtractedCloud(){
+  var obj=(typeof lastExtracted!=='undefined'&&lastExtracted) || await extractHiddenData();
+  if(!obj||!obj.url) return;
+  var mac=(document.getElementById('tlRemMac').value||'').trim().toUpperCase();
+  var pin=(document.getElementById('tlRemPin').value||'').trim();
+  if(!mac||!pin) return alert('Inserisci MAC e PIN del TV Box (li trovi in Impostazioni -> Controllo Remoto sul Player).');
+  var raw='tvboxtotal_'+mac+'_'+pin, h=2166136261>>>0;
+  for(var i=0;i<raw.length;i++){h^=raw.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}
+  var topic='tvbox_'+mac.replace(/[^A-Z0-9]/g,'')+'_'+h.toString(16);
+  try{
+    var r=await fetch('https://ntfy.sh,{method:'POST',body:JSON.stringify(Object.assign({type:'add_playlist'},obj))});
+    if(r.ok) alert('☁️ Lista inviata in coda remota! Appena accendi il TV Box verrà installata automaticamente.');
+    else alert('Errore invio remoto: '+r.status);
+  }catch(_){ alert('Errore di rete durante l\'invio remoto.'); }
+}
+</script>
+</body></html>
