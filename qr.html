@@ -33,7 +33,7 @@
     <label style="display:block;font-size:12.5px;color:#94A3B8;font-weight:700;margin-bottom:5px">Indirizzo TV Box (IP:Porta)</label>
     <input type="text" id="qrBoxIp" class="qr-inp" placeholder="es. 192.168.1.86:8898">
 
-    <div style="font-size:13px;font-weight:800;color:#CBD5E1;margin:8px 0">Scegli il formato della tua lista:</div>
+    <label style="display:block;font-size:12.5px;color:#94A3B8;font-weight:700;margin-bottom:5px">Nome Lista (opzionale)</label><input type="text" id="qrListName" class="qr-inp" placeholder="es. Lista TV Casa"><div style="font-size:13px;font-weight:800;color:#CBD5E1;margin:8px 0">Scegli il formato della tua lista:</div>
     <div class="qr-tabs">
       <button type="button" class="qr-tab act" id="tabM3u" onclick="selQrTab('m3u')"><span>🔗 Link M3U / M3U8</span><span>▼</span></button>
       <button type="button" class="qr-tab" id="tabXt" onclick="selQrTab('xt')"><span>👤 Xtream Codes (Host / User / Pass)</span><span>▼</span></button>
@@ -94,25 +94,25 @@ async function sendQrPlaylist(){
   var rawIp = cleanStr(document.getElementById('qrBoxIp').value).replace(/^https?:\/\//i,'').replace(/\/.*$/,'');
   if(!rawIp) return alert('Inserisci IP e Porta del TV Box (es. 192.168.1.86:8898)');
   if(rawIp.indexOf(':')===-1) rawIp += ':8898';
-  var payload = { id: 'pl_'+Date.now() };
+  var customNm = cleanStr(document.getElementById('qrListName').value); var payload = { id: 'pl_'+Date.now() };
   if(_qrMode==='m3u'){
     var u = cleanStr(document.getElementById('inM3u').value);
     if(!u) return alert('Incolla prima il link M3U!');
     if(!/^https?:\/\//i.test(u)) u = 'http://'+u;
-    payload.type='m3u'; payload.url=u; payload.name='Lista_M3U';
+    payload.type='m3u'; payload.url=u; payload.name=customNm||'Lista_M3U';
   } else if(_qrMode==='xt'){
     var h = cleanStr(document.getElementById('inXtHost').value);
     var us = cleanStr(document.getElementById('inXtUser').value);
     var pw = cleanStr(document.getElementById('inXtPass').value);
     if(!h||!us||!pw) return alert('Compila Server Host, Username e Password!');
     if(!/^https?:\/\//i.test(h)) h = 'http://'+h;
-    payload.type='xtream'; payload.url=h.replace(/\/+$/,''); payload.username=us; payload.password=pw; payload.name='Xtream_'+us;
+    payload.type='xtream'; payload.url=h.replace(/\/+$/,''); payload.username=us; payload.password=pw; payload.name=customNm||('Xtream_'+us);
   } else {
     var mu = cleanStr(document.getElementById('inMacUrl').value);
     var ma = cleanStr(document.getElementById('inMacAddr').value).replace(/[\s-]+/g,':').toUpperCase();
     if(!mu||!ma) return alert('Compila URL Portale e Indirizzo MAC!');
     if(!/^https?:\/\//i.test(mu)) mu = 'http://'+mu;
-    payload.type='stalker'; payload.url=mu.replace(/\/+$/,''); payload.mac=ma; payload.name='MAC_'+ma.slice(-5).replace(':','');
+    payload.type='stalker'; payload.url=mu.replace(/\/+$/,''); payload.mac=ma; payload.name=customNm||('MAC_'+ma.slice(-5).replace(':',''));
   }
   var st = document.getElementById('qrStatus');
   st.style.color='#38BDF8'; st.textContent='⏳ Invio lista al TV Box in corso...';
