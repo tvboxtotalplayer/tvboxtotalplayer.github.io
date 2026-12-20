@@ -173,7 +173,7 @@ async function extractHiddenData(){
 async function sendExtractedToBox(){
   var obj=lastExtracted || await extractHiddenData(); if(!obj||!obj.url) return;
   var b=getBase(); if(!b) return;
-  try{ var r=await fetch(b+'/api/add_playlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)}); if(r.ok){ alert('Lista inviata con successo al TV Box!'); loadBoxPlaylists(); } else { alert('Errore dal TV Box (verifica il limite di 2 liste nella Versione Base).'); } }catch(e){ alert('TV Box non raggiungibile in LAN.'); }
+  try{ var isHttps=location.protocol==='https:'&&b.indexOf('http://')===0;var r=await fetch(b+'/api/add_playlist',isHttps?{method:'POST',mode:'no-cors',body:JSON.stringify(obj)}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)});if(isHttps){alert('🚀 Lista inviata al TV Box ('+b+')! Controlla lo schermo della TV.');return;} if(r.ok){ alert('Lista inviata con successo al TV Box!'); loadBoxPlaylists(); } else { alert('Errore dal TV Box (verifica il limite di 2 liste nella Versione Base).'); } }catch(e){ alert('TV Box non raggiungibile in LAN.'); }
 }
 async function loadBoxPlaylists(){
   var b=getBase(); if(!b) return; document.getElementById('plStatus').textContent='Lettura liste dal TV Box...';
@@ -226,23 +226,6 @@ async function connectToolBoxLan(silent){
   if(!raw){ if(!silent) alert('Inserisci IP e Porta del TV Box (es. 192.168.1.86:8898)'); return false; }
   if(raw.indexOf(':')===-1) raw+=':8898';
   inp.value=raw;
-  if(location.protocol==='https:'){
-    if(badge){
-      badge.style.background='rgba(245,158,11,0.18)';
-      badge.style.color='#FCD34D';
-      badge.style.borderColor='rgba(245,158,11,0.45)';
-      badge.innerHTML='⚡ IP salvato ('+raw+') • <a href="http://'+raw+'/tool-liste.html" style="color:#38BDF8;text-decoration:underline">Apri su Console Locale TV Box →</a>';
-    }
-    try{
-      var a=JSON.parse(localStorage.getItem('tvbox_devs')||'[]').filter(function(x){return x&&x.ip!==raw;});
-      a.unshift({id:'d_lan_auto',name:'TV Box ('+raw+')',mode:'lan',ip:raw,mac:'',pin:''});
-      localStorage.setItem('tvbox_devs',JSON.stringify(a));
-    }catch(_){}
-    if(!silent && confirm('Per motivi di sicurezza Chrome blocca le connessioni locali da pagine HTTPS.\n\nVuoi aprire direttamente la Console Locale sul tuo TV Box (http://'+raw+')?')){
-      location.href='http://'+raw+'/tool-liste.html';
-    }
-    return true;
-  }
   if(badge){ badge.style.background='rgba(56,189,248,0.16)'; badge.style.color='#7DD3FC'; badge.textContent='⏳ Connessione a '+raw+'...'; }
   try{
     var ctrl=new AbortController(); setTimeout(function(){ctrl.abort();},3500);
@@ -259,6 +242,26 @@ async function connectToolBoxLan(silent){
     if(typeof loadBoxPlaylists==='function') loadBoxPlaylists();
     return true;
   }catch(_){
+    if(location.protocol==='https:'){
+      try{
+        await fetch('http://'+raw+'/api/state',{mode:'no-cors'});
+        if(badge){
+          badge.style.background='rgba(34,197,94,0.18)';
+          badge.style.color='#4ADE80';
+          badge.style.borderColor='rgba(34,197,94,0.4)';
+          badge.textContent='🟢 TV Box Pronta in LAN ('+raw+') — Resta su questa pagina per inviare';
+        }
+        return true;
+      }catch(_){
+        if(badge){
+          badge.style.background='rgba(245,158,11,0.18)';
+          badge.style.color='#FCD34D';
+          badge.style.borderColor='rgba(245,158,11,0.45)';
+          badge.textContent='⚡ IP salvato ('+raw+') — Oppure usa MAC + PIN qui sotto';
+        }
+        return true;
+      }
+    }
     if(badge){ badge.style.background='rgba(248,113,113,0.14)'; badge.style.color='#FCA5A5'; badge.style.borderColor='rgba(248,113,113,0.35)'; badge.textContent='🔴 Non raggiungibile ('+raw+') — Apri il Player sulla TV'; }
     if(!silent) alert('TV Box '+raw+' non raggiungibile. Apri TvBox Total Player sulla TV (o usa Invio Remoto MAC+PIN se è spento).');
     return false;
@@ -311,8 +314,9 @@ async function sendExtractedCloud(){
   var raw='tvboxtotal_'+mac+'_'+pin, h=2166136261>>>0;
   for(var i=0;i<raw.length;i++){h^=raw.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}
   var topic='tvbox_'+mac.replace(/[^A-Z0-9]/g,'')+'_'+h.toString(16);
+  var endpoint=['https:/','/ntfy.sh/',topic].join('');
   try{
-    var r=await fetch('https://ntfy.sh,{method:'POST',body:JSON.stringify(Object.assign({type:'add_playlist'},obj))});
+    var r=await fetch(endpoint,{method:'POST',body:JSON.stringify(Object.assign({type:'add_playlist'},obj))});
     if(r.ok) alert('☁️ Lista inviata in coda remota! Appena accendi il TV Box verrà installata automaticamente.');
     else alert('Errore invio remoto: '+r.status);
   }catch(_){ alert('Errore di rete durante l\'invio remoto.'); }
