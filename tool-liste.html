@@ -15,15 +15,15 @@
     </div>
     <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px">Apri <b>TvBox Total Player</b> sulla TV (in alto vedi <b>IP:Porta</b>). Se hai più TV Box in casa, premi <b>Cerca in Rete</b> per sceglierli dal menu:</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
-      <input type="text" id="boxIp" placeholder="IP TV Box (es. 192.168.1.86:8898)" style="max-width:250px;background:#050B16;color:#F1F5F9;border:1.5px solid rgba(56,189,248,0.4)">
+      <input type="text" id="boxIp" placeholder="IP TV Box (es. 192.168.1.86:8898)" style="max-width:250px;background:#050B16!important;color:#F1F5F9!important;border:1.5px solid rgba(56,189,248,0.4)!important">
       <select id="tlFoundBoxes" style="display:none;background:#050B16;color:#4ADE80;border:1.5px solid #22C55E;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700" onchange="if(this.value){document.getElementById('boxIp').value=this.value;connectToolBoxLan(false);}"></select>
       <button type="button" class="btn-gold" onclick="connectToolBoxLan(false)">🔗 Connetti</button>
       <button type="button" class="btn-ghost" onclick="autoScanToolBoxLan()">📡 Cerca in Rete</button>
     </div>
     <details style="font-size:12.5px;color:#94A3B8;margin-top:4px"><summary style="cursor:pointer;color:#38BDF8;font-weight:700">☁️ TV Box spento o fuori casa? Usa MAC + PIN (Invio Remoto)</summary>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-        <input type="text" id="tlRemMac" placeholder="MAC TV Box (es. AA:BB:CC:11:22:33)" style="max-width:220px;background:#050B16;color:#F1F5F9;border:1px solid rgba(56,189,248,0.3)">
-        <input type="text" id="tlRemPin" placeholder="PIN (4 cifre)" style="max-width:130px;background:#050B16;color:#F1F5F9;border:1px solid rgba(56,189,248,0.3)">
+        <input type="text" id="tlRemMac" placeholder="MAC TV Box (es. AA:BB:CC:11:22:33)" style="max-width:220px;background:#050B16!important;color:#F1F5F9!important;border:1px solid rgba(56,189,248,0.3)!important">
+        <input type="text" id="tlRemPin" placeholder="PIN (4 cifre)" style="max-width:130px;background:#050B16!important;color:#F1F5F9!important;border:1px solid rgba(56,189,248,0.3)!important">
         <button type="button" class="btn-ghost" onclick="sendExtractedCloud()">☁️ Invia in Remoto</button>
       </div>
     </details>
@@ -299,7 +299,8 @@ async function autoScanToolBoxLan(){
       sel.style.display='inline-block';
     } else if(sel){ sel.style.display='none'; }
     if(inp) inp.value=foundList[0].ip;
-    await connectToolBoxLan(false);
+    if(badge){ badge.style.background='rgba(34,197,94,0.18)'; badge.style.color='#4ADE80'; badge.style.borderColor='rgba(34,197,94,0.4)'; badge.textContent='🟢 Connesso: '+foundList[0].name+' ('+foundList[0].ip+')'; }
+    try{var a2=JSON.parse(localStorage.getItem('tvbox_devs')||'[]').filter(function(x){return x&&x.ip!==foundList[0].ip;});a2.unshift({id:'d_lan_auto',name:foundList[0].name+' ('+foundList[0].ip+')',mode:'lan',ip:foundList[0].ip,mac:'',pin:''});localStorage.setItem('tvbox_devs',JSON.stringify(a2));}catch(_){}if(typeof loadBoxPlaylists==='function')loadBoxPlaylists();
   } else {
     if(badge){ badge.style.background='rgba(248,113,113,0.14)'; badge.style.color='#FCA5A5'; badge.textContent='🔴 Nessun TV Box trovato'; }
     alert('Nessun TV Box trovato in LAN. Assicurati che l\'app sia aperta sulla TV o usa Invio Remoto MAC+PIN.');
