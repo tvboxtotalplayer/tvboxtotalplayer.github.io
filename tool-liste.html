@@ -221,20 +221,39 @@ document.addEventListener('DOMContentLoaded',function(){
 async function connectToolBoxLan(silent){
   var inp=document.getElementById('boxIp'), badge=document.getElementById('tlConnBadge');
   if(!inp) return false;
+  if(!inp.value.trim() && location.port==='8898') inp.value=location.host;
   var raw=(inp.value||'').trim().replace(/^https?:\/\//i,'').replace(/\/.*$/,'');
   if(!raw){ if(!silent) alert('Inserisci IP e Porta del TV Box (es. 192.168.1.86:8898)'); return false; }
   if(raw.indexOf(':')===-1) raw+=':8898';
   inp.value=raw;
-  if(badge){ badge.style.background='rgba(56,189,248,0.16)'; badge.style.color='#7DD3FC'; badge.textContent='⏳ Connessione...'; }
+  if(location.protocol==='https:'){
+    if(badge){
+      badge.style.background='rgba(245,158,11,0.18)';
+      badge.style.color='#FCD34D';
+      badge.style.borderColor='rgba(245,158,11,0.45)';
+      badge.innerHTML='⚡ IP salvato ('+raw+') • <a href="http://'+raw+'/tool-liste.html" style="color:#38BDF8;text-decoration:underline">Apri su Console Locale TV Box →</a>';
+    }
+    try{
+      var a=JSON.parse(localStorage.getItem('tvbox_devs')||'[]').filter(function(x){return x&&x.ip!==raw;});
+      a.unshift({id:'d_lan_auto',name:'TV Box ('+raw+')',mode:'lan',ip:raw,mac:'',pin:''});
+      localStorage.setItem('tvbox_devs',JSON.stringify(a));
+    }catch(_){}
+    if(!silent && confirm('Per motivi di sicurezza Chrome blocca le connessioni locali da pagine HTTPS.\n\nVuoi aprire direttamente la Console Locale sul tuo TV Box (http://'+raw+')?')){
+      location.href='http://'+raw+'/tool-liste.html';
+    }
+    return true;
+  }
+  if(badge){ badge.style.background='rgba(56,189,248,0.16)'; badge.style.color='#7DD3FC'; badge.textContent='⏳ Connessione a '+raw+'...'; }
   try{
     var ctrl=new AbortController(); setTimeout(function(){ctrl.abort();},3500);
-    var r=await fetch('http://'+raw+'/api/state',{signal:ctrl.signal});
+    var target=(location.port==='8898' && location.host===raw)?'/api/state':('http://'+raw+'/api/state');
+    var r=await fetch(target,{signal:ctrl.signal});
     if(!r.ok) throw 0;
     var st=await r.json();
     try{
-      var a=JSON.parse(localStorage.getItem('tvbox_devs')||'[]').filter(function(x){return x&&x.ip!==raw;});
-      a.unshift({id:'d_lan_auto',name:(st.deviceName||'TV Box')+' ('+raw+')',mode:'lan',ip:raw,mac:st.mac||'',pin:st.pin||''});
-      localStorage.setItem('tvbox_devs',JSON.stringify(a));
+      var a2=JSON.parse(localStorage.getItem('tvbox_devs')||'[]').filter(function(x){return x&&x.ip!==raw;});
+      a2.unshift({id:'d_lan_auto',name:(st.deviceName||'TV Box')+' ('+raw+')',mode:'lan',ip:raw,mac:st.mac||'',pin:st.pin||''});
+      localStorage.setItem('tvbox_devs',JSON.stringify(a2));
     }catch(_){}
     if(badge){ badge.style.background='rgba(34,197,94,0.18)'; badge.style.color='#4ADE80'; badge.style.borderColor='rgba(34,197,94,0.4)'; badge.textContent='🟢 Connesso: '+(st.deviceName||'TV Box')+' ('+raw+')'; }
     if(typeof loadBoxPlaylists==='function') loadBoxPlaylists();
@@ -247,6 +266,10 @@ async function connectToolBoxLan(silent){
 }
 async function autoScanToolBoxLan(){
   var badge=document.getElementById('tlConnBadge'), inp=document.getElementById('boxIp'), sel=document.getElementById('tlFoundBoxes');
+  if(location.protocol==='https:'){
+    alert('La scansione automatica LAN funziona solo da pagina HTTP locale. Inserisci IP e Porta del TV Box (es. 192.168.1.86:8898) e premi Connetti.');
+    return;
+  }
   if(badge){ badge.style.background='rgba(56,189,248,0.16)'; badge.style.color='#7DD3FC'; badge.textContent='📡 Ricerca TV Box in corso...'; }
   var nets=['192.168.1.','192.168.0.'], foundList=[];
   if(inp && /^(\d+\.\d+\.\d+\.)/.test(inp.value.trim())){
