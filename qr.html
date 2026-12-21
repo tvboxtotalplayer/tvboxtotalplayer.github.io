@@ -79,7 +79,7 @@
   </div>
 
   <div class="ad-slot" style="margin:12px 0">Spazio Banner Sponsorizzato 2 - TvBox Total Player</div>
-  <div style="text-align:center;margin-top:8px"><a href="tool-liste.html" style="color:#38BDF8;font-size:13px;font-weight:700;text-decoration:none">Apri Console Strumenti Completa →</a></div>
+  <div style="text-align:center;margin-top:8px"><a href="tool-liste.html" style="color:#38BDF8;font-size:13px;font-weight:700;text-decoration:none">Apri Console Strumenti Completa →</a> &nbsp;•&nbsp; <a href="totalqr.html" style="color:#E2B15B">Info App Companion TotalQR</a></div>
 </div>
 
 <script>
@@ -153,5 +153,177 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 </script>
 <script src="site.js?v=20261216d"></script>
+
+<script>
+(function(){
+  var T = {
+    it: {
+      h1: "Invia Lista al TV Box",
+      lblIp: "Indirizzo TV Box (IP:Porta)",
+      lblName: "Nome Lista (opzionale)",
+      phName: "es. Lista TV Casa",
+      fmt: "Scegli il formato della tua lista:",
+      m3u: "🔗 Link M3U / M3U8",
+      xt: "👤 Xtream Codes (Host / User / Pass)",
+      mac: "📺 Portale MAC / Stalker",
+      phM3u: "Incolla qui il link http://.../lista.m3u",
+      phHost: "Server Host (es. http://tv.com:8080)",
+      phUser: "Username",
+      phPass: "Password",
+      phMacUrl: "URL Portale (es. http://portale.com)",
+      phMacAddr: "Indirizzo MAC (es. 00:1A:79:XX:XX:XX)",
+      send: "🚀 Invia Lista al TV Box",
+      appTitle: "Scarica l'App TotalQR",
+      appSub: "Incolla la lista, inquadra la TV e carica in 1 secondo",
+      play: "▶️ Google Play Store (Android)",
+      apple: "🍎 Apple App Store (iPhone / iPad)",
+      apk: "⬇️ Download Diretto APK (Android)",
+      soon: "In arrivo",
+      console: "Apri Console Strumenti Completa →</a> &nbsp;•&nbsp; <a href="totalqr.html" style="color:#E2B15B">Info App Companion TotalQR"
+    },
+    en: {
+      h1: "Send Playlist to TV Box",
+      lblIp: "TV Box Address (IP:Port)",
+      lblName: "Playlist Name (optional)",
+      phName: "e.g. Home TV List",
+      fmt: "Choose your playlist format:",
+      m3u: "🔗 M3U / M3U8 Link",
+      xt: "👤 Xtream Codes (Host / User / Pass)",
+      mac: "📺 MAC / Stalker Portal",
+      phM3u: "Paste link http://.../playlist.m3u here",
+      phHost: "Server Host (e.g. http://tv.com:8080)",
+      phUser: "Username",
+      phPass: "Password",
+      phMacUrl: "Portal URL (e.g. http://portal.com)",
+      phMacAddr: "MAC Address (e.g. 00:1A:79:XX:XX:XX)",
+      send: "🚀 Send Playlist to TV Box",
+      appTitle: "Download TotalQR App",
+      appSub: "Paste your list, scan the TV QR and load in 1 second",
+      play: "▶️ Google Play Store (Android)",
+      apple: "🍎 Apple App Store (iPhone / iPad)",
+      apk: "⬇️ Direct APK Download (Android)",
+      soon: "Coming soon",
+      console: "Open Full Tools Console →"
+    },
+    es: {
+      h1: "Enviar Lista al TV Box",
+      lblIp: "Dirección TV Box (IP:Puerto)",
+      lblName: "Nombre de Lista (opcional)",
+      phName: "ej. Lista TV Casa",
+      fmt: "Elige el formato de tu lista:",
+      m3u: "🔗 Enlace M3U / M3U8",
+      xt: "👤 Xtream Codes (Host / User / Pass)",
+      mac: "📺 Portal MAC / Stalker",
+      phM3u: "Pega aquí el enlace http://.../lista.m3u",
+      phHost: "Servidor Host (ej. http://tv.com:8080)",
+      phUser: "Usuario",
+      phPass: "Contraseña",
+      phMacUrl: "URL Portal (ej. http://portal.com)",
+      phMacAddr: "Dirección MAC (ej. 00:1A:79:XX:XX:XX)",
+      send: "🚀 Enviar Lista al TV Box",
+      appTitle: "Descarga la App TotalQR",
+      appSub: "Pega la lista, escanea la TV y carga en 1 segundo",
+      play: "▶️ Google Play Store (Android)",
+      apple: "🍎 Apple App Store (iPhone / iPad)",
+      apk: "⬇️ Descarga Directa APK (Android)",
+      soon: "Próximamente",
+      console: "Abrir Consola Completa →"
+    },
+    fr: {
+      h1: "Envoyer la Liste au TV Box",
+      lblIp: "Adresse TV Box (IP:Port)",
+      lblName: "Nom de la Liste (optionnel)",
+      phName: "ex. Liste TV Maison",
+      fmt: "Choisissez le format de votre liste :",
+      m3u: "🔗 Lien M3U / M3U8",
+      xt: "👤 Xtream Codes (Hôte / Identifiant / Mot de passe)",
+      mac: "📺 Portail MAC / Stalker",
+      phM3u: "Collez ici le lien http://.../liste.m3u",
+      phHost: "Serveur Hôte (ex. http://tv.com:8080)",
+      phUser: "Nom d'utilisateur",
+      phPass: "Mot de passe",
+      phMacUrl: "URL Portail (ex. http://portail.com)",
+      phMacAddr: "Adresse MAC (ex. 00:1A:79:XX:XX:XX)",
+      send: "🚀 Envoyer au TV Box",
+      appTitle: "Télécharger l'App TotalQR",
+      appSub: "Collez la liste, scannez la TV et chargez en 1 seconde",
+      play: "▶️ Google Play Store (Android)",
+      apple: "🍎 Apple App Store (iPhone / iPad)",
+      apk: "⬇️ Téléchargement Direct APK (Android)",
+      soon: "Bientôt",
+      console: "Ouvrir la Console Complète →"
+    },
+    de: {
+      h1: "Liste an TV Box senden",
+      lblIp: "TV Box Adresse (IP:Port)",
+      lblName: "Listenname (optional)",
+      phName: "z.B. Wohnzimmer TV",
+      fmt: "Format Ihrer Liste wählen:",
+      m3u: "🔗 M3U / M3U8 Link",
+      xt: "👤 Xtream Codes (Host / User / Pass)",
+      mac: "📺 MAC / Stalker Portal",
+      phM3u: "Link http://.../liste.m3u hier einfügen",
+      phHost: "Server Host (z.B. http://tv.com:8080)",
+      phUser: "Benutzername",
+      phPass: "Passwort",
+      phMacUrl: "Portal URL (z.B. http://portal.com)",
+      phMacAddr: "MAC-Adresse (z.B. 00:1A:79:XX:XX:XX)",
+      send: "🚀 An TV Box senden",
+      appTitle: "TotalQR App herunterladen",
+      appSub: "Liste einfügen, TV-QR scannen und in 1 Sekunde laden",
+      play: "▶️ Google Play Store (Android)",
+      apple: "🍎 Apple App Store (iPhone / iPad)",
+      apk: "⬇️ Direkter APK-Download (Android)",
+      soon: "Demnächst",
+      console: "Vollständige Konsole öffnen →"
+    },
+    pt: {
+      h1: "Enviar Lista para TV Box",
+      lblIp: "Endereço TV Box (IP:Porta)",
+      lblName: "Nome da Lista (opcional)",
+      phName: "ex. Lista TV Casa",
+      fmt: "Escolha o formato da sua lista:",
+      m3u: "🔗 Link M3U / M3U8",
+      xt: "👤 Xtream Codes (Host / Usuário / Senha)",
+      mac: "📺 Portal MAC / Stalker",
+      phM3u: "Cole aqui o link http://.../lista.m3u",
+      phHost: "Servidor Host (ex. http://tv.com:8080)",
+      phUser: "Usuário",
+      phPass: "Senha",
+      phMacUrl: "URL Portal (ex. http://portal.com)",
+      phMacAddr: "Endereço MAC (ex. 00:1A:79:XX:XX:XX)",
+      send: "🚀 Enviar Lista para TV Box",
+      appTitle: "Baixar o App TotalQR",
+      appSub: "Cole a lista, escaneie a TV e carregue em 1 segundo",
+      play: "▶️ Google Play Store (Android)",
+      apple: "🍎 Apple App Store (iPhone / iPad)",
+      apk: "⬇️ Download Direto APK (Android)",
+      soon: "Em breve",
+      console: "Abrir Console Completo →"
+    }
+  };
+  var navLang = ((navigator.language || navigator.userLanguage || 'en').slice(0,2)).toLowerCase();
+  var L = T[navLang] || T.en;
+  document.documentElement.lang = T[navLang] ? navLang : 'en';
+  document.addEventListener('DOMContentLoaded', function(){
+    var h1 = document.querySelector('.qr-head h1'); if(h1) h1.textContent = L.h1;
+    var lbls = document.querySelectorAll('.qr-card label');
+    if(lbls[0]) lbls[0].textContent = L.lblIp;
+    if(lbls[1]) lbls[1].textContent = L.lblName;
+    var ln = document.getElementById('qrListName'); if(ln) ln.placeholder = L.phName;
+    var m3 = document.querySelector('#tabM3u span'); if(m3) m3.textContent = L.m3u;
+    var xt = document.querySelector('#tabXt span'); if(xt) xt.textContent = L.xt;
+    var mc = document.querySelector('#tabMac span'); if(mc) mc.textContent = L.mac;
+    if(document.getElementById('inM3u')) document.getElementById('inM3u').placeholder = L.phM3u;
+    if(document.getElementById('inXtHost')) document.getElementById('inXtHost').placeholder = L.phHost;
+    if(document.getElementById('inXtUser')) document.getElementById('inXtUser').placeholder = L.phUser;
+    if(document.getElementById('inXtPass')) document.getElementById('inXtPass').placeholder = L.phPass;
+    if(document.getElementById('inMacUrl')) document.getElementById('inMacUrl').placeholder = L.phMacUrl;
+    if(document.getElementById('inMacAddr')) document.getElementById('inMacAddr').placeholder = L.phMacAddr;
+    var sb = document.querySelector('.qr-send'); if(sb) sb.textContent = L.send;
+  });
+})();
+</script>
+
 </body>
 </html>

@@ -7,7 +7,7 @@
   window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); defPrompt=e; document.querySelectorAll(".pwa-inst-btn").forEach(b=>b.style.display="inline-flex"); });
   window.installTvBoxPwa=async function(){ if(!defPrompt){ alert("Per installare come App:\n• Android/Chrome: menu ⋮ → Installa app\n• iPhone/Safari: Condividi → Aggiungi a schermata Home"); return; } defPrompt.prompt(); await defPrompt.userChoice; defPrompt=null; document.querySelectorAll(".pwa-inst-btn").forEach(b=>b.style.display="none"); };
   async function checkKey(k){
-    k=(k||"").trim().toUpperCase(); if(!k) return false;
+    k=(k||"").trim().toUpperCase(); if(!k || k.startsWith("TVBADD1-")) return false;
     try{
       let r=await fetch(API+"/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:k})});
       if(!r.ok) r=await fetch(API+"/verify?key="+encodeURIComponent(k));
