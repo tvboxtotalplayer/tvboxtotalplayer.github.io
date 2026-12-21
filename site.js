@@ -16,7 +16,7 @@
 })();
 (function(){
   var path = (window.location.pathname || '').toLowerCase();
-  var isToolPage = /(tool-|tools\.html)/.test(path);
+  var isToolPage = /(tool-|tools\.html|qr\.html|skinstudio\.html|store\.html|store-cat-)/.test(path);
   var gateTriggered = false;
 
   function renderGate(){
@@ -81,6 +81,10 @@
     if(domBlocked){ onDetected(); return; }
 
     var b2 = document.createElement("ins"); b2.className = "adsbygoogle"; b2.style.cssText = "display:block;width:16px;height:16px;position:fixed;left:-9999px"; document.body.appendChild(b2); var insBlk = (b2.offsetHeight === 0 || window.getComputedStyle(b2).display === "none"); b2.remove(); if(insBlk) onDetected();
+    try {
+      fetch('https://googlesyndication.com', { mode: 'no-cors', cache: 'no-store' })
+        .catch(function(){ onDetected(); });
+    } catch(e) { onDetected(); }
   }
 
   if(document.readyState === 'complete' || document.readyState === 'interactive'){
