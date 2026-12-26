@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="it">
 <head>
 <meta charset="UTF-8">
@@ -9,66 +9,151 @@
 <link href="https://googleapis.com" rel="stylesheet">
 <link rel="stylesheet" href="site.css?v=20261216d">
 <style>
-.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0 32px}
-.gal-item{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;cursor:zoom-in;transition:border-color .18s ease}
-.gal-item:hover{border-color:var(--border-hover)}
-.gal-item img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
-.gal-cap{padding:12px 14px;font-size:13px;font-weight:700;color:var(--text)}
-.gal-cap span{display:block;font-size:11.5px;font-weight:500;color:var(--muted);margin-top:2px}
-#lbModal{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.92);align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
-#lbModal img{max-width:95vw;max-height:90vh;border-radius:12px;border:1px solid rgba(226,177,91,0.4)}
-@media(max-width:900px){.gal-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.gal-grid{grid-template-columns:1fr}}
+.g-decks{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:16px 0}
+.g-deck{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:15px;display:flex;flex-direction:column;gap:10px}
+.g-deck-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.g-deck-top h3{margin:0;font-size:15.5px;font-weight:800;color:var(--gold)}
+.g-cnt{font-size:11.5px;font-weight:800;color:#FDE68A;background:rgba(226,177,91,.14);border:1px solid rgba(226,177,91,.35);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.g-stage{position:relative;background:#070A12;border:1px solid rgba(255,255,255,.08);border-radius:12px;overflow:hidden;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;cursor:zoom-in}
+.g-stage img{width:100%;height:100%;object-fit:cover;display:block}
+.g-deck.phone .g-stage img{object-fit:contain}
+.g-nav{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid rgba(226,177,91,.65);background:rgba(11,15,25,.88);color:#FDE68A;font-weight:900;font-size:14px;cursor:pointer;z-index:2;display:flex;align-items:center;justify-content:center}
+.g-nav:hover{background:#E2B15B;color:#111}
+.g-prev{left:8px}.g-next{right:8px}
+.g-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.g-cap{font-size:12.5px;font-weight:700;color:var(--text)}
+.g-dots{display:flex;gap:4px;flex-wrap:wrap}
+.g-dot{width:22px;height:22px;border-radius:6px;border:1px solid rgba(255,255,255,.16);background:#111827;color:#CBD5E1;font-size:10.5px;font-weight:800;cursor:pointer;padding:0}
+.g-dot.act{background:#E2B15B;color:#111;border-color:#E2B15B}
+#lbModal{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.93);align-items:center;justify-content:center;flex-direction:column;padding:24px;cursor:zoom-out}
+#lbModal img{max-width:94vw;max-height:84vh;border-radius:12px;border:1.5px solid rgba(226,177,91,0.5)}
+#lbCap{color:#FDE68A;font-weight:800;font-size:14px;margin-top:10px}
+@media(max-width:860px){.g-decks{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="wrap nav-inner"><a href="index.html" class="brand"><img src="logo_player.png" alt="TvBox Total Player"><span>TvBox <em>Total Player</em></span></a><nav class="main-nav"><a href="index.html">Home</a><a href="guida.html">Guida</a><a href="totalqr.html" style="color:#FDE68A;font-weight:800">🔐 TotalQR</a>
-      <a href="tools.html">Strumenti</a><a href="skinstudio.html">Skin Studio</a><a href="store.html">Store</a><a href="gallery.html" class="active">Gallery</a><a href="faq.html">FAQ</a><a href="collabora.html" class="nav-collab" style="background:rgba(226,177,91,0.2);border:1px solid rgba(226,177,91,0.7);border-radius:999px;padding:6px 13px;color:#F6D992;font-weight:800;box-shadow:0 0 14px rgba(226,177,91,0.2)">🤝 Lavora con noi</a></nav><div class="nav-actions"><a href="download.html" class="btn-gold">Scarica App</a></div></div></header>
+<header class="topbar"><div class="wrap nav-inner"><a href="index.html" class="brand"><img src="logo_player.png" alt="TvBox Total Player"><span>TvBox <em>Total Player</em></span></a><nav class="main-nav"><a href="index.html">Home</a><a href="guida.html">Guida</a><a href="totalqr.html" style="color:#FDE68A;font-weight:800">🔐 TotalQR</a><a href="tools.html">Strumenti</a><a href="skinstudio.html">Skin Studio</a><a href="store.html">Store</a><a href="gallery.html" class="active">Gallery</a><a href="faq.html">FAQ</a><a href="collabora.html" class="nav-collab" style="background:rgba(226,177,91,0.2);border:1px solid rgba(226,177,91,0.7);border-radius:999px;padding:6px 13px;color:#F6D992;font-weight:800;box-shadow:0 0 14px rgba(226,177,91,0.2)">🤝 Lavora con noi</a></nav><div class="nav-actions"><a href="download.html" class="btn-gold">Scarica App</a></div></div></header>
 <div class="ad-slot" style="margin:18px auto 22px">Spazio Banner Sponsorizzato • TvBox Total Player (728×90 / Responsive)</div>
-
-
 <main class="wrap">
   <div class="page-head">
-    <div class="badge">📸 SCREENSHOT REALI &amp; VIDEO DEMO • 100% DAL VIVO</div>
+    <div class="badge">📸 59 SCREENSHOT REALI &amp; VIDEO DEMO • 100% DAL VIVO</div>
     <h1>Gallery &amp; Video Dimostrativi</h1>
-    <p class="sub">Esplora l&apos;interfaccia reale di TvBox Total Player su NVIDIA Shield, Smart TV e Console Web LAN. Clicca su qualsiasi immagine per ingrandirla a schermo intero.</p>
+    <p class="sub">Sfoglia tutte le schermate reali di <b>TvBox Total Player</b> e <b>TotalQR</b> divise per area funzionale. Usa le frecce sulle foto o clicca per ingrandire a schermo intero.</p>
   </div>
-
-  <h2 style="font-size:22px;font-weight:800;margin:10px 0 14px;color:var(--gold)">🎬 Video Dimostrativi dal Vivo</h2>
-  <div style="display:grid;grid-template-columns:1fr;max-width:760px;margin-bottom:34px">
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden">
-      <video controls preload="metadata" poster="img/cap6_1.png" style="width:100%;aspect-ratio:16/9;display:block;background:#000"><source src="video/demo_skinstudio.mp4" type="video/mp4"></video>
-      <div class="gal-cap">1. Skin Studio 16:9 in Tempo Reale<span>Cambio temi, layout colonne e anteprima PiP</span></div>
-    </div>
-    
-    
+  <h2 style="font-size:21px;font-weight:800;margin:8px 0 12px;color:var(--gold)">🎬 Video Dimostrativo dal Vivo</h2>
+  <div style="max-width:740px;margin-bottom:26px;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden">
+    <video controls preload="metadata" poster="img/cap6_1.png" style="width:100%;aspect-ratio:16/9;display:block;background:#000"><source src="video/demo_skinstudio.mp4" type="video/mp4"></video>
+    <div style="padding:11px 14px;font-size:13px;font-weight:700">1. Skin Studio 16:9 in Tempo Reale <span style="display:block;font-size:11.5px;font-weight:500;color:var(--muted)">Cambio temi, layout colonne e anteprima PiP dal vivo</span></div>
   </div>
-  <h2 style="font-size:22px;font-weight:800;margin:0 0 14px;color:var(--gold)">📸 Galleria Screenshot Reali</h2>
-  <div class="gal-grid">
-    <div class="gal-item" onclick="openLb('img/benvenuti.webp')"><img src="img/benvenuti.webp" alt="Benvenuti • Configurazione Iniziale" loading="lazy"><div class="gal-cap">Benvenuti • Configurazione Iniziale</div></div>
-<div class="gal-item" onclick="openLb('img/benvenuti_02.webp')"><img src="img/benvenuti_02.webp" alt="Benvenuti • Aggiunta Playlist & Portali" loading="lazy"><div class="gal-cap">Benvenuti • Aggiunta Playlist &amp; Portali</div></div>
-<div class="gal-item" onclick="openLb('img/benvenuti_03.webp')"><img src="img/benvenuti_03.webp" alt="Installazione • Scelta Metodo di Caricamento" loading="lazy"><div class="gal-cap">Installazione • Scelta Metodo di Caricamento</div></div>
-<div class="gal-item" onclick="openLb('img/benvenuti_04.webp')"><img src="img/benvenuti_04.webp" alt="Installazione • Connessione QR & Web Tools" loading="lazy"><div class="gal-cap">Installazione • Connessione QR &amp; Web Tools</div></div>
-<div class="gal-item" onclick="openLb('img/fullscreen.webp')"><img src="img/fullscreen.webp" alt="Player 16:9 • Riproduzione Fullscreen & Banner OSD" loading="lazy"><div class="gal-cap">Player 16:9 • Riproduzione Fullscreen &amp; Banner OSD</div></div>
-<div class="gal-item" onclick="openLb('img/fullscreen_02.webp')"><img src="img/fullscreen_02.webp" alt="Player 16:9 • Info Flusso, Codec & Qualità Video" loading="lazy"><div class="gal-cap">Player 16:9 • Info Flusso, Codec &amp; Qualità Video</div></div>
-<div class="gal-item" onclick="openLb('img/full_video_support.webp')"><img src="img/full_video_support.webp" alt="Motore Multi-Codec • Supporto Video 4K / HEVC / DRM" loading="lazy"><div class="gal-cap">Motore Multi-Codec • Supporto Video 4K / HEVC / DRM</div></div>
-<div class="gal-item" onclick="openLb('img/canali_recenti_01.webp')"><img src="img/canali_recenti_01.webp" alt="Zapping Rapido • Overlay Canali Recenti" loading="lazy"><div class="gal-cap">Zapping Rapido • Overlay Canali Recenti</div></div>
-<div class="gal-item" onclick="openLb('img/epg.webp')"><img src="img/epg.webp" alt="Guida EPG • Timeline Programmi & Minimonitor" loading="lazy"><div class="gal-cap">Guida EPG • Timeline Programmi &amp; Minimonitor</div></div>
-<div class="gal-item" onclick="openLb('img/epg_02.webp')"><img src="img/epg_02.webp" alt="Interfaccia TV • Guida EPG & Lista Canali" loading="lazy"><div class="gal-cap">Interfaccia TV • Guida EPG &amp; Lista Canali</div></div>
-<div class="gal-item" onclick="openLb('img/epg_03.webp')"><img src="img/epg_03.webp" alt="Guida EPG • Palinsesto Completo 16:9" loading="lazy"><div class="gal-cap">Guida EPG • Palinsesto Completo 16:9</div></div>
-<div class="gal-item" onclick="openLb('img/epg_04.webp')"><img src="img/epg_04.webp" alt="Guida EPG • Dettaglio Programma & Zapping" loading="lazy"><div class="gal-cap">Guida EPG • Dettaglio Programma &amp; Zapping</div></div>
-<div class="gal-item" onclick="openLb('img/gestione_canali_e_categorie.webp')"><img src="img/gestione_canali_e_categorie.webp" alt="Gestione Liste • Canali e Categorie" loading="lazy"><div class="gal-cap">Gestione Liste • Canali e Categorie</div></div>
-<div class="gal-item" onclick="openLb('img/gestione_canali_e_categorie_02.webp')"><img src="img/gestione_canali_e_categorie_02.webp" alt="Gestione Liste • Organizzazione Gruppi & Preferiti" loading="lazy"><div class="gal-cap">Gestione Liste • Organizzazione Gruppi &amp; Preferiti</div></div>
-<div class="gal-item" onclick="openLb('img/catalogo_plugin.png')"><img src="img/catalogo_plugin.png" alt="Total Free Store • Catalogo Plugin .ttp" loading="lazy"><div class="gal-cap">Total Free Store • Catalogo Plugin .ttp</div></div>
-<div class="gal-item" onclick="openLb('img/server_cleaner.png')"><img src="img/server_cleaner.png" alt="Web Tools • Server Cleaner & Verifica Liste" loading="lazy"><div class="gal-cap">Web Tools • Server Cleaner &amp; Verifica Liste</div></div>
-</div>
-
-<div class="ad-slot" style="margin:28px auto 12px">Spazio Banner Sponsorizzato • TvBox Total Player (728×90 / Responsive)</div>
+  <div id="galDecksTop" class="g-decks"></div>
+  <div class="ad-slot" style="margin:26px auto">Spazio Banner Sponsorizzato • TvBox Total Player (728×90 / Responsive)</div>
+  <div id="galDecksBot" class="g-decks"></div>
+  <div class="ad-slot" style="margin:28px auto 12px">Spazio Banner Sponsorizzato • TvBox Total Player (728×90 / Responsive)</div>
 </main>
-
-<div id="lbModal" onclick="this.style.display='none'"><img id="lbImg" src="" alt="Zoom"></div>
+<div id="lbModal" onclick="this.style.display='none'"><img id="lbImg" src="" alt="Zoom"><div id="lbCap"></div></div>
 <footer class="foot"><a href="index.html">Home</a><a href="guida.html">Guida</a><a href="tools.html">Strumenti</a><a href="skinstudio.html">Skin Studio</a><a href="store.html">Store</a><a href="gallery.html">Gallery</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="collabora.html">Contatti &amp; Collabora</a><a href="terms.html">Termini</a></footer>
-<script>function openLb(s){document.getElementById('lbImg').src=s;document.getElementById('lbModal').style.display='flex';}</script>
+<script>
+const galDecks = [
+  { target:'galDecksTop', title:'📺 1. Interfaccia TV, Zapping & Fullscreen', items:[
+    ['img/benvenuti.webp','Benvenuti • Configurazione Iniziale'],
+    ['img/benvenuti_02.webp','Benvenuti • Aggiunta Playlist & Portali'],
+    ['img/benvenuti_03.webp','Installazione • Metodo di Caricamento'],
+    ['img/benvenuti_04.webp','Installazione • Connessione QR & Web Tools'],
+    ['img/home_interfaccia.webp','Interfaccia Principale 16:9'],
+    ['img/home_installazione.webp','Setup Rapido su TV Box'],
+    ['img/fullscreen.webp','Player 16:9 • Riproduzione Fullscreen & OSD'],
+    ['img/fullscreen_02.webp','Player 16:9 • Info Flusso, Codec & Qualità'],
+    ['img/full_video_support.webp','Motore Multi-Codec • 4K / HEVC / DRM'],
+    ['img/canali_recenti_01.webp','Zapping Rapido • Overlay Canali Recenti'],
+    ['img/tv_01.webp','Ottimizzazione Audio/Video & Decoder HW/SW'],
+    ['img/tv_02.webp','Impostazioni Avanzate Riproduzione & DVR'],
+    ['img/cap9.png','Controllo Completo dal Telecomando']
+  ]},
+  { target:'galDecksTop', title:'📅 2. Guida TV EPG, Categorie & Wiseplay', items:[
+    ['img/epg.webp','Guida EPG • Timeline Programmi & Minimonitor'],
+    ['img/epg_02.webp','Guida EPG & Lista Canali a 2 Colonne'],
+    ['img/epg_03.webp','Palinsesto Completo 16:9'],
+    ['img/epg_04.webp','Dettaglio Programma & Zapping Diretto'],
+    ['img/home_epg.webp','Anteprima Programma in Onda'],
+    ['img/gestione_canali_e_categorie.webp','Gestione Liste • Canali e Categorie'],
+    ['img/gestione_canali_e_categorie_02.webp','Organizzazione Gruppi & Preferiti'],
+    ['img/cap2_1.png','Inserimento Liste M3U, Xtream & MAC'],
+    ['img/cap2_2.png','Riconoscimento Automatico Portali'],
+    ['img/cap3_1.png','Liste Wiseplay (.w3u) & Griglia Ordinata'],
+    ['img/cap3_2.png','AceStream & Pacchetti Community']
+  ]},
+  { target:'galDecksTop', title:'🎨 3. Skin Studio 16:9 & Temi Grafici', items:[
+    ['img/skin_01.png','Skin Studio • Tema 1'],
+    ['img/skin_02.png','Skin Studio • Tema 2'],
+    ['img/skin_03.png','Skin Studio • Tema 3'],
+    ['img/skin_04.png','Skin Studio • Tema 4'],
+    ['img/skin_05.png','Skin Studio • Tema 5'],
+    ['img/skin_06.png','Skin Studio • Tema 6'],
+    ['img/skin_07.png','Skin Studio • Tema 7'],
+    ['img/skin_08.png','Skin Studio • Tema 8'],
+    ['img/cap6_1.png','Configurazione Colonne & PiP'],
+    ['img/cap6_2.png','Personalizzazione Colori & Trasparenze'],
+    ['img/cap6_3.png','Esportazione Tema come Plugin .ttp']
+  ]},
+  { target:'galDecksTop', title:'💻 4. Console Web LAN, Cleaner & Backup', items:[
+    ['img/hero_lan.png','Console Web LAN • Controllo da Browser'],
+    ['img/cap1_1.png','Abbinamento Rapido QR & IP Locale'],
+    ['img/cap1_2.png','Tastiera & Comandi Remoti dal Divano'],
+    ['img/webapp_01.png','Web App Console • Panoramica'],
+    ['img/webapp_02.png','Web App Console • Gestione Sorgenti'],
+    ['img/webapp_03.png','Web App Console • Strumenti Avanzati'],
+    ['img/webapp_04.png','Web App Console • Controllo Remoto Cloud'],
+    ['img/server_cleaner.png','Server Cleaner (.CTP) • Scansione Parallela'],
+    ['img/cleaner2.png','Server Cleaner • Risultati Attivi & Scartati'],
+    ['img/cap5_1.png','Verifica Scadenza & Connessioni'],
+    ['img/cap5_2.png','Filtro Categorie per Paese'],
+    ['img/Backup.png','Backup Completo & Clonazione 3 Slot PRO']
+  ]},
+  { target:'galDecksBot', title:'🧩 5. Total Free Store (.ttp) & Cineteca', items:[
+    ['img/TotalStore.png','Total Free Store • Esplora Pacchetti'],
+    ['img/TotalStore2.png','Total Free Store • Installazione 1-Clic'],
+    ['img/catalogo_plugin.png','Catalogo Plugin & Addon .ttp'],
+    ['img/cap7_1.png','Cineteca TMDB & Eventi Sportivi Live'],
+    ['img/cap8_5.png','Schede Film & Serie con Trama e Trailer'],
+    ['img/plugin_11.png','Gestione & Ispezione Moduli Installati']
+  ]},
+  { target:'galDecksBot', phone:true, title:'📱 6. App Companion TotalQR (Smartphone)', items:[
+    ['img/totalqr/avvio.webp','TotalQR • Schermata Iniziale & Ponte QR'],
+    ['img/totalqr/Ocr_File.webp','TotalQR • Fotocamera OCR & Invio File'],
+    ['img/totalqr/cassaforte.webp','TotalQR • Cassaforte PRO & Slot'],
+    ['img/totalqr/cassaforte2.webp','TotalQR • Backup TV 1-Tocco & Radiografia'],
+    ['img/totalqr/telecomando.webp','TotalQR • Telecomando Wi-Fi & Tastiera'],
+    ['img/totalqr/Area_Partner.webp','TotalQR • Area Riservata Partner']
+  ]}
+];
+const galIdx = galDecks.map(()=>0);
+function openLb(s,c){document.getElementById('lbImg').src=s;document.getElementById('lbCap').textContent=c||'';document.getElementById('lbModal').style.display='flex';}
+function galStep(d,delta){galIdx[d]=(galIdx[d]+delta+galDecks[d].items.length)%galDecks[d].items.length;galRender(d);}
+function galGo(d,i){galIdx[d]=i;galRender(d);}
+function galRender(d){
+  const deck=galDecks[d], it=deck.items[galIdx[d]], box=document.getElementById('gdeck-'+d);
+  if(!box)return;
+  box.querySelector('.g-cnt').textContent=(galIdx[d]+1)+' / '+deck.items.length;
+  const img=box.querySelector('.g-stage img'); img.src=it[0]; img.alt=it[1];
+  box.querySelector('.g-stage').onclick=()=>openLb(it[0],it[1]);
+  box.querySelector('.g-cap').textContent=it[1];
+  box.querySelectorAll('.g-dot').forEach((b,k)=>b.classList.toggle('act',k===galIdx[d]));
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  galDecks.forEach((deck,d)=>{
+    const host=document.getElementById(deck.target);
+    const el=document.createElement('div');
+    el.id='gdeck-'+d;
+    el.className='g-deck'+(deck.phone?' phone':'');
+    const dots=deck.items.map((_,k)=>`<button type="button" class="g-dot${k===0?' act':''}" onclick="galGo(${d},${k})">${k+1}</button>`).join('');
+    el.innerHTML=`<div class="g-deck-top"><h3>${deck.title}</h3><span class="g-cnt">1 / ${deck.items.length}</span></div>
+      <div class="g-stage" onclick="openLb('${deck.items[0][0]}','${deck.items[0][1]}')"><button type="button" class="g-nav g-prev" onclick="event.stopPropagation();galStep(${d},-1)">◀</button><img src="${deck.items[0][0]}" alt="${deck.items[0][1]}"><button type="button" class="g-nav g-next" onclick="event.stopPropagation();galStep(${d},1)">▶</button></div>
+      <div class="g-foot"><span class="g-cap">${deck.items[0][1]}</span><div class="g-dots">${dots}</div></div>`;
+    host.appendChild(el);
+  });
+});
+</script>
 <script src="site.js?v=20261216d"></script>
+<script src="i18n.js?v=20261226"></script>
 </body>
 </html>
