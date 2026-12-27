@@ -62,15 +62,9 @@ function normBase(raw){
   };
     function protectExtractedCards(){
     ['eHost','eCred'].forEach(id=>{
-      const el=document.getElementById(id);
-      if(!el) return;
-      const obs=new MutationObserver(()=>{
-        const v=el.textContent.trim();
-        if(v && v!=='-' && !v.includes('🔒') && !window._tvbConnected){
-          el.style.filter='blur(5px)'; el.style.userSelect='none'; el.title='Collega TvBox Total Player per sbloccare';
-        }
-      });
-      obs.observe(el,{childList:true,characterData:true,subtree:true});
+      const el=document.getElementById(id); if(!el) return;
+      const mask=()=>{ const v=el.textContent.trim(); if(v && v!=='-' && !window._tvbConnected){ el.style.filter='blur(5px)'; el.style.userSelect='none'; el.title='Collega TvBox Total Player per sbloccare'; } };
+      mask(); new MutationObserver(mask).observe(el,{childList:true,characterData:true,subtree:true});
     });
     if(typeof window.getBase==='function'){
       const orig=window.getBase;
@@ -81,5 +75,6 @@ function normBase(raw){
       };
     }
   }
-  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',protectExtractedCards);} document.addEventListener('DOMContentLoaded',checkAdBlock); else checkAdBlock();
+  protectExtractedCards();
+  checkAdBlock();
 })();
