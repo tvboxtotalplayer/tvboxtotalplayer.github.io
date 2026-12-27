@@ -180,16 +180,49 @@
       "Domande Frequenti (FAQ)":"Perguntas Frequentes (FAQ)"
     }}
   };
+  async function autoTranslateMissing(code, nodes){
+    const cKey='ttp_tr_cache_'+code, cache=JSON.parse(localStorage.getItem(cKey)||'{}');
+    const todo=[];
+    for(const item of nodes){
+      const orig=item.orig.trim();
+      if(!orig || orig.length<2 || /^[\d\s•·×\-\+:/\.]+$/.test(orig)) continue;
+      if(cache[orig]){ item.node.nodeValue=item.node.nodeValue.replace(orig,cache[orig]); }
+      else if(orig!==item.node.nodeValue.trim()){ cache[orig]=item.node.nodeValue.trim(); }
+      else if(!todo.includes(orig)){ todo.push(orig); }
+    }
+    for(const txt of todo.slice(0,80)){
+      try{
+        const r=await fetch('https://googleapis.com);
+        const d=await r.json();
+        const tr=(d&&d[0])?d[0].map(x=>x[0]).join(''):'';
+        if(tr){ cache[txt]=tr; for(const item of nodes){ if(item.orig.trim()===txt) item.node.nodeValue=item.node.nodeValue.replace(txt,tr); } }
+      }catch(_){}
+    }
+    try{ localStorage.setItem(cKey,JSON.stringify(cache)); }catch(_){}
+  }
   function applyLang(code){
     if(!LANGS[code]) code='it';
-    const prev=localStorage.getItem('ttp_site_lang');
     localStorage.setItem('ttp_site_lang', code);
+    document.documentElement.lang=code;
+    document.documentElement.dir=(code==='ar'?'rtl':'ltr');
     const s1=document.getElementById('langSelect'), s2=document.getElementById('ttpLangSel');
     if(s1) s1.value=code; if(s2) s2.value=code;
-    if(code==='it'){ if(prev && prev!=='it') location.reload(); return; }
-    const dict = LANGS[code].map || {};
-    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    let n; while((n = walk.nextNode())){ let t=n.nodeValue; for(const [k,v] of Object.entries(dict)){ if(t.includes(k)) t=t.split(k).join(v); } n.nodeValue=t; }
+    const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    const nodes=[]; let n;
+    while((n=walk.nextNode())){
+      const p=n.parentElement; if(!p||['SCRIPT','STYLE','CODE'].includes(p.tagName)) continue;
+      if(n._ttpOrig===undefined) n._ttpOrig=n.nodeValue;
+      nodes.push({node:n,orig:n._ttpOrig});
+    }
+    if(code==='it'){ nodes.forEach(x=>x.node.nodeValue=x.orig); return; }
+    const dict=LANGS[code].map||{};
+    const keys=Object.keys(dict).sort((a,b)=>b.length-a.length);
+    for(const item of nodes){
+      let t=item.orig;
+      for(const k of keys){ if(t.includes(k)) t=t.split(k).join(dict[k]); }
+      item.node.nodeValue=t;
+    }
+    autoTranslateMissing(code,nodes);
   }
   function initLang(){
     const s1=document.getElementById('langSelect');
