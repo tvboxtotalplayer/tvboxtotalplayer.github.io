@@ -75,6 +75,6 @@ function normBase(raw){
       };
     }
   }
-  protectExtractedCards();
+  protectExtractedCards(); document.addEventListener('click',e=>{if(e.target&&/Analizza|Estrai|Ispeziona/i.test(e.target.textContent||'')&&!document.body.dataset.tvbOk){document.querySelectorAll('textarea').forEach(t=>{if(t.value.trim()){t.style.filter='blur(5px)';t.style.userSelect='none';}});}});
   checkAdBlock();
 })();
