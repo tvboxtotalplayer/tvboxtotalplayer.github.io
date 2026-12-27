@@ -182,38 +182,28 @@
   };
   function applyLang(code){
     if(!LANGS[code]) code='it';
+    const prev=localStorage.getItem('ttp_site_lang');
     localStorage.setItem('ttp_site_lang', code);
+    const s1=document.getElementById('langSelect'), s2=document.getElementById('ttpLangSel');
+    if(s1) s1.value=code; if(s2) s2.value=code;
+    if(code==='it'){ if(prev && prev!=='it') location.reload(); return; }
     const dict = LANGS[code].map || {};
-    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
-    let n;
-    while((n = walk.nextNode())){
-      if(!n._orig) n._orig = n.nodeValue;
-      let txt = n._orig;
-      if(code !== 'it'){
-        for(const [k,v] of Object.entries(dict)){
-          if(txt.includes(k)) txt = txt.split(k).join(v);
-        }
-      }
-      if(n.nodeValue !== txt) n.nodeValue = txt;
-    }
-    const sel = document.getElementById('ttpLangSel');
-    if(sel && sel.value !== code) sel.value = code;
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let n; while((n = walk.nextNode())){ let t=n.nodeValue; for(const [k,v] of Object.entries(dict)){ if(t.includes(k)) t=t.split(k).join(v); } n.nodeValue=t; }
   }
-  window.addEventListener('DOMContentLoaded', ()=>{
-    const hdr = document.querySelector('header');
-    if(hdr && !document.getElementById('ttpLangSel')){
-      const sel = document.createElement('select');
-      sel.id = 'ttpLangSel';
-      sel.style.cssText = 'background:#0f172a;color:#38bdf8;border:1px solid #38bdf8;border-radius:8px;padding:5px 9px;font-weight:800;font-size:12.5px;cursor:pointer';
-      for(const [k,v] of Object.entries(LANGS)){
-        const o = document.createElement('option');
-        o.value = k; o.textContent = v.flag + ' ' + k.toUpperCase();
-        sel.appendChild(o);
+  function initLang(){
+    const s1=document.getElementById('langSelect');
+    if(s1){ s1.onchange=()=>applyLang(s1.value); }
+    else {
+      const hdr=document.querySelector('header');
+      if(hdr && !document.getElementById('ttpLangSel')){
+        const sel=document.createElement('select'); sel.id='ttpLangSel';
+        for(const [k,v] of Object.entries(LANGS)){ const o=document.createElement('option'); o.value=k; o.textContent=v.flag+' '+k.toUpperCase(); sel.appendChild(o); }
+        sel.onchange=()=>applyLang(sel.value); hdr.appendChild(sel);
       }
-      sel.onchange = () => applyLang(sel.value);
-      hdr.appendChild(sel);
     }
-    const saved = localStorage.getItem('ttp_site_lang') || (navigator.language||'it').slice(0,2).toLowerCase();
-    applyLang(LANGS[saved] ? saved : 'en');
-  });
+    const saved=localStorage.getItem('ttp_site_lang')||'it';
+    applyLang(LANGS[saved]?saved:'it');
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initLang); else initLang();
 })();
