@@ -45,7 +45,7 @@
       </div>
       <div id="catList" class="cat-grid"></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center">
-        <button type="button" class="btn-gold" onclick="downloadFilteredM3u()">Scarica Lista .m3u Alleggerita</button>
+        <button type="button" class="btn-gold" onclick="downloadFilteredM3u()">Usa / Esporta Lista Protetta</button>
         <input type="text" id="boxIp2" placeholder="IP TV Box LAN (es. 192.168.1.86:8898)" style="max-width:250px">
         <button type="button" class="btn-ghost" onclick="sendFilteredToBox()">Invia Filtrata al TV Box</button>
       </div>
@@ -109,8 +109,7 @@ function buildFilteredText(){
   var sel=new Set(Array.from(document.querySelectorAll('.cat-chk:checked')).map(c=>c.value));
   var out=['#EXTM3U']; parsedItems.forEach(x=>{ if(sel.has(x.grp)){ out.push(x.ext); out.push(x.url); } }); return out.join('\n');
 }
-function downloadFilteredM3u(){
-  var txt=buildFilteredText(), a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([txt],{type:'audio/x-mpegurl'})); a.download='lista_filtrata_tvbox.m3u'; a.click();
+function downloadFilteredM3u(){ var txt=buildFilteredText(); tvbOpenExportGate({title:"Lista Alleggerita Pronta",filename:"lista_filtrata_tvbox",getContent:()=>txt,onSendLan:async(b)=>{const r=await fetch(b+"/api/upload_m3u_file",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({filename:"lista_filtrata.m3u",name:"Lista_Filtrata_Web",content:txt})});if(!r.ok)throw 0;}}); })); a.download='lista_filtrata_tvbox.m3u'; a.click();
 }
 async function sendFilteredToBox(){
   var ip=document.getElementById('boxIp2').value.trim(); if(!ip){alert('Inserisci IP TV Box (es. 192.168.1.86:8898)');return;}
@@ -153,4 +152,4 @@ document.addEventListener('change',function(ev){const f=ev.target&&ev.target.fil
 document.addEventListener('input',function(ev){const v=ev.target&&ev.target.value;if(String(v||'').trim().startsWith('GSIENC1:'))tvbTryShowGsiSplit(v);});
 
 </script><script src="site.js?v=20261216d"></script><script src="i18n.js?v=20261226"></script>
-</body></html>
+<script src="tvb-lock.js"></script></body></html>
